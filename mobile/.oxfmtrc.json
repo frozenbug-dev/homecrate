@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "printWidth": 120,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "sortPackageJson": false,
+  "ignorePatterns": ["ios/**", "android/**", ".expo/**", "dist/**", "assets/**", "src/lib/api/schema.d.ts", "pnpm-lock.yaml"]
+}

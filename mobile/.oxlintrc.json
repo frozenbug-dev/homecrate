@@ -1,0 +1,123 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Mirrors what eslint-config-expo and @tanstack/eslint-plugin-query enabled under ESLint.
+  "plugins": ["typescript", "unicorn", "oxc", "import", "react"],
+  "jsPlugins": [
+    // React Compiler rules come from the official plugin: oxlint's native ports
+    // flag Reanimated shared-value writes (`sv.value = …`) as mutations.
+    { "name": "react-compiler", "specifier": "eslint-plugin-react-hooks" },
+    "eslint-plugin-expo",
+    "@tanstack/eslint-plugin-query"
+  ],
+  "categories": {
+    "correctness": "error"
+  },
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2024": true
+  },
+  "globals": {
+    "__DEV__": "readonly"
+  },
+  "ignorePatterns": ["dist/**", "ios/**", "android/**", ".expo/**"],
+  "rules": {
+    "eqeqeq": ["warn", "smart"],
+    "no-var": "error",
+    "no-extend-native": "warn",
+    "no-extra-bind": "warn",
+    "no-useless-constructor": "warn",
+    "no-redeclare": "warn",
+    "unicode-bom": "warn",
+    "no-unused-expressions": ["warn", { "allowShortCircuit": true, "enforceForJSX": true }],
+    "no-unused-vars": ["warn", { "vars": "all", "args": "none", "ignoreRestSiblings": true, "caughtErrors": "all" }],
+
+    "typescript/array-type": ["warn", { "default": "array" }],
+    "typescript/no-empty-object-type": "warn",
+    "typescript/consistent-type-assertions": ["warn", { "assertionStyle": "as", "objectLiteralTypeAssertions": "allow" }],
+    "typescript/no-require-imports": [
+      "warn",
+      {
+        "allow": [
+          "\\.(aac|aiff|avif|bmp|caf|db|gif|heic|html|jpeg|jpg|json|m4a|m4v|mov|mp3|mp4|mpeg|mpg|otf|pdf|png|psd|svg|ttf|wav|webm|webp|xml|yaml|yml|zip)$"
+        ]
+      }
+    ],
+
+    "import/namespace": "error",
+    "import/export": "error",
+    "import/first": "warn",
+    "import/no-duplicates": "warn",
+    "import/no-named-as-default": "warn",
+    // Expo's config skipped react-native* packages for these (import/ignore), and
+    // they only fire on Reanimated's documented `Animated.*` default export here.
+    "import/no-named-as-default-member": "off",
+
+    "react/display-name": "error",
+    "react/jsx-key": "error",
+    "react/jsx-no-comment-textnodes": "error",
+    "react/jsx-no-duplicate-props": "error",
+    "react/jsx-no-undef": "error",
+    "react/no-children-prop": "error",
+    "react/no-danger-with-children": "error",
+    "react/no-direct-mutation-state": "error",
+    "react/no-find-dom-node": "error",
+    "react/no-is-mounted": "error",
+    "react/no-render-return-value": "error",
+    "react/no-string-refs": "error",
+    "react/no-unescaped-entities": "error",
+    "react/no-unknown-property": "warn",
+    "react/no-this-in-sfc": "warn",
+    "react/require-render-return": "error",
+
+    // eslint-plugin-react-hooks recommended
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react-compiler/static-components": "error",
+    "react-compiler/use-memo": "error",
+    "react-compiler/preserve-manual-memoization": "error",
+    "react-compiler/incompatible-library": "warn",
+    "react-compiler/immutability": "error",
+    "react-compiler/globals": "error",
+    "react-compiler/refs": "error",
+    "react-compiler/set-state-in-effect": "error",
+    "react-compiler/set-state-in-render": "error",
+    "react-compiler/error-boundaries": "error",
+    "react-compiler/purity": "error",
+    "react-compiler/unsupported-syntax": "warn",
+    "react-compiler/config": "error",
+    "react-compiler/gating": "error",
+    // Native ports of the rules above, replaced by react-compiler/*.
+    "react/static-components": "off",
+    "react/use-memo": "off",
+    "react/preserve-manual-memoization": "off",
+    "react/incompatible-library": "off",
+    "react/immutability": "off",
+    "react/globals": "off",
+    "react/refs": "off",
+    "react/set-state-in-effect": "off",
+    "react/set-state-in-render": "off",
+    "react/error-boundaries": "off",
+    "react/purity": "off",
+    "react/unsupported-syntax": "off",
+
+    "expo/use-dom-exports": "error",
+    "expo/no-env-var-destructuring": "error",
+    "expo/no-dynamic-env-var": "error",
+
+    "@tanstack/query/exhaustive-deps": "error",
+    "@tanstack/query/no-rest-destructuring": "warn",
+    "@tanstack/query/stable-query-client": "error",
+    "@tanstack/query/no-unstable-deps": "error",
+    "@tanstack/query/infinite-query-property-order": "error",
+    "@tanstack/query/no-void-query-fn": "error",
+    "@tanstack/query/mutation-property-order": "error"
+  },
+  "overrides": [
+    {
+      // TypeScript rules only applied to TS files under eslint-config-expo.
+      "files": ["**/*.js", "**/*.cjs", "**/*.mjs"],
+      "rules": { "typescript/no-require-imports": "off" }
+    }
+  ]
+}

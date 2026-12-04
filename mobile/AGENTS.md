@@ -18,13 +18,14 @@ This project uses **pnpm** — run Expo CLI as `pnpm expo <cmd>`.
 pnpm expo install <package>  # ALWAYS use instead of pnpm add — resolves SDK-compatible versions
 pnpm start                   # Metro in dev-client mode
 pnpm ios | pnpm android      # build + run the dev client (needed after adding native code)
-pnpm lint                    # eslint .
+pnpm lint                    # oxlint
+pnpm fmt                     # oxfmt (format in place); fmt:check to verify
 pnpm typecheck               # tsc --noEmit
 pnpm doctor                  # expo-doctor
 pnpm expo install --fix      # fix incompatible package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+Run fmt, lint and typecheck before declaring any task done.
 
 Expo Go is **not** supported (Unistyles, VisionCamera, Nitro modules ship native code). Always use the development build.
 

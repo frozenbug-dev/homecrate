@@ -255,9 +255,10 @@ tasks:
       - pnpm android
 
   mobile:check:
-    desc: Lint and typecheck the Homecrate app
+    desc: Format-check, lint and typecheck the Homecrate app
     dir: mobile
     cmds:
+      - pnpm fmt:check
       - pnpm lint
       - pnpm typecheck
 
