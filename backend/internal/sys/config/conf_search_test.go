@@ -16,7 +16,7 @@ func Test_SearchConf_Defaults(t *testing.T) {
 
 	assert.Equal(t, "database", cfg.Search.Driver)
 	assert.Equal(t, "http://localhost:7700", cfg.Search.Meilisearch.Host)
-	assert.Equal(t, "homebox_entities", cfg.Search.Meilisearch.Index)
+	assert.Equal(t, "homecrate_entities", cfg.Search.Meilisearch.Index)
 	assert.Equal(t, int64(1000), cfg.Search.Meilisearch.MaxHits)
 }
 

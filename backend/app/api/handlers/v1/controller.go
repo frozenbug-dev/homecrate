@@ -188,7 +188,7 @@ func (ctrl *V1Controller) HandleBase(ready ReadyFunc, build Build) errchain.Hand
 	return func(w http.ResponseWriter, r *http.Request) error {
 		return server.JSON(w, http.StatusOK, APISummary{
 			Healthy:           ready(),
-			Title:             "Homebox",
+			Title:             "Homecrate",
 			Message:           "Track, Manage, and Organize your Things",
 			Build:             build,
 			Latest:            ctrl.svc.BackgroundService.GetLatestVersion(),

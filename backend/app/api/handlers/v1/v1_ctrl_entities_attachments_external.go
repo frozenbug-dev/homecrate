@@ -64,7 +64,7 @@ func sanitizeExternalURLTitle(raw string) string {
 //
 //	@Summary		Create External Link Attachment
 //	@Description	Links an entity to a document or URL in an external system without copying
-//				the file into Homebox. The source is identified by source_type.
+//				the file into Homecrate. The source is identified by source_type.
 //	@Tags			Entities Attachments
 //	@Accept			json
 //	@Produce		json

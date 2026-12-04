@@ -103,7 +103,7 @@ func TestSendNotifierMessage_EnforcesPolicy(t *testing.T) {
 
 	err := validate.SendNotifierMessage(
 		"generic+"+victimURL,
-		"Test message from Homebox",
+		"Test message from Homecrate",
 		&config.NotifierConf{BlockLocalhost: true},
 	)
 
@@ -118,7 +118,7 @@ func TestSendNotifierMessage_DeliversPermitted(t *testing.T) {
 
 	err := validate.SendNotifierMessage(
 		"generic+"+victimURL,
-		"Test message from Homebox",
+		"Test message from Homecrate",
 		&config.NotifierConf{},
 	)
 

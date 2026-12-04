@@ -66,7 +66,7 @@ func (svc *BackgroundService) SendNotifiersToday(ctx context.Context) error {
 
 		bldr := strings.Builder{}
 
-		bldr.WriteString("Homebox Maintenance for (")
+		bldr.WriteString("Homecrate Maintenance for (")
 		bldr.WriteString(today.String())
 		bldr.WriteString("):\n")
 
@@ -106,14 +106,14 @@ func (svc *BackgroundService) SendNotifiersToday(ctx context.Context) error {
 }
 
 func (svc *BackgroundService) GetLatestGithubRelease(ctx context.Context) error {
-	url := "https://api.github.com/repos/frozenbug-dev/homebox/releases/latest"
+	url := "https://api.github.com/repos/frozenbug-dev/homecrate/releases/latest"
 
 	req, err := http.NewRequestWithContext(ctx, "GET", url, nil)
 	if err != nil {
 		return fmt.Errorf("failed to create latest version request: %w", err)
 	}
 
-	req.Header.Set("User-Agent", "Homebox-Version-Checker")
+	req.Header.Set("User-Agent", "Homecrate-Version-Checker")
 
 	client := &http.Client{}
 	resp, err := client.Do(req)

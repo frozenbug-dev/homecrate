@@ -18,8 +18,8 @@ func TestGenerateBarcode(t *testing.T) {
 	}{
 		{"code128 short", BarcodeCode128, "SN123", false},
 		// Needs more modules than the box has pixels; must shrink, not fail
-		{"code128 long url", BarcodeCode128, "https://homebox.example.com/item/7aefa6d0-909b-48c6-b625-545a792ec07a", false},
-		{"qr url", BarcodeQR, "https://homebox.example.com/item/7aefa6d0-909b-48c6-b625-545a792ec07a", false},
+		{"code128 long url", BarcodeCode128, "https://homecrate.example.com/item/7aefa6d0-909b-48c6-b625-545a792ec07a", false},
+		{"qr url", BarcodeQR, "https://homecrate.example.com/item/7aefa6d0-909b-48c6-b625-545a792ec07a", false},
 		// Asset IDs are formatted with a dash and are shorter than EAN/UPC data
 		{"ean13 asset id", BarcodeEAN13, "000-001", false},
 		{"ean8 asset id", BarcodeEAN8, "000-001", false},

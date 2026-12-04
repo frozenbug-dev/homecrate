@@ -34,7 +34,7 @@ func meiliTestConfig(t *testing.T) config.MeilisearchConf {
 		Host:   host,
 		APIKey: os.Getenv("TEST_MEILISEARCH_KEY"),
 		// unique index per run so concurrent/repeated runs don't interfere
-		Index:   "homebox_test_" + uuid.NewString(),
+		Index:   "homecrate_test_" + uuid.NewString(),
 		MaxHits: 1000,
 	}
 }

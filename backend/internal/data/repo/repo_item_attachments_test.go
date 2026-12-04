@@ -446,7 +446,7 @@ func TestAttachmentRepo_MigrateLegacyFlatPaths(t *testing.T) {
 	require.NoError(t, os.WriteFile(filepath.Join(root, legacy2), []byte("two"), 0o644))
 
 	// Unrelated file at the bucket root must be left alone.
-	other := filepath.Join(root, "homebox.db")
+	other := filepath.Join(root, "homecrate.db")
 	require.NoError(t, os.WriteFile(other, []byte("db"), 0o644))
 
 	r := &AttachmentRepo{storage: config.Storage{ConnString: "file://" + root, PrefixPath: ".data"}}

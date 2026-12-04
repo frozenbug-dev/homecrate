@@ -18,7 +18,7 @@ import (
 // TrustProxy.
 func TestSwaggerDocHostNotAttackerControlled(t *testing.T) {
 	const (
-		realHost = "homebox.example:3007"
+		realHost = "homecrate.example:3007"
 		evilHost = "evil.attacker.example"
 	)
 

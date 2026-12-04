@@ -197,11 +197,11 @@ var exportTables = []tableSpec{
 
 // Manifest is the contents of manifest.json inside the export zip.
 type Manifest struct {
-	SchemaVersion  int            `json:"schemaVersion"`
-	ExportedAt     time.Time      `json:"exportedAt"`
-	GroupID        uuid.UUID      `json:"groupId"`
-	HomeboxVersion string         `json:"homeboxVersion,omitempty"`
-	Counts         map[string]int `json:"counts"`
+	SchemaVersion    int            `json:"schemaVersion"`
+	ExportedAt       time.Time      `json:"exportedAt"`
+	GroupID          uuid.UUID      `json:"groupId"`
+	HomecrateVersion string         `json:"homecrateVersion,omitempty"`
+	Counts           map[string]int `json:"counts"`
 }
 
 // ExportService orchestrates the export and import jobs. It is wired into
@@ -388,7 +388,7 @@ func (s *ExportService) RunExport(ctx context.Context, exportID, gid uuid.UUID) 
 // table to JSON, copy attachment blobs, write manifest, upload to blob
 // storage. Returns the blob key and total size.
 func (s *ExportService) buildArtifact(ctx context.Context, exportID, gid uuid.UUID) (string, int64, error) {
-	tmp, err := os.CreateTemp("", fmt.Sprintf("homebox-export-%s-*.zip", exportID))
+	tmp, err := os.CreateTemp("", fmt.Sprintf("homecrate-export-%s-*.zip", exportID))
 	if err != nil {
 		return "", 0, fmt.Errorf("create temp file: %w", err)
 	}
@@ -814,7 +814,7 @@ func (s *ExportService) runImport(ctx context.Context, gid, userID, importID uui
 	}
 	defer func() { _ = r.Close() }()
 
-	tmp, err := os.CreateTemp("", "homebox-import-*.zip")
+	tmp, err := os.CreateTemp("", "homecrate-import-*.zip")
 	if err != nil {
 		return fmt.Errorf("create temp: %w", err)
 	}

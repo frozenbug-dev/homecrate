@@ -155,7 +155,7 @@ func (r *AttachmentRepo) bucketLocalDir() (string, error) {
 	if !strings.HasPrefix(cs, "file://") {
 		return "", nil
 	}
-	// Homebox-specific shortcut for "relative to cwd".
+	// Homecrate-specific shortcut for "relative to cwd".
 	if strings.HasPrefix(cs, "file:///./") {
 		return filepath.Abs(strings.TrimPrefix(cs, "file:///./"))
 	}

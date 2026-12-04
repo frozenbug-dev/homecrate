@@ -82,7 +82,7 @@ func MainNoExit(m *testing.M) int {
 		Height:  0,
 	}, nil)
 
-	err = os.MkdirAll(os.TempDir()+"/homebox", 0o755)
+	err = os.MkdirAll(os.TempDir()+"/homecrate", 0o755)
 	if err != nil {
 		return 0
 	}

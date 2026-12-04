@@ -136,6 +136,10 @@ func setupDatabaseURL(cfg *config.Config) (string, error) {
 			log.Error().Err(err).Str("path", dbDir).Msg("failed to create SQLite database directory")
 			return "", fmt.Errorf("failed to create SQLite database directory: %w", err)
 		}
+		if err := migrateLegacySqliteFile(dbFilePath); err != nil {
+			log.Error().Err(err).Str("path", dbFilePath).Msg("failed to migrate legacy homebox.db")
+			return "", err
+		}
 	case config.DriverPostgres:
 		databaseURL = fmt.Sprintf("host=%s port=%s dbname=%s sslmode=%s", cfg.Database.Host, cfg.Database.Port, cfg.Database.Database, cfg.Database.SslMode)
 		if cfg.Database.Username != "" {

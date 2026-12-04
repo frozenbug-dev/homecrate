@@ -33,7 +33,7 @@ func allowSlowResponse(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// GetHBURL determines the base URL of the Homebox instance using the following priority:
+// GetHBURL determines the base URL of the Homecrate instance using the following priority:
 // 1. Configured hostname from Options.Hostname
 // 2. X-Forwarded headers (if TrustProxy is enabled)
 // 3. Referer header

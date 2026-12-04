@@ -82,7 +82,7 @@ type MeilisearchConf struct {
 	Host   string `yaml:"host"    conf:"default:http://localhost:7700"`
 	APIKey string `yaml:"api_key"`
 	// Index is the Meilisearch index uid entities are stored in.
-	Index string `yaml:"index" conf:"default:homebox_entities"`
+	Index string `yaml:"index" conf:"default:homecrate_entities"`
 	// MaxHits caps how many matching entity IDs a single search retrieves
 	// from Meilisearch before the database applies its own filters and
 	// pagination.
@@ -141,7 +141,6 @@ type Options struct {
 	AllowRegistration    bool   `yaml:"disable_registration"    conf:"default:true"`
 	AutoIncrementAssetID bool   `yaml:"auto_increment_asset_id" conf:"default:true"`
 	GithubReleaseCheck   bool   `yaml:"check_github_release"    conf:"default:true"`
-	AllowAnalytics       bool   `yaml:"allow_analytics"         conf:"default:false"`
 	AllowLocalLogin      bool   `yaml:"allow_local_login"       conf:"default:true"`
 	TrustProxy           bool   `yaml:"trust_proxy"             conf:"default:false"`
 }

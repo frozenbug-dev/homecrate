@@ -250,7 +250,7 @@ func TestCSVExportImportPreservesItemParent(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	rows, err := tSvc.Entities.ExportCSV(ctx, src.ID, "https://homebox.example")
+	rows, err := tSvc.Entities.ExportCSV(ctx, src.ID, "https://homecrate.example")
 	require.NoError(t, err)
 
 	header := rows[0]

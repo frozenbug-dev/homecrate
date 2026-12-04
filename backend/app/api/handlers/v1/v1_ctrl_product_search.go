@@ -370,10 +370,10 @@ func lookupOpenFacts(contact string, source openFactsSource, iEan string) ([]rep
 	if err != nil {
 		return nil, err
 	}
-	userAgent := "Homebox/1.0 (https://github.com/frozenbug-dev/homebox)"
+	userAgent := "Homecrate/1.0 (https://github.com/frozenbug-dev/homecrate)"
 	safeContact := sanitizeHeader(strings.TrimSpace(contact))
 	if len(safeContact) > 0 {
-		userAgent = "Homebox/1.0 (contact: " + safeContact + ")"
+		userAgent = "Homecrate/1.0 (contact: " + safeContact + ")"
 	}
 	req.Header.Set("User-Agent", userAgent)
 
