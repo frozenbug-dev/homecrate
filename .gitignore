@@ -1,6 +1,11 @@
 # Project Specific
 backend/.data/*
 config.yml
+homecrate.db
+homecrate.db-journal
+homecrate.db-shm
+homecrate.db-wal
+# pre-rename database name
 homebox.db
 homebox.db-journal
 homebox.db-shm
