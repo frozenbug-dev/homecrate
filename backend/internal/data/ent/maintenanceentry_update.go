@@ -11,10 +11,10 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entity"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/maintenanceentry"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/predicate"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entity"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/maintenanceentry"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/predicate"
 )
 
 // MaintenanceEntryUpdate is the builder for updating MaintenanceEntry entities.

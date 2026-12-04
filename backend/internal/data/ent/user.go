@@ -10,8 +10,8 @@ import (
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/user"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/user"
 )
 
 // User is the model entity for the User schema.

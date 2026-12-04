@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 )
 
 type roundTripFunc func(*http.Request) (*http.Response, error)

@@ -2,10 +2,10 @@
 package repo
 
 import (
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/search"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting/eventbus"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/search"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 )
 
 // AllRepos is a container for all the repository interfaces

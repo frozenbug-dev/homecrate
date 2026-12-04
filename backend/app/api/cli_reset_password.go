@@ -11,13 +11,13 @@ import (
 
 	"entgo.io/ent/dialect"
 	entsql "entgo.io/ent/dialect/sql"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting/eventbus"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/migrations"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 	"github.com/pressly/goose/v3"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/migrations"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
 )
 
 // runResetPasswordCLI handles `homebox reset-password --email=...`. It mints a

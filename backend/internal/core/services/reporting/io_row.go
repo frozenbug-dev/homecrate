@@ -3,9 +3,9 @@ package reporting
 import (
 	"strings"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/types"
 	"github.com/samber/lo"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/types"
 )
 
 type ExportItemFields struct {

@@ -5,8 +5,8 @@ import (
 	"embed"
 	"fmt"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 	"github.com/rs/zerolog/log"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
 )
 
 //go:embed all:postgres

@@ -15,12 +15,12 @@ import (
 	"github.com/stretchr/testify/require"
 	"gocloud.dev/blob"
 
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/attachment"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entity"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/group"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/predicate"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/tag"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/attachment"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entity"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/group"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/predicate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/tag"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
 )
 
 func tagInGroup(gid uuid.UUID) predicate.Tag {

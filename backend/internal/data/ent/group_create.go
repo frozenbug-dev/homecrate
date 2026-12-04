@@ -10,17 +10,17 @@ import (
 
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entity"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entitytemplate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entitytype"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/export"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/group"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/groupinvitationtoken"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/labeltemplate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/notifier"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/tag"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/user"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entity"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entitytemplate"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entitytype"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/export"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/group"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/groupinvitationtoken"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/labeltemplate"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/notifier"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/tag"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/user"
 )
 
 // GroupCreate is the builder for creating a Group entity.

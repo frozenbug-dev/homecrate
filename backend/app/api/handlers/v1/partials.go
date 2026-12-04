@@ -3,9 +3,9 @@ package v1
 import (
 	"net/http"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/validate"
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/validate"
 )
 
 // routeID extracts the ID from the request URL. If the ID is not in a valid

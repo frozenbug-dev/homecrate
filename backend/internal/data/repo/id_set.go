@@ -1,9 +1,9 @@
 package repo
 
 import (
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/set"
 	"github.com/google/uuid"
 	"github.com/samber/lo"
-	"github.com/sysadminsmedia/homebox/backend/pkgs/set"
 )
 
 // HasID is an interface to entities that have an ID uuid.UUID field and a GetID() method.

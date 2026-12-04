@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/usergroup"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/hasher"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/usergroup"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/pkgs/hasher"
 )
 
 // newInvitation creates a fresh group with an invitation of the given uses and

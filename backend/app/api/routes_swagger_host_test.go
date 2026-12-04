@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 )
 
 // TestSwaggerDocHostNotAttackerControlled guards the unauthenticated
