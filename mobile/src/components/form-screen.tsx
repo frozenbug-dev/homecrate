@@ -33,7 +33,8 @@ export function FormScreen({ children, footer }: FormScreenProps) {
       keyboardShouldPersistTaps="handled"
       contentInsetAdjustmentBehavior={ios ? 'never' : 'automatic'}
       contentContainerStyle={[styles.content(footerSpace), ios && { paddingTop: headerHeight + 20 }]}
-      style={styles.scroll}>
+      style={styles.scroll}
+    >
       {children}
     </KeyboardAwareScrollView>
   )

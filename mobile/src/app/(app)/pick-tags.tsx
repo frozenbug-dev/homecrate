@@ -99,7 +99,9 @@ export default function PickTagsSheet() {
               leading={<TagDot color={item.color} size={10} />}
               trailing={
                 <View style={styles.check(on)}>
-                  {on ? <Icon name={{ ios: 'checkmark', android: 'check' }} size={14} color={theme.colors.onPrimary} /> : null}
+                  {on ? (
+                    <Icon name={{ ios: 'checkmark', android: 'check' }} size={14} color={theme.colors.onPrimary} />
+                  ) : null}
                 </View>
               }
               onPress={() => toggle(item.id!)}

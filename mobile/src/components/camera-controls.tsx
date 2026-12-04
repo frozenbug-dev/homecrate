@@ -146,7 +146,10 @@ export function useCameraControls(device: CameraDevice | undefined, camera: RefO
     focusScale.set(
       reducedMotion
         ? 1
-        : withSequence(withTiming(1.3, { duration: 0 }), withTiming(1, { duration: 220, easing: Easing.out(Easing.cubic) })),
+        : withSequence(
+            withTiming(1.3, { duration: 0 }),
+            withTiming(1, { duration: 220, easing: Easing.out(Easing.cubic) }),
+          ),
     )
     focusOpacity.set(withSequence(withTiming(1, { duration: 0 }), withDelay(900, withTiming(0, { duration: 300 }))))
     // A newer tap cancels the previous focus; that's expected, not an error.
@@ -190,7 +193,8 @@ export function LensPicker({ controls, style }: { controls: CameraControls; styl
             style={[styles.lens, active && styles.lensActive]}
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
-            accessibilityLabel={`${lens.label} lens`}>
+            accessibilityLabel={`${lens.label} lens`}
+          >
             <Text style={[styles.lensText, active && styles.lensTextActive]}>{label}</Text>
           </PressableFeedback>
         )

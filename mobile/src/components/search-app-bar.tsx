@@ -44,7 +44,8 @@ export function SearchAppBar() {
           style={styles.bar}
           accessibilityRole="button"
           accessibilityHint="Opens search"
-          accessibilityLabel="Search items, places and tags">
+          accessibilityLabel="Search items, places and tags"
+        >
           <Icon name={icons.search} size={24} color={theme.colors.text} />
           <Text style={styles.placeholder} numberOfLines={1}>
             Search items, places and tags

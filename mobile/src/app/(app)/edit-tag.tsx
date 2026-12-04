@@ -68,14 +68,21 @@ export default function EditTagSheet() {
   }
 
   return (
-    <FormSheet contentStyle={styles.content}
+    <FormSheet
+      contentStyle={styles.content}
       header={
         <SheetHeader
           title={id ? 'Edit tag' : 'New tag'}
           left={{ label: 'Cancel', onPress: () => router.back() }}
-          right={{ label: save.isPending ? 'Saving…' : 'Save', primary: true, disabled: !name.trim() || save.isPending, onPress: submit }}
+          right={{
+            label: save.isPending ? 'Saving…' : 'Save',
+            primary: true,
+            disabled: !name.trim() || save.isPending,
+            onPress: submit,
+          }}
         />
-      }>
+      }
+    >
       <FormField
         label="Name"
         value={name}
@@ -114,7 +121,8 @@ export default function EditTagSheet() {
                 style={styles.swatch(selected)}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: selected }}
-                accessibilityLabel={c.name}>
+                accessibilityLabel={c.name}
+              >
                 <View style={[styles.swatchFill, { backgroundColor: c.value }]} />
               </PressableFeedback>
             )

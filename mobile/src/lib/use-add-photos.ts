@@ -14,8 +14,7 @@ export function useAddPhotos(entityId: string, hasPhotos: boolean) {
   const router = useRouter()
   const { session } = useSession()
 
-  const takePhotos = () =>
-    router.push({ pathname: '/capture', params: { entityId, hasPhotos: hasPhotos ? '1' : '' } })
+  const takePhotos = () => router.push({ pathname: '/capture', params: { entityId, hasPhotos: hasPhotos ? '1' : '' } })
 
   const pickPhotos = async () => {
     if (!session) return

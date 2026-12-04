@@ -109,11 +109,14 @@ export default function CredentialsScreen() {
         ) : (
           oidcButton
         )
-      }>
+      }
+    >
       {title}
       <Text style={styles.intro}>
         {build.version ? `Homecrate ${build.version} · ` : ''}
-        {allowPassword ? 'Sign in with your Homecrate account.' : 'This server signs you in through your identity provider.'}
+        {allowPassword
+          ? 'Sign in with your Homecrate account.'
+          : 'This server signs you in through your identity provider.'}
       </Text>
 
       {allowOidc && !oidc.appLogin ? (

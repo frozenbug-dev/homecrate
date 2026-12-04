@@ -24,7 +24,8 @@ export function ActionButton({ label, onPress, variant = 'filled', disabled, bus
       style={styles.button(variant, inactive)}
       accessibilityRole="button"
       accessibilityLabel={busy && busyLabel ? busyLabel : label}
-      accessibilityState={{ disabled: inactive, busy: !!busy }}>
+      accessibilityState={{ disabled: inactive, busy: !!busy }}
+    >
       {busy ? <ActivityIndicator color={textColor} /> : null}
       <Text style={[styles.label, { color: textColor }]} numberOfLines={1}>
         {busy && busyLabel ? busyLabel : label}

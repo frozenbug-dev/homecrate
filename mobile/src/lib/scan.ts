@@ -108,7 +108,11 @@ export async function resolveScan(api: ApiClient, target: ScanTarget, signal?: A
         const entity = await unwrap(api.GET('/v1/entities/{id}', { signal, params: { path: { id: target.id } } }))
         return { kind: 'entity', entity }
       } catch {
-        return { kind: 'not-found', value: target.id, message: 'This label points to something that isn’t in this collection.' }
+        return {
+          kind: 'not-found',
+          value: target.id,
+          message: 'This label points to something that isn’t in this collection.',
+        }
       }
     }
     case 'asset': {

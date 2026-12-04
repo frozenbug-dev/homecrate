@@ -4,19 +4,19 @@ The Homecrate mobile app, built with [Expo](https://expo.dev) (SDK 58) and Expo 
 
 ## Stack
 
-| Concern       | Library                                                                                       |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| Routing       | `expo-router` (native tabs, routes in `src/app/`)                                             |
-| Dev builds    | `expo-dev-client`                                                                             |
-| Styling       | `react-native-unistyles` v3 — themes in `src/theme/unistyles.ts`                               |
-| Native UI     | `@expo/ui` (SwiftUI / Jetpack Compose), `expo-glass-effect`, `expo-haptics`                  |
-| Animation     | `react-native-reanimated` v4 + `react-native-worklets`                                        |
-| Gestures      | `react-native-gesture-handler` v3 (swipeable rows)                                            |
-| Keyboard      | `react-native-keyboard-controller` (`KeyboardProvider` in the root layout)                     |
-| Data fetching | `@tanstack/react-query`, `@tanstack/react-form`                                               |
+| Concern       | Library                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------- |
+| Routing       | `expo-router` (native tabs, routes in `src/app/`)                                               |
+| Dev builds    | `expo-dev-client`                                                                               |
+| Styling       | `react-native-unistyles` v3 — themes in `src/theme/unistyles.ts`                                |
+| Native UI     | `@expo/ui` (SwiftUI / Jetpack Compose), `expo-glass-effect`, `expo-haptics`                     |
+| Animation     | `react-native-reanimated` v4 + `react-native-worklets`                                          |
+| Gestures      | `react-native-gesture-handler` v3 (swipeable rows)                                              |
+| Keyboard      | `react-native-keyboard-controller` (`KeyboardProvider` in the root layout)                      |
+| Data fetching | `@tanstack/react-query`, `@tanstack/react-form`                                                 |
 | Networking    | `react-native-nitro-fetch` — replaces global `fetch`/`XMLHttpRequest` in `src/lib/polyfills.ts` |
-| Camera        | `react-native-vision-camera` v5 (+ `react-native-nitro-image`)                                |
-| Lists         | `@shopify/flash-list` v2                                                                      |
+| Camera        | `react-native-vision-camera` v5 (+ `react-native-nitro-image`)                                  |
+| Lists         | `@shopify/flash-list` v2                                                                        |
 
 See [`AGENTS.md`](./AGENTS.md) for design and library guidance (native-first UI, Liquid Glass / Material 3, interactions).
 

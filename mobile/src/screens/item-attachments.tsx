@@ -16,7 +16,14 @@ import { useSession } from '@/lib/auth/session'
 import type { Session } from '@/lib/auth/storage'
 import { rememberAspect, usePhotoSlot } from '@/lib/photo-transition'
 import { useAddPhotos } from '@/lib/use-add-photos'
-import { dismissUpload, enqueueUploads, retryUpload, useUploads, type AttachmentKind, type UploadTask } from '@/lib/uploads'
+import {
+  dismissUpload,
+  enqueueUploads,
+  retryUpload,
+  useUploads,
+  type AttachmentKind,
+  type UploadTask,
+} from '@/lib/uploads'
 
 const THUMB = 72
 
@@ -46,11 +53,15 @@ export function ItemAttachments({ entity }: { entity: Entity }) {
         entity.id!,
         result.assets.map((a) => ({ uri: a.uri, name: a.name, mimeType: a.mimeType, kind })),
       )
-    Alert.alert(result.assets.length > 1 ? `What are these ${result.assets.length} files?` : 'What is this file?', undefined, [
-      { text: 'Other', onPress: () => enqueue('attachment') },
-      { text: 'Receipt', onPress: () => enqueue('receipt') },
-      { text: 'Manual', onPress: () => enqueue('manual') },
-    ])
+    Alert.alert(
+      result.assets.length > 1 ? `What are these ${result.assets.length} files?` : 'What is this file?',
+      undefined,
+      [
+        { text: 'Other', onPress: () => enqueue('attachment') },
+        { text: 'Receipt', onPress: () => enqueue('receipt') },
+        { text: 'Manual', onPress: () => enqueue('manual') },
+      ],
+    )
   }
 
   const openFile = (a: Attachment) => {
@@ -88,7 +99,8 @@ export function ItemAttachments({ entity }: { entity: Entity }) {
           style={styles.add}
           onPress={addPhoto}
           accessibilityRole="button"
-          accessibilityLabel="Add photos">
+          accessibilityLabel="Add photos"
+        >
           <Icon name={{ ios: 'camera', android: 'photo_camera' }} size={22} color={theme.colors.textMuted} />
           <Text style={styles.addText}>Add</Text>
         </PressableFeedback>
@@ -151,7 +163,13 @@ function StripThumb({
   // The viewer morphs out of (and back into) this slot.
   const { ref: slotRef, hidden } = usePhotoSlot('strip', p.id!, theme.radius.md)
   return (
-    <PressableFeedback feedback="scale" style={styles.thumb} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>
+    <PressableFeedback
+      feedback="scale"
+      style={styles.thumb}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+    >
       <View ref={slotRef} collapsable={false} style={{ opacity: hidden ? 0 : 1 }}>
         <Image
           source={attachmentSource(session, entityId, p.thumbnail?.id ?? p.id!)}
@@ -179,7 +197,10 @@ function PendingThumb({ task }: { task: UploadTask }) {
       onLongPress={failed ? () => dismissUpload(task.id) : undefined}
       disabled={!failed}
       accessibilityRole={failed ? 'button' : 'image'}
-      accessibilityLabel={failed ? `Upload failed: ${task.error}. Tap to retry, long press to discard` : 'Uploading photo'}>
+      accessibilityLabel={
+        failed ? `Upload failed: ${task.error}. Tap to retry, long press to discard` : 'Uploading photo'
+      }
+    >
       <Image source={{ uri: task.uri }} style={styles.thumbImage} contentFit="cover" />
       <View style={styles.overlay}>
         {failed ? (

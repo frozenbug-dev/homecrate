@@ -34,7 +34,10 @@
 
     "typescript/array-type": ["warn", { "default": "array" }],
     "typescript/no-empty-object-type": "warn",
-    "typescript/consistent-type-assertions": ["warn", { "assertionStyle": "as", "objectLiteralTypeAssertions": "allow" }],
+    "typescript/consistent-type-assertions": [
+      "warn",
+      { "assertionStyle": "as", "objectLiteralTypeAssertions": "allow" }
+    ],
     "typescript/no-require-imports": [
       "warn",
       {

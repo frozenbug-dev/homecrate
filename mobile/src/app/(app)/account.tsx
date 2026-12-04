@@ -65,7 +65,8 @@ export default function AccountScreen() {
                     style={styles.row}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: selected }}
-                    accessibilityLabel={`${g.name}${g.currency ? `, ${g.currency}` : ''}`}>
+                    accessibilityLabel={`${g.name}${g.currency ? `, ${g.currency}` : ''}`}
+                  >
                     <Text style={styles.label}>{g.name}</Text>
                     {selected ? (
                       <Icon name={{ ios: 'checkmark', android: 'check' }} size={18} color={theme.colors.primary} />

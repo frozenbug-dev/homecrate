@@ -1,4 +1,10 @@
-import { infiniteQueryOptions, queryOptions, skipToken, type InfiniteData, type QueryClient } from '@tanstack/react-query'
+import {
+  infiniteQueryOptions,
+  queryOptions,
+  skipToken,
+  type InfiniteData,
+  type QueryClient,
+} from '@tanstack/react-query'
 
 import { isNil, unwrap, type ApiClient, type Entity, type EntitySummary, type TagSummary, type TreeItem } from './api'
 import { fetchServerStatus } from './client'
@@ -35,7 +41,12 @@ export const selfQuery = (api: ApiClient | null) =>
   queryOptions({
     queryKey: ['self'],
     queryFn: api
-      ? async ({ signal }) => (await unwrap(api.GET('/v1/users/self', { signal }))).item as { name?: string; email?: string; defaultGroupId?: string }
+      ? async ({ signal }) =>
+          (await unwrap(api.GET('/v1/users/self', { signal }))).item as {
+            name?: string
+            email?: string
+            defaultGroupId?: string
+          }
       : skipToken,
   })
 
@@ -83,7 +94,9 @@ export const itemsQuery = (api: ApiClient | null, filters: ItemFilters = {}) =>
 export const entityQuery = (api: ApiClient | null, id: string) =>
   queryOptions({
     queryKey: entityKeys.detail(id),
-    queryFn: api ? ({ signal }) => unwrap(api.GET('/v1/entities/{id}', { signal, params: { path: { id } } })) : skipToken,
+    queryFn: api
+      ? ({ signal }) => unwrap(api.GET('/v1/entities/{id}', { signal, params: { path: { id } } }))
+      : skipToken,
   })
 
 /**
@@ -177,7 +190,11 @@ export const entityTypesQuery = (api: ApiClient | null) =>
   })
 
 /** Finds a place in the tree, returning it with its ancestors (outermost first). */
-export function findInTree(tree: TreeItem[], id: string, trail: TreeItem[] = []): { node: TreeItem; trail: TreeItem[] } | null {
+export function findInTree(
+  tree: TreeItem[],
+  id: string,
+  trail: TreeItem[] = [],
+): { node: TreeItem; trail: TreeItem[] } | null {
   for (const node of tree) {
     if (node.id === id) return { node, trail }
     const found = findInTree(node.children ?? [], id, [...trail, node])

@@ -54,7 +54,8 @@ export default function ServerScreen() {
             />
           )}
         </form.Subscribe>
-      }>
+      }
+    >
       <Text style={styles.intro}>
         Enter the address of your Homecrate server — the same one you open in the browser.
       </Text>

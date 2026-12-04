@@ -84,9 +84,7 @@ export function useCover({ coverHeight, title }: { coverHeight: number; title: s
 
   const titleStyle = useAnimatedStyle(() => ({
     opacity: interpolate(offset.value, [fadeEnd - 16, fadeEnd + 16], [0, 1], Extrapolation.CLAMP),
-    transform: [
-      { translateY: interpolate(offset.value, [fadeEnd - 16, fadeEnd + 16], [6, 0], Extrapolation.CLAMP) },
-    ],
+    transform: [{ translateY: interpolate(offset.value, [fadeEnd - 16, fadeEnd + 16], [6, 0], Extrapolation.CLAMP) }],
   }))
 
   // Light status bar only while this screen shows its cover; restore the
@@ -125,7 +123,8 @@ export function useCover({ coverHeight, title }: { coverHeight: number; title: s
           // below it, so the header doesn't end in a hard edge under the buttons.
           <MaskedView
             style={StyleSheet.absoluteFill}
-            maskElement={<View style={[StyleSheet.absoluteFill, { backgroundImage: fadeMask(headerHeight) }]} />}>
+            maskElement={<View style={[StyleSheet.absoluteFill, { backgroundImage: fadeMask(headerHeight) }]} />}
+          >
             <BlurView
               style={StyleSheet.absoluteFill}
               intensity={40}
@@ -210,7 +209,8 @@ export function CoverScrollView({
         onScroll={onScroll}
         scrollEventThrottle={16}
         refreshControl={refreshControl}
-        contentContainerStyle={{ paddingBottom: contentPaddingBottom + bottomBarSpace, minHeight: minContentHeight }}>
+        contentContainerStyle={{ paddingBottom: contentPaddingBottom + bottomBarSpace, minHeight: minContentHeight }}
+      >
         {renderCover(cover)}
         <View style={sheetStyle}>{children}</View>
       </Animated.ScrollView>

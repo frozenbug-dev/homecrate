@@ -6,5 +6,13 @@
   "trailingComma": "all",
   "arrowParens": "always",
   "sortPackageJson": false,
-  "ignorePatterns": ["ios/**", "android/**", ".expo/**", "dist/**", "assets/**", "src/lib/api/schema.d.ts", "pnpm-lock.yaml"]
+  "ignorePatterns": [
+    "ios/**",
+    "android/**",
+    ".expo/**",
+    "dist/**",
+    "assets/**",
+    "src/lib/api/schema.d.ts",
+    "pnpm-lock.yaml"
+  ]
 }

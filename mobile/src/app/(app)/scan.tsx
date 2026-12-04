@@ -270,7 +270,8 @@ export default function ScanScreen() {
             style={styles.round}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel="Close scanner">
+            accessibilityLabel="Close scanner"
+          >
             <Icon name={{ ios: 'xmark', android: 'close' }} size={22} color="#ffffff" />
           </PressableFeedback>
           {hasPermission && device?.hasTorch ? (
@@ -284,7 +285,8 @@ export default function ScanScreen() {
               hitSlop={8}
               accessibilityRole="switch"
               accessibilityState={{ checked: torch }}
-              accessibilityLabel="Torch">
+              accessibilityLabel="Torch"
+            >
               <Icon
                 name={
                   torch
@@ -369,7 +371,9 @@ function ModeTabs({ mode, onChange }: { mode: Mode; onChange: (mode: Mode) => vo
   const x = useSharedValue(index * TAB_WIDTH)
 
   useEffect(() => {
-    x.value = reducedMotion ? index * TAB_WIDTH : withTiming(index * TAB_WIDTH, { duration: 180, easing: Easing.out(Easing.cubic) })
+    x.value = reducedMotion
+      ? index * TAB_WIDTH
+      : withTiming(index * TAB_WIDTH, { duration: 180, easing: Easing.out(Easing.cubic) })
   }, [index, x, reducedMotion])
 
   const indicatorStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }))
@@ -392,7 +396,8 @@ function ModeTabs({ mode, onChange }: { mode: Mode; onChange: (mode: Mode) => vo
             hitSlop={{ top: 4, bottom: 4 }}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
-            accessibilityLabel={`${m.label} mode`}>
+            accessibilityLabel={`${m.label} mode`}
+          >
             <Text style={styles.tabLabel(selected)}>{m.label}</Text>
           </PressableFeedback>
         )
@@ -497,9 +502,12 @@ function FindResult({
                 style={[styles.option, i === picked && styles.optionPicked]}
                 accessibilityRole="radio"
                 accessibilityState={{ selected: i === picked }}
-                accessibilityLabel={`${option.name}${option.source ? `, from ${option.source}` : ''}`}>
+                accessibilityLabel={`${option.name}${option.source ? `, from ${option.source}` : ''}`}
+              >
                 <ProductLine product={option} code={result.code} />
-                {i === picked ? <Icon name={{ ios: 'checkmark', android: 'check' }} size={18} color={ON_DARK.text} /> : null}
+                {i === picked ? (
+                  <Icon name={{ ios: 'checkmark', android: 'check' }} size={18} color={ON_DARK.text} />
+                ) : null}
               </PressableFeedback>
             ))}
           </ScrollView>
@@ -514,7 +522,8 @@ function FindResult({
                 key={m.id}
                 onPress={() => onOpen(m)}
                 accessibilityRole="button"
-                accessibilityLabel={`Open ${m.name}`}>
+                accessibilityLabel={`Open ${m.name}`}
+              >
                 <EntityLine entity={m} subtitle={m.parent?.name} />
               </PressableFeedback>
             ))}
@@ -563,7 +572,8 @@ function MovePanel({
           onPress={onChangeTarget}
           style={styles.change}
           accessibilityRole="button"
-          accessibilityLabel="Change destination">
+          accessibilityLabel="Change destination"
+        >
           <Text style={styles.changeText}>Change</Text>
         </PressableFeedback>
       </View>
@@ -572,7 +582,8 @@ function MovePanel({
           key={`${m.entity.id}-${moved.length - i}`}
           entering={reducedMotion ? undefined : FadeIn.duration(150)}
           exiting={reducedMotion ? undefined : FadeOut.duration(150)}
-          style={styles.movedRow}>
+          style={styles.movedRow}
+        >
           <Icon
             name={
               m.ok

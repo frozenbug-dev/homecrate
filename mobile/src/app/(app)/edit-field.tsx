@@ -49,7 +49,9 @@ export default function EditFieldSheet() {
   const trimmedName = name.trim()
   const parsedNumber = Number(number.trim())
   const numberInvalid = kind === 'number' && number.trim() !== '' && !Number.isInteger(parsedNumber)
-  const duplicateName = fields.some((f) => f.id !== existing?.id && f.name?.trim().toLowerCase() === trimmedName.toLowerCase())
+  const duplicateName = fields.some(
+    (f) => f.id !== existing?.id && f.name?.trim().toLowerCase() === trimmedName.toLowerCase(),
+  )
   const canSave = !!trimmedName && !numberInvalid && !duplicateName && !patch.isPending
 
   const save = (next: Field[]) => patch.mutate({ fields: next }, { onSuccess: () => router.back() })
@@ -80,7 +82,8 @@ export default function EditFieldSheet() {
           left={{ label: 'Cancel', onPress: () => router.back() }}
           right={{ label: patch.isPending ? 'Saving…' : 'Save', primary: true, disabled: !canSave, onPress: submit }}
         />
-      }>
+      }
+    >
       <FormField
         label="Name"
         placeholder="e.g. Colour, Wattage"

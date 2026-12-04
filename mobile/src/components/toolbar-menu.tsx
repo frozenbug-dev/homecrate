@@ -12,7 +12,12 @@ import type { ToolbarMenuProps } from './toolbar-menu.types'
 export function toolbarMenu({ id, label, icon, showTitle, groups }: ToolbarMenuProps) {
   const actions = (items: ToolbarMenuProps['groups'][number]) =>
     items.map((item) => (
-      <Stack.Toolbar.MenuAction key={item.label} icon={item.icon.ios} destructive={item.destructive} onPress={item.onPress}>
+      <Stack.Toolbar.MenuAction
+        key={item.label}
+        icon={item.icon.ios}
+        destructive={item.destructive}
+        onPress={item.onPress}
+      >
         {item.label}
       </Stack.Toolbar.MenuAction>
     ))
