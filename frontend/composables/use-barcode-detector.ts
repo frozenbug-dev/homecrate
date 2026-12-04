@@ -209,11 +209,11 @@ export function solveHomography(
 
   const h: number[] = Array.from({ length: n }, () => 0);
   for (let i = n - 1; i >= 0; i--) {
-    h[i] = aug[i]![n]!;
+    let sum = aug[i]![n]!;
     for (let j = i + 1; j < n; j++) {
-      h[i] -= aug[i]![j]! * h[j];
+      sum -= aug[i]![j]! * h[j]!;
     }
-    h[i] /= aug[i]![i]!;
+    h[i] = sum / aug[i]![i]!;
   }
 
   return [...h, 1];
