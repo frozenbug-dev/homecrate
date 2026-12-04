@@ -2,10 +2,10 @@ import { DateTimePicker } from '@expo/ui/community/datetime-picker'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
 import { Platform, Text, View } from 'react-native'
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { FormField } from '@/components/form-field'
+import { FormSheet } from '@/components/form-sheet'
 import { PressableFeedback } from '@/components/pressable-feedback'
 import { SheetHeader } from '@/components/sheet-header'
 import { useAddMaintenance } from '@/lib/api/mutations'
@@ -45,79 +45,60 @@ export default function MaintenanceSheet() {
   }
 
   return (
-    <View style={styles.root}>
-      <SheetHeader
-        title="Record maintenance"
-        left={{ label: 'Cancel', onPress: () => router.back() }}
-        right={{ label: add.isPending ? 'Saving…' : 'Save', primary: true, disabled: !canSave, onPress: submit }}
-      />
-      {/* Same setup as the new-item sheet: a plain ScrollView gets scrolled up
-          under the header when the autofocused field opens the keyboard. */}
-      <KeyboardAwareScrollView
-        bottomOffset={24}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-        style={styles.scroll}
-        contentContainerStyle={styles.content}>
-        <FormField
-          label="What was done"
-          placeholder="e.g. Replaced filter"
-          value={name}
-          onChangeText={setName}
-          autoCapitalize="sentences"
-          autoFocus
+    <FormSheet
+      header={
+        <SheetHeader
+          title="Record maintenance"
+          left={{ label: 'Cancel', onPress: () => router.back() }}
+          right={{ label: add.isPending ? 'Saving…' : 'Save', primary: true, disabled: !canSave, onPress: submit }}
         />
-        <View style={styles.row}>
-          <Text style={styles.label}>Date</Text>
-          {Platform.OS === 'ios' ? (
-            <DateTimePicker
-              value={date}
-              mode="date"
-              display="compact"
-              maximumDate={new Date()}
-              accentColor={theme.colors.primary}
-              onValueChange={(_, d) => setDate(d)}
-            />
-          ) : (
-            <PressableFeedback onPress={() => setPicking(true)} style={styles.dateButton} accessibilityRole="button">
-              <Text style={styles.dateText}>{formatDate(isoDay(date))}</Text>
-            </PressableFeedback>
-          )}
-          {Platform.OS !== 'ios' && picking ? (
-            <DateTimePicker
-              value={date}
-              mode="date"
-              presentation="dialog"
-              maximumDate={new Date()}
-              accentColor={theme.colors.primary}
-              onValueChange={(_, d) => {
-                setPicking(false)
-                setDate(d)
-              }}
-              onDismiss={() => setPicking(false)}
-            />
-          ) : null}
-        </View>
-        <FormField label="Cost" placeholder="0.00" value={cost} onChangeText={setCost} keyboardType="decimal-pad" />
-        <FormField label="Notes" value={notes} onChangeText={setNotes} multiline style={styles.notes} />
-      </KeyboardAwareScrollView>
-    </View>
+      }>
+      <FormField
+        label="What was done"
+        placeholder="e.g. Replaced filter"
+        value={name}
+        onChangeText={setName}
+        autoCapitalize="sentences"
+        autoFocus
+      />
+      <View style={styles.row}>
+        <Text style={styles.label}>Date</Text>
+        {Platform.OS === 'ios' ? (
+          <DateTimePicker
+            value={date}
+            mode="date"
+            display="compact"
+            maximumDate={new Date()}
+            accentColor={theme.colors.primary}
+            onValueChange={(_, d) => setDate(d)}
+          />
+        ) : (
+          <PressableFeedback onPress={() => setPicking(true)} style={styles.dateButton} accessibilityRole="button">
+            <Text style={styles.dateText}>{formatDate(isoDay(date))}</Text>
+          </PressableFeedback>
+        )}
+        {Platform.OS !== 'ios' && picking ? (
+          <DateTimePicker
+            value={date}
+            mode="date"
+            presentation="dialog"
+            maximumDate={new Date()}
+            accentColor={theme.colors.primary}
+            onValueChange={(_, d) => {
+              setPicking(false)
+              setDate(d)
+            }}
+            onDismiss={() => setPicking(false)}
+          />
+        ) : null}
+      </View>
+      <FormField label="Cost" placeholder="0.00" value={cost} onChangeText={setCost} keyboardType="decimal-pad" />
+      <FormField label="Notes" value={notes} onChangeText={setNotes} multiline style={styles.notes} />
+    </FormSheet>
   )
 }
 
 const styles = StyleSheet.create((theme) => ({
-  root: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  scroll: {
-    flex: 1,
-  },
-  content: {
-    gap: theme.spacing(5),
-    padding: theme.spacing(4),
-    paddingBottom: theme.spacing(10),
-  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

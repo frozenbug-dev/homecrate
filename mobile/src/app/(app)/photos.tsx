@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import { FlatList, Text, View, useWindowDimensions } from 'react-native'
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler'
 import Animated, {
-  Easing,
   Extrapolation,
   interpolate,
   useAnimatedStyle,
@@ -25,23 +24,23 @@ import { entityQuery } from '@/lib/api/queries'
 import type { Attachment } from '@/lib/api/api'
 import { attachmentSource, splitAttachments } from '@/lib/attachments'
 import { useSession } from '@/lib/auth/session'
-import { measureSlot, photoAspect, setHiddenSlot, type PhotoSource, type SlotRect } from '@/lib/photo-transition'
-
-/** Drag this far, or flick down this fast, to close. */
-const DISMISS_DISTANCE = 120
-const DISMISS_VELOCITY = 900
+import {
+  CLOSE,
+  CLOSE_FADE,
+  DISMISS_DISTANCE,
+  DISMISS_VELOCITY,
+  dragScale,
+  FADE,
+  flightFrame,
+  measureSlot,
+  photoAspect,
+  setHiddenSlot,
+  SNAP_BACK,
+  type PhotoSource,
+  type SlotRect,
+} from '@/lib/photo-transition'
 
 const OPEN = { duration: 420, dampingRatio: 0.86 }
-const CLOSE = { duration: 380, dampingRatio: 0.9 }
-const CLOSE_FADE = { duration: 260, easing: Easing.out(Easing.cubic) }
-const SNAP_BACK = { damping: 20, stiffness: 220 }
-const FADE = { duration: 200 }
-
-/** How much the photo shrinks as it's dragged down. */
-function dragScale(dy: number, screenHeight: number) {
-  'worklet'
-  return interpolate(dy, [0, screenHeight * 0.5], [1, 0.65], Extrapolation.CLAMP)
-}
 const NO_RECT: SlotRect = { x: 0, y: 0, width: 0, height: 0, radius: 0 }
 
 /**
@@ -251,20 +250,10 @@ export default function PhotosScreen() {
   const backdropStyle = useAnimatedStyle(() => ({
     opacity: reveal.value * interpolate(dragY.value, [0, height * 0.4], [1, 0], Extrapolation.CLAMP),
   }))
-  const flightStyle = useAnimatedStyle(() => {
-    const a = from.value
-    const b = to.value
-    const t = progress.value
-    const mix = (u: number, v: number) => u + (v - u) * t
-    return {
-      opacity: flying.value,
-      left: mix(a.x, b.x),
-      top: mix(a.y, b.y),
-      width: mix(a.width, b.width),
-      height: mix(a.height, b.height),
-      borderRadius: mix(a.radius, b.radius),
-    }
-  })
+  const flightStyle = useAnimatedStyle(() => ({
+    opacity: flying.value,
+    ...flightFrame(from.value, to.value, progress.value),
+  }))
   const pagerStyle = useAnimatedStyle(() => ({
     opacity: pagerVisible.value,
     transform: [

@@ -2,16 +2,8 @@ import type { ButtonVariant } from '@expo/ui'
 import { ActivityIndicator, Text } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
+import type { ActionButtonProps } from './action-button.types'
 import { PressableFeedback } from './pressable-feedback'
-
-interface ActionButtonProps {
-  label: string
-  onPress: () => void
-  variant?: ButtonVariant
-  disabled?: boolean
-  busyLabel?: string
-  busy?: boolean
-}
 
 /**
  * Full-width iOS button in the system's prominent / bordered / plain styles.

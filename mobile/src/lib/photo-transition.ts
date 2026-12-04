@@ -1,5 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore, type ComponentRef, type RefObject } from 'react'
 import { Dimensions, type View } from 'react-native'
+import { Easing, Extrapolation, interpolate } from 'react-native-reanimated'
 
 /**
  * Shared state for the photo viewer's open/close morph: where each photo sits
@@ -83,4 +84,33 @@ export function rememberAspect(id: string, width?: number, height?: number) {
 
 export function photoAspect(id: string) {
   return aspects.get(id)
+}
+
+/* Viewer motion, shared by the item photo viewer and the capture review so both feel the same. */
+
+/** Drag this far, or flick down this fast, to close. */
+export const DISMISS_DISTANCE = 120
+export const DISMISS_VELOCITY = 900
+export const CLOSE = { duration: 380, dampingRatio: 0.9 }
+export const CLOSE_FADE = { duration: 260, easing: Easing.out(Easing.cubic) }
+export const SNAP_BACK = { damping: 20, stiffness: 220 }
+export const FADE = { duration: 200 }
+
+/** How much the photo shrinks as it's dragged down. */
+export function dragScale(dy: number, screenHeight: number) {
+  'worklet'
+  return interpolate(dy, [0, screenHeight * 0.5], [1, 0.65], Extrapolation.CLAMP)
+}
+
+/** Frame of the photo flying between two slots, `t` (0–1) of the way from `a` to `b`. */
+export function flightFrame(a: SlotRect, b: SlotRect, t: number) {
+  'worklet'
+  const mix = (u: number, v: number) => u + (v - u) * t
+  return {
+    left: mix(a.x, b.x),
+    top: mix(a.y, b.y),
+    width: mix(a.width, b.width),
+    height: mix(a.height, b.height),
+    borderRadius: mix(a.radius, b.radius),
+  }
 }

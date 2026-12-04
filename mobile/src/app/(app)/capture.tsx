@@ -39,6 +39,17 @@ import { Image } from '@/components/image'
 import { PressableFeedback } from '@/components/pressable-feedback'
 import { ZoomableImage } from '@/components/zoomable-image'
 import { useSession } from '@/lib/auth/session'
+import {
+  CLOSE,
+  CLOSE_FADE,
+  DISMISS_DISTANCE,
+  DISMISS_VELOCITY,
+  dragScale,
+  FADE,
+  flightFrame,
+  SNAP_BACK,
+  type SlotRect,
+} from '@/lib/photo-transition'
 import { getSheetRequest } from '@/lib/sheet-requests'
 import { enqueueUploads } from '@/lib/uploads'
 
@@ -114,7 +125,7 @@ export default function CaptureScreen() {
   const [previewUri, setPreviewUri] = useState<string | null>(null)
   const thumbs = useRef(new Map<string, ComponentRef<typeof View>>())
   const measureThumb = (uri: string) =>
-    new Promise<Rect | null>((resolve) => {
+    new Promise<SlotRect | null>((resolve) => {
       const view = thumbs.current.get(uri)
       if (!view) return resolve(null)
       view.measureInWindow((x, y, width, height) => resolve(width ? { x, y, width, height, radius: THUMB_RADIUS } : null))
@@ -324,30 +335,9 @@ export default function CaptureScreen() {
   )
 }
 
-interface Rect {
-  x: number
-  y: number
-  width: number
-  height: number
-  radius: number
-}
-
 const THUMB_RADIUS = 6
 
-/** Drag this far, or flick down this fast, to close (same as the item photo viewer). */
-const DISMISS_DISTANCE = 120
-const DISMISS_VELOCITY = 900
-const CLOSE = { duration: 380, dampingRatio: 0.9 }
-const CLOSE_FADE = { duration: 260, easing: Easing.out(Easing.cubic) }
-const SNAP_BACK = { damping: 20, stiffness: 220 }
-const FADE = { duration: 200 }
 const REMOVE = { duration: 220, easing: Easing.in(Easing.cubic) }
-
-/** How much the photo shrinks as it's dragged down. */
-function dragScale(dy: number, screenHeight: number) {
-  'worklet'
-  return interpolate(dy, [0, screenHeight * 0.5], [1, 0.65], Extrapolation.CLAMP)
-}
 
 /**
  * Full-screen review of the shots so far: swipe between them, pinch to zoom,
@@ -365,7 +355,7 @@ function ShotPreview({
   shots: Shot[]
   initialIndex: number
   onShow: (uri: string) => void
-  measureThumb: (uri: string) => Promise<Rect | null>
+  measureThumb: (uri: string) => Promise<SlotRect | null>
   onClose: () => void
   onDelete: (uri: string) => void
 }) {
@@ -382,8 +372,8 @@ function ShotPreview({
   const pagerVisible = useSharedValue(1)
   const flying = useSharedValue(0)
   const progress = useSharedValue(0)
-  const from = useSharedValue<Rect>({ x: 0, y: 0, width: 0, height: 0, radius: 0 })
-  const to = useSharedValue<Rect>({ x: 0, y: 0, width: 0, height: 0, radius: 0 })
+  const from = useSharedValue<SlotRect>({ x: 0, y: 0, width: 0, height: 0, radius: 0 })
+  const to = useSharedValue<SlotRect>({ x: 0, y: 0, width: 0, height: 0, radius: 0 })
   const canFlyBack = useSharedValue(false)
   const removing = useSharedValue(0)
 
@@ -499,20 +489,10 @@ function ShotPreview({
   const chromeStyle = useAnimatedStyle(() => ({
     opacity: reveal.get() * interpolate(Math.abs(dragY.get()), [0, 60], [1, 0], Extrapolation.CLAMP),
   }))
-  const flightStyle = useAnimatedStyle(() => {
-    const a = from.get()
-    const b = to.get()
-    const t = progress.get()
-    const mix = (u: number, v: number) => u + (v - u) * t
-    return {
-      opacity: flying.get(),
-      left: mix(a.x, b.x),
-      top: mix(a.y, b.y),
-      width: mix(a.width, b.width),
-      height: mix(a.height, b.height),
-      borderRadius: mix(a.radius, b.radius),
-    }
-  })
+  const flightStyle = useAnimatedStyle(() => ({
+    opacity: flying.get(),
+    ...flightFrame(from.get(), to.get(), progress.get()),
+  }))
 
   return (
     <Animated.View style={StyleSheet.absoluteFill} entering={reducedMotion ? undefined : FadeIn.duration(150)}>

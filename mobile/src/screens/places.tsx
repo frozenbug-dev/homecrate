@@ -52,14 +52,7 @@ export default function PlacesScreen() {
             />
           )
         }
-        refreshControl={
-          <RefreshControl
-            {...pull}
-            colors={[theme.colors.primary]}
-            tintColor={theme.colors.textMuted}
-            progressBackgroundColor={theme.colors.elevated}
-          />
-        }
+        refreshControl={<RefreshControl {...pull} />}
         renderItem={({ item }) => (
           <ListRow
             title={item.name}

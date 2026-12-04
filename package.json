@@ -1,0 +1,13 @@
+{
+  "name": "homebox-root",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "prepare": "skills install -y --agent claude-code github-copilot opencode zed && skills-npm"
+  },
+  "devDependencies": {
+    "@antfu/skills": "^0.1.3",
+    "skills": "1.8.1",
+    "skills-npm": "^4.1.0"
+  }
+}

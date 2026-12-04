@@ -2,11 +2,11 @@ import { Host, Switch } from '@expo/ui'
 import { useQuery } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
-import { Text, View } from 'react-native'
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
+import { Text } from 'react-native'
 import { StyleSheet } from 'react-native-unistyles'
 
 import { FormField } from '@/components/form-field'
+import { FormSheet } from '@/components/form-sheet'
 import { PressableFeedback } from '@/components/pressable-feedback'
 import { SegmentedControl } from '@/components/segmented-control'
 import { SheetHeader } from '@/components/sheet-header'
@@ -73,69 +73,52 @@ export default function EditFieldSheet() {
   }
 
   return (
-    <View style={styles.root}>
-      <SheetHeader
-        title={existing ? 'Edit field' : 'New field'}
-        left={{ label: 'Cancel', onPress: () => router.back() }}
-        right={{ label: patch.isPending ? 'Saving…' : 'Save', primary: true, disabled: !canSave, onPress: submit }}
-      />
-      <KeyboardAwareScrollView
-        bottomOffset={24}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-        style={styles.scroll}
-        contentContainerStyle={styles.content}>
-        <FormField
-          label="Name"
-          placeholder="e.g. Colour, Wattage"
-          value={name}
-          onChangeText={setName}
-          autoCapitalize="sentences"
-          autoFocus={!existing}
-          error={duplicateName ? 'This item already has a field with that name' : undefined}
+    <FormSheet
+      header={
+        <SheetHeader
+          title={existing ? 'Edit field' : 'New field'}
+          left={{ label: 'Cancel', onPress: () => router.back() }}
+          right={{ label: patch.isPending ? 'Saving…' : 'Save', primary: true, disabled: !canSave, onPress: submit }}
         />
-        {lockedType ? null : <SegmentedControl options={KINDS} value={kind} onChange={setKind} />}
-        {kind === 'text' ? (
-          <FormField label="Value" value={text} onChangeText={setText} submitKeyType="done" onSubmit={submit} />
-        ) : kind === 'number' ? (
-          <FormField
-            label="Value"
-            placeholder="0"
-            value={number}
-            onChangeText={setNumber}
-            keyboardType="numbers-and-punctuation"
-            error={numberInvalid ? 'Whole numbers only' : undefined}
-            submitKeyType="done"
-            onSubmit={submit}
-          />
-        ) : (
-          <Host matchContents={{ vertical: true }} style={styles.switch}>
-            <Switch label={trimmedName || 'Value'} value={bool} onValueChange={setBool} />
-          </Host>
-        )}
-        {existing ? (
-          <PressableFeedback onPress={remove} style={styles.delete} accessibilityRole="button" disabled={patch.isPending}>
-            <Text style={styles.deleteText}>Delete field</Text>
-          </PressableFeedback>
-        ) : null}
-      </KeyboardAwareScrollView>
-    </View>
+      }>
+      <FormField
+        label="Name"
+        placeholder="e.g. Colour, Wattage"
+        value={name}
+        onChangeText={setName}
+        autoCapitalize="sentences"
+        autoFocus={!existing}
+        error={duplicateName ? 'This item already has a field with that name' : undefined}
+      />
+      {lockedType ? null : <SegmentedControl options={KINDS} value={kind} onChange={setKind} />}
+      {kind === 'text' ? (
+        <FormField label="Value" value={text} onChangeText={setText} submitKeyType="done" onSubmit={submit} />
+      ) : kind === 'number' ? (
+        <FormField
+          label="Value"
+          placeholder="0"
+          value={number}
+          onChangeText={setNumber}
+          keyboardType="numbers-and-punctuation"
+          error={numberInvalid ? 'Whole numbers only' : undefined}
+          submitKeyType="done"
+          onSubmit={submit}
+        />
+      ) : (
+        <Host matchContents={{ vertical: true }} style={styles.switch}>
+          <Switch label={trimmedName || 'Value'} value={bool} onValueChange={setBool} />
+        </Host>
+      )}
+      {existing ? (
+        <PressableFeedback onPress={remove} style={styles.delete} accessibilityRole="button" disabled={patch.isPending}>
+          <Text style={styles.deleteText}>Delete field</Text>
+        </PressableFeedback>
+      ) : null}
+    </FormSheet>
   )
 }
 
 const styles = StyleSheet.create((theme) => ({
-  root: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  scroll: {
-    flex: 1,
-  },
-  content: {
-    gap: theme.spacing(5),
-    padding: theme.spacing(4),
-    paddingBottom: theme.spacing(10),
-  },
   switch: {
     width: '100%',
   },

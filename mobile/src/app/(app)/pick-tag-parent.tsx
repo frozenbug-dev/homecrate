@@ -1,13 +1,12 @@
-import { FlashList } from '@shopify/flash-list'
 import { useQuery } from '@tanstack/react-query'
 import * as Haptics from 'expo-haptics'
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
-import { StyleSheet, useUnistyles } from 'react-native-unistyles'
+import { View } from 'react-native'
+import { StyleSheet } from 'react-native-unistyles'
 
 import { Icon } from '@/components/icon'
-import { PressableFeedback } from '@/components/pressable-feedback'
+import { PickerList, PickerRow } from '@/components/picker'
 import { SearchField } from '@/components/search-field'
 import { SheetHeader } from '@/components/sheet-header'
 import { TagDot } from '@/components/tag-chip'
@@ -28,7 +27,6 @@ interface Row {
 /** Picks the parent of a tag: any tag outside its own subtree, or top level. */
 export default function PickTagParentSheet() {
   const router = useRouter()
-  const { theme } = useUnistyles()
   const { api } = useSession()
   const request = useSheetRequest('tagParent')
   const tags = useQuery(tagsQuery(api))
@@ -70,47 +68,32 @@ export default function PickTagParentSheet() {
     <View style={styles.root}>
       <SheetHeader title="Parent tag" left={{ label: 'Cancel', onPress: () => router.back() }} />
       <SearchField placeholder="Search tags" value={search} onChangeText={setSearch} autoFocus={false} />
-      {tags.isPending ? (
-        <ActivityIndicator style={styles.loading} color={theme.colors.textMuted} />
-      ) : (
-        <FlashList
-          data={rows}
-          keyExtractor={(r) => r.id}
-          keyboardDismissMode="interactive"
-          keyboardShouldPersistTaps="handled"
-          renderItem={({ item }) => {
-            const top = item.id === TOP_LEVEL
-            const selected = top ? request.selectedId === null : item.id === request.selectedId
-            return (
-              <PressableFeedback
-                style={styles.row(search ? 0 : item.depth)}
-                onPress={() => select(top ? null : item.id, item.name)}
-                accessibilityRole="button"
-                accessibilityState={{ selected }}
-                accessibilityLabel={item.path || item.name}>
-                <View style={styles.dot}>
-                  {top ? (
-                    <Icon name={{ ios: 'minus.circle', android: 'block' }} size={18} />
-                  ) : (
-                    <TagDot color={item.color} size={10} />
-                  )}
-                </View>
-                <View style={styles.text}>
-                  <Text style={styles.name(selected)} numberOfLines={1}>
-                    {item.name}
-                  </Text>
-                  {search && item.depth > 0 ? (
-                    <Text style={styles.path} numberOfLines={1}>
-                      {item.path}
-                    </Text>
-                  ) : null}
-                </View>
-                {selected ? <Icon name={{ ios: 'checkmark', android: 'check' }} size={18} color={theme.colors.primary} /> : null}
-              </PressableFeedback>
-            )
-          }}
-        />
-      )}
+      <PickerList
+        loading={tags.isPending}
+        data={rows}
+        keyExtractor={(r) => r.id}
+        renderItem={({ item }) => {
+          const top = item.id === TOP_LEVEL
+          const selected = top ? request.selectedId === null : item.id === request.selectedId
+          return (
+            <PickerRow
+              name={item.name}
+              depth={search ? 0 : item.depth}
+              path={search && item.depth > 0 ? item.path : undefined}
+              leading={
+                top ? (
+                  <Icon name={{ ios: 'minus.circle', android: 'block' }} size={18} />
+                ) : (
+                  <TagDot color={item.color} size={10} />
+                )
+              }
+              selected={selected}
+              onPress={() => select(top ? null : item.id, item.name)}
+              accessibilityLabel={item.path || item.name}
+            />
+          )
+        }}
+      />
     </View>
   )
 }
@@ -119,33 +102,5 @@ const styles = StyleSheet.create((theme) => ({
   root: {
     flex: 1,
     backgroundColor: theme.colors.background,
-  },
-  loading: {
-    paddingVertical: theme.spacing(10),
-  },
-  row: (depth: number) => ({
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: theme.spacing(3),
-    minHeight: 48,
-    paddingLeft: theme.spacing(4) + depth * theme.spacing(5),
-    paddingRight: theme.spacing(4),
-    overflow: 'hidden',
-  }),
-  dot: {
-    width: 18,
-    alignItems: 'center',
-  },
-  text: {
-    flex: 1,
-  },
-  name: (selected: boolean) => ({
-    ...theme.type.body,
-    fontWeight: selected ? '600' : '400',
-    color: selected ? theme.colors.primary : theme.colors.text,
-  }),
-  path: {
-    ...theme.type.meta,
-    color: theme.colors.textMuted,
   },
 }))

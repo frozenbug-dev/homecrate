@@ -75,3 +75,7 @@ frontend/playwright/.cache/
 # Personal mise overrides (the shared config is mise.toml)
 mise.local.toml
 mise.local.lock
+
+# Agent skills (restored from skills-lock.json by `pnpm install` at repo root)
+.agents/
+.claude/skills/

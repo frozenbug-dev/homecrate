@@ -3,10 +3,10 @@ import * as Haptics from 'expo-haptics'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { FormField } from '@/components/form-field'
+import { FormSheet } from '@/components/form-sheet'
 import { icons } from '@/components/icon'
 import { PropertyChip } from '@/components/property-chip'
 import { PressableFeedback } from '@/components/pressable-feedback'
@@ -68,86 +68,72 @@ export default function EditTagSheet() {
   }
 
   return (
-    <View style={styles.root}>
-      <SheetHeader
-        title={id ? 'Edit tag' : 'New tag'}
-        left={{ label: 'Cancel', onPress: () => router.back() }}
-        right={{ label: save.isPending ? 'Saving…' : 'Save', primary: true, disabled: !name.trim() || save.isPending, onPress: submit }}
-      />
-      {/* Same setup as the new-item sheet: a plain ScrollView gets scrolled up
-          under the header when the autofocused field opens the keyboard (iOS). */}
-      <KeyboardAwareScrollView
-        bottomOffset={24}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-        style={styles.scroll}
-        contentContainerStyle={styles.content}>
-        <FormField
-          label="Name"
-          value={name}
-          onChangeText={setName}
-          autoCapitalize="words"
-          autoFocus={!id}
-          submitKeyType="done"
-          onSubmit={submit}
+    <FormSheet contentStyle={styles.content}
+      header={
+        <SheetHeader
+          title={id ? 'Edit tag' : 'New tag'}
+          left={{ label: 'Cancel', onPress: () => router.back() }}
+          right={{ label: save.isPending ? 'Saving…' : 'Save', primary: true, disabled: !name.trim() || save.isPending, onPress: submit }}
         />
-        <View style={styles.group}>
-          <Text style={styles.label}>Parent tag</Text>
-          <View style={styles.chipRow}>
-            <PropertyChip
-              icon={icons.tag}
-              label={parent?.name ?? 'None (top level)'}
-              empty={!parent}
-              accessibilityLabel={`Parent tag: ${parent?.name ?? 'none'}. Change`}
-              onPress={pickParent}
-            />
-          </View>
+      }>
+      <FormField
+        label="Name"
+        value={name}
+        onChangeText={setName}
+        autoCapitalize="words"
+        autoFocus={!id}
+        submitKeyType="done"
+        onSubmit={submit}
+      />
+      <View style={styles.group}>
+        <Text style={styles.label}>Parent tag</Text>
+        <View style={styles.chipRow}>
+          <PropertyChip
+            icon={icons.tag}
+            label={parent?.name ?? 'None (top level)'}
+            empty={!parent}
+            accessibilityLabel={`Parent tag: ${parent?.name ?? 'none'}. Change`}
+            onPress={pickParent}
+          />
         </View>
-        <View style={styles.group}>
-          <Text style={styles.label}>Colour</Text>
-          <View style={styles.swatches} accessibilityRole="radiogroup">
-            {TAG_COLORS.map((c) => {
-              const selected = c.value.toLowerCase() === color.toLowerCase()
-              return (
-                <PressableFeedback
-                  key={c.value}
-                  onPress={() => {
-                    Haptics.selectionAsync()
-                    setColor(c.value)
-                  }}
-                  borderless
-                  feedback="scale"
-                  style={styles.swatch(selected)}
-                  accessibilityRole="radio"
-                  accessibilityState={{ checked: selected }}
-                  accessibilityLabel={c.name}>
-                  <View style={[styles.swatchFill, { backgroundColor: c.value }]} />
-                </PressableFeedback>
-              )
-            })}
-          </View>
+      </View>
+      <View style={styles.group}>
+        <Text style={styles.label}>Colour</Text>
+        <View style={styles.swatches} accessibilityRole="radiogroup">
+          {TAG_COLORS.map((c) => {
+            const selected = c.value.toLowerCase() === color.toLowerCase()
+            return (
+              <PressableFeedback
+                key={c.value}
+                onPress={() => {
+                  Haptics.selectionAsync()
+                  setColor(c.value)
+                }}
+                borderless
+                feedback="scale"
+                style={styles.swatch(selected)}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: selected }}
+                accessibilityLabel={c.name}>
+                <View style={[styles.swatchFill, { backgroundColor: c.value }]} />
+              </PressableFeedback>
+            )
+          })}
         </View>
-        <View style={styles.preview}>
-          <View style={[styles.previewDot, { backgroundColor: color }]} />
-          <Text style={styles.previewText}>{name.trim() || 'Tag name'}</Text>
-        </View>
-        {save.isError ? <Text style={{ color: theme.colors.danger }}>{save.error.message}</Text> : null}
-      </KeyboardAwareScrollView>
-    </View>
+      </View>
+      <View style={styles.preview}>
+        <View style={[styles.previewDot, { backgroundColor: color }]} />
+        <Text style={styles.previewText}>{name.trim() || 'Tag name'}</Text>
+      </View>
+      {save.isError ? <Text style={{ color: theme.colors.danger }}>{save.error.message}</Text> : null}
+    </FormSheet>
   )
 }
 
 const styles = StyleSheet.create((theme) => ({
-  root: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  scroll: {
-    flex: 1,
-  },
   content: {
     gap: theme.spacing(6),
-    padding: theme.spacing(4),
+    paddingBottom: theme.spacing(4),
   },
   group: {
     gap: theme.spacing(2),

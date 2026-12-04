@@ -5,10 +5,10 @@ import * as Haptics from 'expo-haptics'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useRef, useState } from 'react'
 import { Alert, ScrollView, Text, View, type TextInputInstance } from 'react-native'
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { FormField } from '@/components/form-field'
+import { FormSheet } from '@/components/form-sheet'
 import { Image } from '@/components/image'
 import { Icon, icons } from '@/components/icon'
 import { PressableFeedback } from '@/components/pressable-feedback'
@@ -155,211 +155,197 @@ export default function NewItemSheet() {
   const what = isPlace ? 'place' : 'item'
 
   return (
-    <View style={styles.root}>
-      <form.Subscribe selector={(s) => [s.isSubmitting, !s.values.name.trim()] as const}>
-        {([isSubmitting, empty]) => (
-          <SheetHeader
-            title={isPlace ? 'New place' : 'New item'}
-            left={{ label: added ? 'Done' : 'Cancel', onPress: () => router.back() }}
-            right={{
-              label: isSubmitting ? 'Adding…' : 'Add',
-              primary: true,
-              disabled: isSubmitting || empty,
-              onPress: form.handleSubmit,
-            }}
-          />
-        )}
-      </form.Subscribe>
-      <KeyboardAwareScrollView
-        bottomOffset={24}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-        contentContainerStyle={styles.content}>
-        <form.Field name="name" validators={{ onSubmit: ({ value }) => (value.trim() ? undefined : 'Give it a name') }}>
-          {(field) => (
-            <FormField
-              ref={nameRef}
-              label="Name"
-              placeholder={isPlace ? 'Garage, Shelf 2, Blue box…' : 'Cordless drill'}
-              value={field.state.value}
-              onChangeText={field.handleChange}
-              onBlur={field.handleBlur}
-              error={field.state.meta.errors[0] as string | undefined}
-              autoCapitalize="words"
-              autoFocus
+    <FormSheet
+      header={
+        <form.Subscribe selector={(s) => [s.isSubmitting, !s.values.name.trim()] as const}>
+          {([isSubmitting, empty]) => (
+            <SheetHeader
+              title={isPlace ? 'New place' : 'New item'}
+              left={{ label: added ? 'Done' : 'Cancel', onPress: () => router.back() }}
+              right={{
+                label: isSubmitting ? 'Adding…' : 'Add',
+                primary: true,
+                disabled: isSubmitting || empty,
+                onPress: form.handleSubmit,
+              }}
             />
           )}
-        </form.Field>
+        </form.Subscribe>
+      }>
+      <form.Field name="name" validators={{ onSubmit: ({ value }) => (value.trim() ? undefined : 'Give it a name') }}>
+        {(field) => (
+          <FormField
+            ref={nameRef}
+            label="Name"
+            placeholder={isPlace ? 'Garage, Shelf 2, Blue box…' : 'Cordless drill'}
+            value={field.state.value}
+            onChangeText={field.handleChange}
+            onBlur={field.handleBlur}
+            error={field.state.meta.errors[0] as string | undefined}
+            autoCapitalize="words"
+            autoFocus
+          />
+        )}
+      </form.Field>
 
-        {photos.length ? (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.photos}>
-            <PressableFeedback
-              onPress={takePhotos}
-              feedback="scale"
-              style={[styles.camera, styles.photo]}
-              accessibilityRole="button"
-              accessibilityLabel="Take more photos">
-              <Icon name={{ ios: 'camera', android: 'photo_camera' }} size={22} color={theme.colors.textMuted} />
-              <Text style={styles.cameraLabel}>Add</Text>
-            </PressableFeedback>
-            {photos.map((p, i) => (
-              <PressableFeedback
-                key={p.uri}
-                onPress={() => {
-                  Haptics.selectionAsync()
-                  setPhotos((all) => all.filter((x) => x.uri !== p.uri))
-                }}
-                feedback="scale"
-                style={styles.photo}
-                accessibilityRole="button"
-                accessibilityLabel={`Photo ${i + 1}${i === 0 ? ', cover' : ''}. Remove`}>
-                <Image source={{ uri: p.uri }} style={styles.photoImage} contentFit="cover" />
-                <View style={styles.remove}>
-                  <Icon name={{ ios: 'xmark', android: 'close' }} size={12} color="#ffffff" />
-                </View>
-              </PressableFeedback>
-            ))}
-          </ScrollView>
-        ) : (
+      {photos.length ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.photos}>
           <PressableFeedback
             onPress={takePhotos}
             feedback="scale"
-            style={[styles.camera, styles.cameraWide]}
+            style={[styles.camera, styles.photo]}
             accessibilityRole="button"
-            accessibilityLabel="Take photos">
-            <Icon name={{ ios: 'camera', android: 'photo_camera' }} size={26} color={theme.colors.textMuted} />
-            <Text style={styles.cameraLabel}>Take photos</Text>
+            accessibilityLabel="Take more photos">
+            <Icon name={{ ios: 'camera', android: 'photo_camera' }} size={22} color={theme.colors.textMuted} />
+            <Text style={styles.cameraLabel}>Add</Text>
           </PressableFeedback>
-        )}
+          {photos.map((p, i) => (
+            <PressableFeedback
+              key={p.uri}
+              onPress={() => {
+                Haptics.selectionAsync()
+                setPhotos((all) => all.filter((x) => x.uri !== p.uri))
+              }}
+              feedback="scale"
+              style={styles.photo}
+              accessibilityRole="button"
+              accessibilityLabel={`Photo ${i + 1}${i === 0 ? ', cover' : ''}. Remove`}>
+              <Image source={{ uri: p.uri }} style={styles.photoImage} contentFit="cover" />
+              <View style={styles.remove}>
+                <Icon name={{ ios: 'xmark', android: 'close' }} size={12} color="#ffffff" />
+              </View>
+            </PressableFeedback>
+          ))}
+        </ScrollView>
+      ) : (
+        <PressableFeedback
+          onPress={takePhotos}
+          feedback="scale"
+          style={[styles.camera, styles.cameraWide]}
+          accessibilityRole="button"
+          accessibilityLabel="Take photos">
+          <Icon name={{ ios: 'camera', android: 'photo_camera' }} size={26} color={theme.colors.textMuted} />
+          <Text style={styles.cameraLabel}>Take photos</Text>
+        </PressableFeedback>
+      )}
 
-        <View style={styles.chips}>
-          <PropertyChip
-            icon={icons.place}
-            label={place?.name ?? (isPlace ? 'Top level' : 'No place')}
-            empty={!place}
-            accessibilityLabel={`${isPlace ? 'Inside' : 'Place'}: ${place?.name ?? 'none'}. Change`}
-            onPress={() =>
-              sheets.pickPlace({
-                title: isPlace ? 'Inside' : 'Place',
-                selectedId: place?.id ?? null,
-                allowTopLevel: isPlace,
-                onSelect: (p) => {
-                  setPlace(p.id ? p : null)
-                  Haptics.selectionAsync()
-                },
-              })
-            }
-          />
-          {!isPlace ? (
-            <PropertyChip
-              icon={icons.tag}
-              label={tagNames.length ? tagNames.join(', ') : 'Tags'}
-              empty={!tagNames.length}
-              onPress={() => sheets.pickTags({ selectedIds: tagIds, onChange: setTagIds })}
-            />
-          ) : null}
-        </View>
-
+      <View style={styles.chips}>
+        <PropertyChip
+          icon={icons.place}
+          label={place?.name ?? (isPlace ? 'Top level' : 'No place')}
+          empty={!place}
+          accessibilityLabel={`${isPlace ? 'Inside' : 'Place'}: ${place?.name ?? 'none'}. Change`}
+          onPress={() =>
+            sheets.pickPlace({
+              title: isPlace ? 'Inside' : 'Place',
+              selectedId: place?.id ?? null,
+              allowTopLevel: isPlace,
+              onSelect: (p) => {
+                setPlace(p.id ? p : null)
+                Haptics.selectionAsync()
+              },
+            })
+          }
+        />
         {!isPlace ? (
-          <form.Field name="quantity">
+          <PropertyChip
+            icon={icons.tag}
+            label={tagNames.length ? tagNames.join(', ') : 'Tags'}
+            empty={!tagNames.length}
+            onPress={() => sheets.pickTags({ selectedIds: tagIds, onChange: setTagIds })}
+          />
+        ) : null}
+      </View>
+
+      {!isPlace ? (
+        <form.Field name="quantity">
+          {(field) => (
+            <FormField
+              label="Quantity"
+              value={field.state.value}
+              onChangeText={field.handleChange}
+              keyboardType="number-pad"
+              inputMode="numeric"
+              selectTextOnFocus
+            />
+          )}
+        </form.Field>
+      ) : null}
+
+      {scanned && !isPlace ? (
+        <View style={styles.pair}>
+          <form.Field name="manufacturer">
             {(field) => (
-              <FormField
-                label="Quantity"
-                value={field.state.value}
-                onChangeText={field.handleChange}
-                keyboardType="number-pad"
-                inputMode="numeric"
-                selectTextOnFocus
-              />
+              <View style={styles.flex}>
+                <FormField
+                  label="Manufacturer"
+                  placeholder="Optional"
+                  value={field.state.value}
+                  onChangeText={field.handleChange}
+                  autoCapitalize="words"
+                />
+              </View>
             )}
           </form.Field>
-        ) : null}
+          <form.Field name="modelNumber">
+            {(field) => (
+              <View style={styles.flex}>
+                <FormField
+                  label="Model number"
+                  placeholder="Optional"
+                  value={field.state.value}
+                  onChangeText={field.handleChange}
+                  autoCapitalize="characters"
+                  autoCorrect={false}
+                />
+              </View>
+            )}
+          </form.Field>
+        </View>
+      ) : null}
 
-        {scanned && !isPlace ? (
-          <View style={styles.pair}>
-            <form.Field name="manufacturer">
-              {(field) => (
-                <View style={styles.flex}>
-                  <FormField
-                    label="Manufacturer"
-                    placeholder="Optional"
-                    value={field.state.value}
-                    onChangeText={field.handleChange}
-                    autoCapitalize="words"
-                  />
-                </View>
-              )}
-            </form.Field>
-            <form.Field name="modelNumber">
-              {(field) => (
-                <View style={styles.flex}>
-                  <FormField
-                    label="Model number"
-                    placeholder="Optional"
-                    value={field.state.value}
-                    onChangeText={field.handleChange}
-                    autoCapitalize="characters"
-                    autoCorrect={false}
-                  />
-                </View>
-              )}
-            </form.Field>
-          </View>
-        ) : null}
+      <form.Field name="description">
+        {(field) => (
+          <FormField
+            label="Description"
+            placeholder="Optional"
+            value={field.state.value}
+            onChangeText={field.handleChange}
+            multiline
+            autoCapitalize="sentences"
+            style={styles.multiline}
+          />
+        )}
+      </form.Field>
 
-        <form.Field name="description">
-          {(field) => (
-            <FormField
-              label="Description"
-              placeholder="Optional"
-              value={field.state.value}
-              onChangeText={field.handleChange}
-              multiline
-              autoCapitalize="sentences"
-              style={styles.multiline}
-            />
-          )}
-        </form.Field>
+      <form.Field name="notes">
+        {(field) => (
+          <FormField
+            label="Notes"
+            placeholder="Optional"
+            value={field.state.value}
+            onChangeText={field.handleChange}
+            multiline
+            autoCapitalize="sentences"
+            style={styles.multiline}
+            onSubmit={form.handleSubmit}
+          />
+        )}
+      </form.Field>
 
-        <form.Field name="notes">
-          {(field) => (
-            <FormField
-              label="Notes"
-              placeholder="Optional"
-              value={field.state.value}
-              onChangeText={field.handleChange}
-              multiline
-              autoCapitalize="sentences"
-              style={styles.multiline}
-              onSubmit={form.handleSubmit}
-            />
-          )}
-        </form.Field>
-
-        <Host matchContents={{ vertical: true }} style={styles.switch}>
-          <Switch label={`Add another ${what} after this`} value={addAnother} onValueChange={setAddAnother} />
-        </Host>
-        {added ? (
-          <Text style={styles.added} accessibilityLiveRegion="polite">
-            {added} added
-          </Text>
-        ) : null}
-      </KeyboardAwareScrollView>
-
-    </View>
+      <Host matchContents={{ vertical: true }} style={styles.switch}>
+        <Switch label={`Add another ${what} after this`} value={addAnother} onValueChange={setAddAnother} />
+      </Host>
+      {added ? (
+        <Text style={styles.added} accessibilityLiveRegion="polite">
+          {added} added
+        </Text>
+      ) : null}
+    </FormSheet>
   )
 }
 
 const styles = StyleSheet.create((theme) => ({
-  root: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  content: {
-    gap: theme.spacing(5),
-    padding: theme.spacing(4),
-    paddingBottom: theme.spacing(10),
-  },
   pair: {
     flexDirection: 'row',
     gap: theme.spacing(3),

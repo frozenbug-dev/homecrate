@@ -126,9 +126,6 @@ export function EntityList({
         <RefreshControl
           {...pull}
           progressViewOffset={edgeToEdge ? refreshOffset : undefined}
-          colors={[theme.colors.primary]}
-          tintColor={theme.colors.textMuted}
-          progressBackgroundColor={theme.colors.elevated}
         />
       }
       renderItem={({ item }) => (

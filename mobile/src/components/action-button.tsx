@@ -1,15 +1,7 @@
-import { Button, Host, type ButtonVariant } from '@expo/ui'
+import { Button, Host } from '@expo/ui'
 import { StyleSheet } from 'react-native-unistyles'
 
-interface ActionButtonProps {
-  label: string
-  onPress: () => void
-  variant?: ButtonVariant
-  disabled?: boolean
-  /** Shown instead of the label while an action runs; also disables the button. */
-  busyLabel?: string
-  busy?: boolean
-}
+import type { ActionButtonProps } from './action-button.types'
 
 /** Full-width native button (SwiftUI on iOS, Material 3 on Android). */
 export function ActionButton({ label, onPress, variant = 'filled', disabled, busy, busyLabel }: ActionButtonProps) {

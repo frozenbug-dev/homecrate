@@ -133,9 +133,6 @@ export default function ItemDetailScreen() {
     <RefreshControl
       {...pull}
       progressViewOffset={photos.length ? rt.insets.top + 56 : undefined}
-      colors={[theme.colors.primary]}
-      tintColor={theme.colors.textMuted}
-      progressBackgroundColor={theme.colors.elevated}
     />
   )
 
