@@ -206,10 +206,8 @@
         "global": {
             "copy_text": {
                 "continue": "Tęsti",
-                "documentation": "dokumentas",
                 "failed_to_copy": "Nepavyko nukopijuoti teksto į mainų sritį",
-                "https_required": "kadangi reikalingas HTTPS",
-                "learn_more": "Sužinokite daugiau mūsų"
+                "https_required": "kadangi reikalingas HTTPS"
             },
             "date_time": {
                 "ago": "{0} prieš",
@@ -458,7 +456,7 @@
         "entity": "Objektas",
         "entity_type": "Objekto tipas",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Versija: { version } Versijos numeris: { build } '</a>'"
         },
         "github": "GitHub projektas",

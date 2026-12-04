@@ -107,10 +107,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "dokumentáció",
                 "failed_to_copy": "Nem sikerült a szöveget a vágólapra másolni",
-                "https_required": "mert a HTTPS kötelező",
-                "learn_more": "Tudj meg többet itt:"
+                "https_required": "mert a HTTPS kötelező"
             },
             "date_time": {
                 "ago": "{0} ezelőtt",
@@ -281,7 +279,7 @@
         "edit": "Szerkesztés",
         "email": "Email",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Verzió: { version } Build: { build } '</a>'"
         },
         "github": "Github projekt",

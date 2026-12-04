@@ -136,10 +136,8 @@
         "global": {
             "copy_text": {
                 "continue": "계속하기",
-                "documentation": "도움말",
                 "failed_to_copy": "클립보드 복사 실패",
-                "https_required": "HTTPS 연결이 필요합니다",
-                "learn_more": "자세히 알아보기"
+                "https_required": "HTTPS 연결이 필요합니다"
             },
             "date_time": {
                 "ago": "{0} 전",
@@ -384,7 +382,7 @@
         "edit": "편집",
         "email": "Email",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Build: { build } '</a>'"
         },
         "github": "GitHub 프로젝트",

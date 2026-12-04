@@ -192,10 +192,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "dokümantasyon",
                 "failed_to_copy": "Metin panoya kopyalanamadı",
-                "https_required": "çünkü HTTPS gereklidir",
-                "learn_more": "Daha fazla bilgi edinmek için"
+                "https_required": "çünkü HTTPS gereklidir"
             },
             "date_time": {
                 "ago": "{0} önce",
@@ -349,7 +347,7 @@
         "edit": "Düzenle",
         "email": "Elektronik posta",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Sürüm: { version } Yapı: { build }'</a>"
         },
         "github": "GitHub Projesi",

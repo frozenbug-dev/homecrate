@@ -206,10 +206,8 @@
         "global": {
             "copy_text": {
                 "continue": "Pokračovať",
-                "documentation": "Dokumentácia",
                 "failed_to_copy": "Nepodarilo sa skopírovať text do schránky",
-                "https_required": "Pretože sa vyžaduje protokol HTTPS",
-                "learn_more": "Viac informácií nájdete v našom"
+                "https_required": "Pretože sa vyžaduje protokol HTTPS"
             },
             "date_time": {
                 "ago": "Pred {0}",
@@ -458,7 +456,7 @@
         "entity": "Entita",
         "entity_type": "Typ entity",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Verzia: { version } Zostavenie: { build } '</a>'"
         },
         "github": "Projekt GitHub",

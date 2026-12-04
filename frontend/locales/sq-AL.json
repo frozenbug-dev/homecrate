@@ -16,10 +16,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "Dokumentacioni",
                 "failed_to_copy": "Kopjimi i tekstit në memorien e përkohshme dështoi",
-                "https_required": "sepse kërkohet HTTPS",
-                "learn_more": "Mëso më shumë në"
+                "https_required": "sepse kërkohet HTTPS"
             },
             "date_time": {
                 "ago": "{0} më parë",

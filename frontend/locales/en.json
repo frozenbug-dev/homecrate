@@ -265,11 +265,11 @@
         },
         "global": {
             "copy_text": {
+                "blocked_hint": "Your browser blocked access to the clipboard. Copy the text manually instead.",
                 "continue": "Continue",
-                "documentation": "documentation",
                 "failed_to_copy": "Failed to copy text to clipboard",
                 "https_required": "because HTTPS is required",
-                "learn_more": "Learn more in our"
+                "https_required_hint": "Browsers only allow copying to the clipboard on pages served over HTTPS (or localhost)."
             },
             "date_time": {
                 "ago": "{0} ago",
@@ -871,7 +871,7 @@
         "entity_type": "Entity Type",
         "entity_types": "Entity Types",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Build: { build } '</a>'"
         },
         "github": "GitHub Project",

@@ -206,10 +206,8 @@
         "global": {
             "copy_text": {
                 "continue": "继续",
-                "documentation": "用户手册",
                 "failed_to_copy": "复制失败",
-                "https_required": "请在HTTPS环境下使用",
-                "learn_more": "如果想要了解详情，请访问我们的"
+                "https_required": "请在HTTPS环境下使用"
             },
             "date_time": {
                 "ago": "{0} 之前",
@@ -458,7 +456,7 @@
         "entity": "实体",
         "entity_type": "实体类型",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API接口'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API接口'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' 版本号: { version } 构建号: { build } '</a>'"
         },
         "github": "Github项目",

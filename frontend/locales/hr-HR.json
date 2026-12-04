@@ -206,10 +206,8 @@
         "global": {
             "copy_text": {
                 "continue": "Nastavi",
-                "documentation": "dokumentacija",
                 "failed_to_copy": "Nije uspjelo kopiranje teksta u međuspremnik",
-                "https_required": "jer je HTTPS potreban",
-                "learn_more": "Saznajte više u našem"
+                "https_required": "jer je HTTPS potreban"
             },
             "date_time": {
                 "ago": "{0} prije",

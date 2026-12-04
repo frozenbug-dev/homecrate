@@ -38,15 +38,11 @@
           {{ isNotHttps ? $t("components.global.copy_text.https_required") : "" }}
         </AlertDialogTitle>
         <AlertDialogDescription class="text-sm">
-          {{ $t("components.global.copy_text.learn_more") }}
-          <a
-            href="https://homebox.software/en/user-guide/tips-tricks.html#copy-to-clipboard"
-            class="text-primary hover:underline"
-            target="_blank"
-            rel="noopener"
-          >
-            {{ $t("components.global.copy_text.documentation") }}
-          </a>
+          {{
+            isNotHttps
+              ? $t("components.global.copy_text.https_required_hint")
+              : $t("components.global.copy_text.blocked_hint")
+          }}
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>

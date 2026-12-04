@@ -65,10 +65,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "dokumentasi",
                 "failed_to_copy": "Gagal menyalin teks",
-                "https_required": "karena wajib menggunakan HTTPS",
-                "learn_more": "Pelajari lebih lanjut di"
+                "https_required": "karena wajib menggunakan HTTPS"
             },
             "date_time": {
                 "ago": "{0} lalu",
@@ -170,7 +168,7 @@
         "edit": "Sunting",
         "email": "Email",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Versi: { version } Build: { build } '</a>'"
         },
         "github": "Proyek GitHub",

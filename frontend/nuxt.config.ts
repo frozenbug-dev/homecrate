@@ -35,6 +35,10 @@ export default defineNuxtConfig({
         ws: true,
         changeOrigin: true,
       },
+      "/swagger": {
+        target: "http://localhost:7745/swagger",
+        changeOrigin: true,
+      },
     },
   },
 

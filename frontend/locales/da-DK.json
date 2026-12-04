@@ -206,10 +206,8 @@
         "global": {
             "copy_text": {
                 "continue": "Fortsæt",
-                "documentation": "Dokumentation",
                 "failed_to_copy": "Kunne ikke kopiere tekst til Udklipsholder",
-                "https_required": "fordi HTTPS er nødvendig",
-                "learn_more": "Lær mere i vores"
+                "https_required": "fordi HTTPS er nødvendig"
             },
             "date_time": {
                 "ago": "{0} siden",
@@ -458,7 +456,7 @@
         "entity": "Enhed",
         "entity_type": "Enhedstype",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Build: { build } '</a>'"
         },
         "github": "GitHub projekt",

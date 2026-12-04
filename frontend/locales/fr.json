@@ -206,10 +206,8 @@
         "global": {
             "copy_text": {
                 "continue": "continuer",
-                "documentation": "la documentation",
                 "failed_to_copy": "Impossible de copier le lien dans le presse-papiers",
-                "https_required": "parce que HTTPS est requis",
-                "learn_more": "Pour en savoir plus, consultez notre"
+                "https_required": "parce que HTTPS est requis"
             },
             "date_time": {
                 "ago": "Il y a {0}",
@@ -458,7 +456,7 @@
         "entity": "Objet",
         "entity_type": "Type d'objet",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version : { version } Build : { build } '</a>'"
         },
         "github": "Projet GitHub",

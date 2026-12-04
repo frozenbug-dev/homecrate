@@ -206,10 +206,8 @@
         "global": {
             "copy_text": {
                 "continue": "Συνέχεια",
-                "documentation": "τεκμηρίωση",
                 "failed_to_copy": "Αποτυχία αντιγραφής κειμένου στο πρόχειρο",
-                "https_required": "επειδή απαιτείται HTTPS",
-                "learn_more": "Μάθετε περισσότερα στην"
+                "https_required": "επειδή απαιτείται HTTPS"
             },
             "date_time": {
                 "ago": "πριν από {0}",
@@ -458,7 +456,7 @@
         "entity": "Οντότητα",
         "entity_type": "Τύπος οντότητας",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Έκδοση: { version } Build: { build } '</a>'"
         },
         "github": "Έργο στο GitHub",

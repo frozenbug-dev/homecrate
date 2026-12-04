@@ -31,10 +31,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "文件",
                 "failed_to_copy": "未能成功拷贝",
-                "https_required": "因为HTTPS协议是必要的",
-                "learn_more": "了解我们"
+                "https_required": "因为HTTPS协议是必要的"
             },
             "date_time": {
                 "ago": "{0} 以前",
