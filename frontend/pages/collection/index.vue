@@ -75,7 +75,7 @@
     { label: t("shell.collection_settings"), to: current.value ? "/collection" : undefined },
     ...(current.value ? [{ label: current.value.label }] : []),
   ]);
-  useHead({ title: () => `HomeBox | ${current.value?.label ?? t("shell.collection_settings")}` });
+  useHead({ title: () => `Homecrate | ${current.value?.label ?? t("shell.collection_settings")}` });
 
   const name = computed(() => group.data.value?.name ?? collection.value?.name ?? "");
   const initial = computed(() => name.value.trim().charAt(0).toUpperCase() || "?");

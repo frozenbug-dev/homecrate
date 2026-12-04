@@ -460,7 +460,7 @@
         "follow_dev": "Sledujte vývojára",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/v{ version }\" target=\"_blank\"'>' Verzia: { version } Zostavenie: { build } '</a>'"
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Verzia: { version } Zostavenie: { build } '</a>'"
         },
         "github": "Projekt GitHub",
         "insured": "Poistené",
@@ -864,9 +864,9 @@
             "bordered_labels": "Ohraničené štítky",
             "generate_page": "Generovať stranu",
             "input_placeholder": "Píšte sem",
-            "instruction_1": "Generátor štítkov HomeBox je nástroj, ktorý vám pomôže vytlačiť štítky pre váš inventár HomeBoxu. Tieto štítky sú určené na\npredbežnú tlač, takže ich môžete vytlačiť viacero vopred a mať ich pripravené na neskoršie použitie.",
-            "instruction_2": "Tieto štítky fungujú tak, že sa na štítok vytlačí QR kód URL adresy a informácia AssetID. Ak ste v nastaveniach HomeBoxu\n AssetID zakázali, môžete tento nástroj i naďalej používať, ale AssetIT nebude odkazovať na žiadnu položku",
-            "instruction_3": "Táto funkcia je v ranej fáze vývoja a v budúcich verziách sa môže zmeniť, ak máte spätnú väzbu, podeľte sa s ňou, prosím,\n v '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'Diskusii na GitHube'</a>'",
+            "instruction_1": "Generátor štítkov Homecrate je nástroj, ktorý vám pomôže vytlačiť štítky pre váš inventár Homecratu. Tieto štítky sú určené na\npredbežnú tlač, takže ich môžete vytlačiť viacero vopred a mať ich pripravené na neskoršie použitie.",
+            "instruction_2": "Tieto štítky fungujú tak, že sa na štítok vytlačí QR kód URL adresy a informácia AssetID. Ak ste v nastaveniach Homecratu\n AssetID zakázali, môžete tento nástroj i naďalej používať, ale AssetIT nebude odkazovať na žiadnu položku",
+            "instruction_3": "Táto funkcia je v ranej fáze vývoja a v budúcich verziách sa môže zmeniť, ak máte spätnú väzbu, podeľte sa s ňou, prosím,\n v '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'Diskusii na GitHube'</a>'",
             "label_height": "Výška štítka",
             "label_width": "Šírka štítku",
             "measure_type": "Typ merania",
@@ -878,13 +878,6 @@
             "page_width": "Šírka strany",
             "print_location_row": "Vytlačiť riadok s umiestnením",
             "qr_code_example": "Príklad QR kódu",
-            "replace_homebox_behavior": "Nahradiť správanie textu \"HomeBox\"",
-            "replace_homebox_behavior_always_replace": "Vždy nahradiť „HomeBox“",
-            "replace_homebox_behavior_item_no_location": "Nahradiť „HomeBox“, ak položka nemá žiadne umiestnenie",
-            "replace_homebox_behavior_item_no_name": "Nahradiť „HomeBox“, ak položka nemá názov",
-            "replace_homebox_behavior_item_no_name_no_location": "Nahradiť „HomeBox“, ak položka nemá názov a umiestnenie",
-            "replace_homebox_behavior_show_homebox": "Zobraziť „HomeBox“",
-            "replace_homebox_text": "Text nahradenia",
             "skip_first_labels": "Preskočiť prvé etikety",
             "tip_1": "Predvolené nastavenia sú nastavené pre\n'<a href=\"https://www.avery.com/templates/5260\">'hárky štítkov Avery 5260'</a>'. Ak používate iný hárok,\nbudete musieť upraviť nastavenia tak, aby zodpovedali vášmu hárku.",
             "tip_2": "Ak si upravujete hárok, rozmery sú v palcoch. Pri vytváraní hárku 5260 som zistil, že rozmery použité v jeho šablóne nezodpovedali tomu, čo bolo potrebné na tlač v rámci políčok.\n\n„<b>„Buďte pripravení na pokusy a omyly.“</b>“",
@@ -941,7 +934,7 @@
             "create_missing_thumbnails": "Vytvoriť chýbajúce náhľady",
             "create_missing_thumbnails_button": "Vytvoriť náhľady",
             "create_missing_thumbnails_confirm": "Naozaj chcete vytvoriť chýbajúce náhľady? Môže to chvíľku trvať a akciu nie je možné pozastaviť.",
-            "create_missing_thumbnails_sub": "Vytvorí miniatúry pre všetky prílohy, ktoré sú podporované aktuálnou konfiguráciou. Toto je užitočné pre prílohy, ktoré boli nahrané pred vydaním Homeboxu v0.20.0. Toto neprepíše existujúce miniatúry, vytvorí nové iba pre prílohy, ktoré nemajú miniatúru. Upozorňujeme, že miniatúry sa vytvárajú na pozadí a ich vytvorenie môže chvíľu trvať.",
+            "create_missing_thumbnails_sub": "Vytvorí miniatúry pre všetky prílohy, ktoré sú podporované aktuálnou konfiguráciou. Toto je užitočné pre prílohy, ktoré boli nahrané pred vydaním Homecratu v0.20.0. Toto neprepíše existujúce miniatúry, vytvorí nové iba pre prílohy, ktoré nemajú miniatúru. Upozorňujeme, že miniatúry sa vytvárajú na pozadí a ich vytvorenie môže chvíľu trvať.",
             "ensure_ids": "Zabezpečenie identifikátorov položiek",
             "ensure_ids_button": "Zabezpečenie identifikátorov aktív",
             "ensure_ids_confirm": "Naozaj chcete zabezpečiť, aby všetky prvky mali ID? Môže to chvíľu trvať a nedá sa to vrátiť späť.",
@@ -952,7 +945,7 @@
             "set_primary_photo": "Nastaviť primárnu fotografiu",
             "set_primary_photo_button": "Nastaviť primárnu fotografiu",
             "set_primary_photo_confirm": "Naozaj chcete nastaviť primárne fotografie? Môže to chvíľu trvať a nedá sa to vrátiť späť.",
-            "set_primary_photo_sub": "Vo verzii v0.10.0 Homeboxu bolo k prílohám typu fotografia pridané pole primárneho obrázka. Táto akcia nastaví pole primárneho obrázka na prvý obrázok v poli príloh v databáze, ak ešte nie je nastavený. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'See GitHub PR #576'</a>'",
+            "set_primary_photo_sub": "Vo verzii v0.10.0 Homecratu bolo k prílohám typu fotografia pridané pole primárneho obrázka. Táto akcia nastaví pole primárneho obrázka na prvý obrázok v poli príloh v databáze, ak ešte nie je nastavený. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'See GitHub PR #576'</a>'",
             "wipe_inventory": "Vyčistiť inventár",
             "wipe_inventory_button": "Vyčistiť inventár",
             "wipe_inventory_confirm": "Naozaj chcete odstrániť celý váš inventár? Tento krok odstráni všetky vaše položky. Akcia sa nedá odvolať.",
@@ -988,19 +981,19 @@
         },
         "backups_sub": "Exportujte celú zbierku - entity, štítky, prílohy a metadáta - do prenositeľného archívu ZIP. Obnovte archív do novo zaregistrovanej, prázdnej zbierky na tomto alebo inom serveri.",
         "demo_mode_error": {
-            "wipe_inventory": "Inventár, štítky, miesta a záznamy o údržbe nie je možné vymazať, keď je HomeBox v režime dema. Uistite sa, že nie ste v režime dema a skúste to znova."
+            "wipe_inventory": "Inventár, štítky, miesta a záznamy o údržbe nie je možné vymazať, keď je Homecrate v režime dema. Uistite sa, že nie ste v režime dema a skúste to znova."
         },
         "import_export": "Import/export",
         "import_export_set": {
             "export": "Exportovať inventár",
             "export_button": "Exportovať inventár",
-            "export_sub": "Exportuje štandardný formát CSV pre Homebox. Týmto sa exportujú všetky položky vo vašom inventári.",
+            "export_sub": "Exportuje štandardný formát CSV pre Homecrate. Týmto sa exportujú všetky položky vo vašom inventári.",
             "import": "Importovať inventár",
             "import_button": "Importovať inventár",
             "import_ref_confirm": "Naozaj chcete, aby všetky aktíva mali import_ref? To môže chvíľu trvať a akciu nie je možné odvolať.",
-            "import_sub": "Importuje štandardný formát CSV pre Homebox. Bez stĺpca '<code>'HB.import_ref'</code>' '<b>'neprepíše'</b>' žiadne existujúce položky vo vašom inventári, iba pridá nové položky. Riadky so stĺpcom '<code>'HB.import_ref'</code>' sa zlúčia do existujúcich položiek s rovnakým import_ref, ak taká existuje."
+            "import_sub": "Importuje štandardný formát CSV pre Homecrate. Bez stĺpca '<code>'HB.import_ref'</code>' '<b>'neprepíše'</b>' žiadne existujúce položky vo vašom inventári, iba pridá nové položky. Riadky so stĺpcom '<code>'HB.import_ref'</code>' sa zlúčia do existujúcich položiek s rovnakým import_ref, ak taká existuje."
         },
-        "import_export_sub": "Importujte a exportujte svoj inventár do a zo súboru CSV. To je užitočné pri migrácii inventára do novej inštancie Homeboxu.",
+        "import_export_sub": "Importujte a exportujte svoj inventár do a zo súboru CSV. To je užitočné pri migrácii inventára do novej inštancie Homecratu.",
         "reports": "Správy",
         "reports_set": {
             "asset_labels": "Identifikačné štítky položiek",

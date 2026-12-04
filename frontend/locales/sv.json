@@ -460,7 +460,7 @@
         "follow_dev": "Följ utvecklaren",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Bygge: { build } '</a>'"
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Bygge: { build } '</a>'"
         },
         "github": "GitHub-projekt",
         "insured": "Försäkrad",
@@ -865,9 +865,9 @@
             "bordered_labels": "Inramade etiketter",
             "generate_page": "Generera sida",
             "input_placeholder": "Skriv här",
-            "instruction_1": "HomeBox Label Generator är ett verktyg som hjälper dig att skriva ut etiketter för ditt HomeBox-inventering. Dessa är skapade\nför att skrivas ut i förväg så att de är redo att användas",
-            "instruction_2": "Dessa etiketter fungerar då så att en QR-kod med en URL och ett objekt-ID skrivs ut på etiketten. Om du har stängt av\nObjekt-ID i dina HomeBox.inställningar kan du fortfarande använda verktyget men då kommer Objekt-ID:t inte att hänvisa till något objekt",
-            "instruction_3": "Den här funktionen befinner sig i ett tidigt utvecklingsstadium och kan komma att ändras i framtida versioner. Om du har feedback, vänligen\n ange den i<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'GitHub-diskussionen'</a>\"",
+            "instruction_1": "Homecrate Label Generator är ett verktyg som hjälper dig att skriva ut etiketter för ditt Homecrate-inventering. Dessa är skapade\nför att skrivas ut i förväg så att de är redo att användas",
+            "instruction_2": "Dessa etiketter fungerar då så att en QR-kod med en URL och ett objekt-ID skrivs ut på etiketten. Om du har stängt av\nObjekt-ID i dina Homecrate.inställningar kan du fortfarande använda verktyget men då kommer Objekt-ID:t inte att hänvisa till något objekt",
+            "instruction_3": "Den här funktionen befinner sig i ett tidigt utvecklingsstadium och kan komma att ändras i framtida versioner. Om du har feedback, vänligen\n ange den i<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'GitHub-diskussionen'</a>\"",
             "label_height": "Etiketthöjd",
             "label_width": "Etikettbredd",
             "measure_type": "Måttyp",
@@ -879,13 +879,6 @@
             "page_width": "Sidbredd",
             "print_location_row": "Skriv ut platsrad",
             "qr_code_example": "QR-kod exempel",
-            "replace_homebox_behavior": "Beteende för att ersätta \"HomeBox\"-text",
-            "replace_homebox_behavior_always_replace": "Ersätt alltid \"HomeBox\"",
-            "replace_homebox_behavior_item_no_location": "Ersätt \"HomeBox\" när objekt saknar plats",
-            "replace_homebox_behavior_item_no_name": "Ersätt \"HomeBox\" när objekt saknar namn",
-            "replace_homebox_behavior_item_no_name_no_location": "Ersätt \"HomeBox\" när objekt saknar både namn och plats",
-            "replace_homebox_behavior_show_homebox": "Visa \"HomeBox\"",
-            "replace_homebox_text": "Ersättningstext",
             "skip_first_labels": "Hoppa över första etiketterna",
             "tip_1": "Standardvärdena här är inställda för\n'<a href=\"https://www.avery.com/templates/5260\">'Avery 5260-etikettark'</a>'. Om du använder andra ark\nbehöver du ändra inställningarna för att matcha ditt ark.",
             "tip_2": "Om du anpassar ditt ark är dimensionerna i tum. När vi skapade 5260-arket upptäckte vi\natt dimensionerna i deras dokument inte stämde överens med vad som krävdes för att skriva ut innanför boxen.\n'<b>'Var beredd på att försöka flera gånger.'</b>'",
@@ -942,7 +935,7 @@
             "create_missing_thumbnails": "Skapa saknade miniatyrer",
             "create_missing_thumbnails_button": "Skapa miniatyrer",
             "create_missing_thumbnails_confirm": "Är du säker på att du vill skapa saknade miniatyrer? Detta kan ta en stund och kan inte pausas.",
-            "create_missing_thumbnails_sub": "Skapar miniatyrer för alla bilagor som stöds av den aktuella konfigurationen. Detta är användbart för bilagor som laddades upp före version v0.20.0 av Homebox. Detta kommer ej skriva över existerande miniatyrer utan bara skapa nya för bilagor som saknar miniatyr. Notera att bilagor skapas i bakgrunden och att det kan ta en stund att göra klart.",
+            "create_missing_thumbnails_sub": "Skapar miniatyrer för alla bilagor som stöds av den aktuella konfigurationen. Detta är användbart för bilagor som laddades upp före version v0.20.0 av Homecrate. Detta kommer ej skriva över existerande miniatyrer utan bara skapa nya för bilagor som saknar miniatyr. Notera att bilagor skapas i bakgrunden och att det kan ta en stund att göra klart.",
             "ensure_ids": "Säkerställ tillgångs-ID",
             "ensure_ids_button": "Säkerställ tillgångs-ID",
             "ensure_ids_confirm": "Är du säker på att du vill se till att alla tillgångar har ett ID? Detta kan ta en stund och kan inte ångras.",
@@ -953,7 +946,7 @@
             "set_primary_photo": "Ställ in primärt foto",
             "set_primary_photo_button": "Ställ in primärt foto",
             "set_primary_photo_confirm": "Är du säker på att du vill ställa in primära foton? Detta kan ta en stund och kan inte ångras.",
-            "set_primary_photo_sub": "I version v0.10.0 av Homebox lades det primära bildfältet till i bilagor av typen foto. Denna åtgärd kommer att sätta primära bild fältet till den första bilden i bifigade filer listan i databasen, om inte det redan är åtgärdat. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Se GitHub PR #576'</a>'",
+            "set_primary_photo_sub": "I version v0.10.0 av Homecrate lades det primära bildfältet till i bilagor av typen foto. Denna åtgärd kommer att sätta primära bild fältet till den första bilden i bifigade filer listan i databasen, om inte det redan är åtgärdat. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Se GitHub PR #576'</a>'",
             "wipe_inventory": "Radera lager",
             "wipe_inventory_button": "Radera lager",
             "wipe_inventory_confirm": "Är du säker på att du vill radera hela ditt lager? Alla objekt kommer att tas bort och detta kan inte ångras.",
@@ -989,19 +982,19 @@
         },
         "backups_sub": "Exportera hela din samling — entiteter, taggar, bilagor och metadata — till ett portabelt zip-arkiv. Återställ ett arkiv till en nyregistrerad, tom samling på denna eller en annan server.",
         "demo_mode_error": {
-            "wipe_inventory": "Inventering, taggar, platser och underhållsposter kan inte raderas när HomeBox körs i demoläge. Kontrollera att du inte är i demoläge och försök igen."
+            "wipe_inventory": "Inventering, taggar, platser och underhållsposter kan inte raderas när Homecrate körs i demoläge. Kontrollera att du inte är i demoläge och försök igen."
         },
         "import_export": "Import/Export",
         "import_export_set": {
             "export": "Exportera varulager",
             "export_button": "Exportera varulager",
-            "export_sub": "Exporterar standard CSV format för Homebox. Detta kommer exportera alla saker i ditt lager.",
+            "export_sub": "Exporterar standard CSV format för Homecrate. Detta kommer exportera alla saker i ditt lager.",
             "import": "Importera lager",
             "import_button": "Importera Lager",
             "import_ref_confirm": "Är du säker på att du vill se till att alla tillgångar har en import_ref? Detta kan ta en stund och kan inte ångras.",
-            "import_sub": "Importerar standard CSV format för Homebox. Utan en '<code>'HB.import_ref'</code>' kolumn, detta kommer '<b>'inte'</b>' att skriva över existerande saker i ditt lager, endast lägga till nya. Rader med en '<code>'HB.import_ref'</code>' kolumn blir sammanfogade i existerande saker med samma import_ref, om det existerar."
+            "import_sub": "Importerar standard CSV format för Homecrate. Utan en '<code>'HB.import_ref'</code>' kolumn, detta kommer '<b>'inte'</b>' att skriva över existerande saker i ditt lager, endast lägga till nya. Rader med en '<code>'HB.import_ref'</code>' kolumn blir sammanfogade i existerande saker med samma import_ref, om det existerar."
         },
-        "import_export_sub": "Importera och exportera ditt lager till och från en CSV-fil. Detta är användbart för att migrera din inventering till en ny instans av Homebox.",
+        "import_export_sub": "Importera och exportera ditt lager till och från en CSV-fil. Detta är användbart för att migrera din inventering till en ny instans av Homecrate.",
         "reports": "Rapporter",
         "reports_set": {
             "asset_labels": "Tillgångs-ID-etiketter",

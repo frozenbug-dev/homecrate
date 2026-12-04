@@ -10,7 +10,7 @@
   const { t } = useI18n();
 
   useHead({
-    title: "HomeBox | " + t("index.forgot_password_title"),
+    title: "Homecrate | " + t("index.forgot_password_title"),
   });
 
   definePageMeta({

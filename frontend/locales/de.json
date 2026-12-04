@@ -460,7 +460,7 @@
         "follow_dev": "Dem Entwickler folgen",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Erstellt: { build } '</a>'"
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Erstellt: { build } '</a>'"
         },
         "github": "GitHub-Projekt",
         "insured": "Versichert",
@@ -869,9 +869,9 @@
             "bordered_labels": "Etiketten mit Rand",
             "generate_page": "Seite erstellen",
             "input_placeholder": "Hier tippen",
-            "instruction_1": "Der Homebox-Etikettengenerator ist ein Tool, mit dem Sie Etiketten für Ihr Homebox-Inventar drucken können. Er dient dazu,\nEtiketten im Voraus zu drucken, sodass Sie viele Etiketten drucken und zum Anbringen bereithalten können",
-            "instruction_2": "Diese Etiketten funktionieren, indem Sie einen URL-QR-Code und Asset-ID-Informationen auf ein Etikett drucken. Falls Sie Asset-IDs\nin Ihren HomeBox-Einstellungen deaktiviert haben, können Sie dieses Tool weiterhin verwenden, aber die Asset-IDs verweisen nicht auf Artikel",
-            "instruction_3": "Diese Funktion ist in einer frühen Entwicklungsphase und kann sich in zukünftigen Versionen ändern. Wenn Sie Feedback geben möchten, können Sie das hier tun:\n '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'GitHub Discussion'</a>'",
+            "instruction_1": "Der Homecrate-Etikettengenerator ist ein Tool, mit dem Sie Etiketten für Ihr Homecrate-Inventar drucken können. Er dient dazu,\nEtiketten im Voraus zu drucken, sodass Sie viele Etiketten drucken und zum Anbringen bereithalten können",
+            "instruction_2": "Diese Etiketten funktionieren, indem Sie einen URL-QR-Code und Asset-ID-Informationen auf ein Etikett drucken. Falls Sie Asset-IDs\nin Ihren Homecrate-Einstellungen deaktiviert haben, können Sie dieses Tool weiterhin verwenden, aber die Asset-IDs verweisen nicht auf Artikel",
+            "instruction_3": "Diese Funktion ist in einer frühen Entwicklungsphase und kann sich in zukünftigen Versionen ändern. Wenn Sie Feedback geben möchten, können Sie das hier tun:\n '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'GitHub Discussion'</a>'",
             "label_height": "Etikettenhöhe",
             "label_width": "Etikettenbreite",
             "measure_type": "Maßeinheit",
@@ -883,13 +883,6 @@
             "page_width": "Seitenbreite",
             "print_location_row": "Druckort Zeile",
             "qr_code_example": "QR-Code Beispiel",
-            "replace_homebox_behavior": "Textverhalten „HomeBox“ ersetzen",
-            "replace_homebox_behavior_always_replace": "\"HomeBox\" immer ersetzen",
-            "replace_homebox_behavior_item_no_location": "\"HomeBox\" ersetzen, wenn der Artikel keinen Standort hat",
-            "replace_homebox_behavior_item_no_name": "\"HomeBox\" ersetzen, wenn der Artikel keinen Namen hat",
-            "replace_homebox_behavior_item_no_name_no_location": "Ersetzen Sie \"HomeBox\", wenn das Element keinen Namen und keinen Standort hat",
-            "replace_homebox_behavior_show_homebox": "\"HomeBox\" anzeigen",
-            "replace_homebox_text": "Ersatztext",
             "skip_first_labels": "Erste Labels überspringen",
             "tip_1": "Die Standardeinstellungen hier sind für die\n'<a href=\"https://www.avery.com/templates/5260\">'Avery 5260 Etikettenbögen'</a>'. Wenn Sie einen anderen Bogen verwenden,\nmüssen Sie die Einstellungen an Ihr Blatt anpassen.",
             "tip_2": "Wenn Sie Ihr Blatt anpassen, werden die Abmessungen in Zoll angegeben. Beim Erstellen des 5260-Blattes habe ich festgestellt, dass die\nin deren Vorlage verwendeten Abmessungen nicht mit den für den Druck in den Feldern erforderlichen Abmessungen übereinstimmen.\n'<b>'Seien Sie auf einige Versuche und Irrtümer gefasst.'</b>'",
@@ -942,7 +935,7 @@
             "create_missing_thumbnails": "Fehlende Miniaturansichten erstellen",
             "create_missing_thumbnails_button": "Miniaturansichten erstellen",
             "create_missing_thumbnails_confirm": "Sind Sie sicher, dass Sie fehlende Miniaturansichten erstellen möchten? Dies kann eine Weile dauern und kann nicht unterbrochen werden.",
-            "create_missing_thumbnails_sub": "Erstellt Miniaturansichten für alle Anhänge, die von der aktuellen Konfiguration unterstützt werden. Dies ist nützlich für Anhänge, die zu Homebox vor der Version v0.20.0 hochgeladen wurden. Es werden keine Miniaturansichten überschrieben, nur für Anhänge, die aktuell keine Miniaturansicht besitzen.",
+            "create_missing_thumbnails_sub": "Erstellt Miniaturansichten für alle Anhänge, die von der aktuellen Konfiguration unterstützt werden. Dies ist nützlich für Anhänge, die zu Homecrate vor der Version v0.20.0 hochgeladen wurden. Es werden keine Miniaturansichten überschrieben, nur für Anhänge, die aktuell keine Miniaturansicht besitzen.",
             "ensure_ids": "Sicherstellen von Asset-IDs",
             "ensure_ids_button": "Sicherstellen von Asset-IDs",
             "ensure_ids_confirm": "Möchten Sie wirklich sicherstellen, dass alle Assets eine ID haben? Dies kann eine Weile dauern und kann nicht rückgängig gemacht werden.",
@@ -953,7 +946,7 @@
             "set_primary_photo": "Primäres Bild festlegen",
             "set_primary_photo_button": "Primäres Bild festlegen",
             "set_primary_photo_confirm": "Möchten Sie wirklich primäre Bilder festlegen? Dies kann eine Weile dauern und kann nicht rückgängig gemacht werden.",
-            "set_primary_photo_sub": "In Homebox Version v0.10.0 wurde die Auswahl des primären Bildes unter den angehängten Bildern hinzugefügt. Mit dieser Funktion wird für jeden Artikel ohne primäres Bild das erste angehängte Bild als solches definiert. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'See GitHub PR #576'</a>'",
+            "set_primary_photo_sub": "In Homecrate Version v0.10.0 wurde die Auswahl des primären Bildes unter den angehängten Bildern hinzugefügt. Mit dieser Funktion wird für jeden Artikel ohne primäres Bild das erste angehängte Bild als solches definiert. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'See GitHub PR #576'</a>'",
             "wipe_inventory": "Lagerbestand löschen",
             "wipe_inventory_button": "Lagerbestand löschen",
             "wipe_inventory_confirm": "Sind Sie sicher, dass Sie Ihr gesamtes Inventar löschen möchten? Dadurch werden alle Elemente gelöscht und können nicht rückgängig gemacht werden.",
@@ -989,19 +982,19 @@
         },
         "backups_sub": "Exportieren Sie Ihre gesamte Sammlung – Objekte, Tags, Anhänge und Metadaten – in ein portables ZIP-Archiv. Stellen Sie das Archiv in einer neu registrierten, leeren Sammlung auf diesem oder einem anderen Server wieder her.",
         "demo_mode_error": {
-            "wipe_inventory": "Inventar, Tags, Standorte und Wartungsmeldungen können nicht gelöscht werden, solange sich Homebox im Demo-Modus befindet. Bitte stellen Sie sicher, dass Sie sich nicht im Demo-Modus befinden, und versuchen Sie es erneut."
+            "wipe_inventory": "Inventar, Tags, Standorte und Wartungsmeldungen können nicht gelöscht werden, solange sich Homecrate im Demo-Modus befindet. Bitte stellen Sie sicher, dass Sie sich nicht im Demo-Modus befinden, und versuchen Sie es erneut."
         },
         "import_export": "Import/Export",
         "import_export_set": {
             "export": "Gesamten Bestand exportieren",
             "export_button": "Gesamten Bestand exportieren",
-            "export_sub": "Exportiert das Standard-CSV-Format für Homebox. Diese Aktion exportiert alle Artikel in ihrem Inventar.",
+            "export_sub": "Exportiert das Standard-CSV-Format für Homecrate. Diese Aktion exportiert alle Artikel in ihrem Inventar.",
             "import": "Inventar importieren",
             "import_button": "Inventar importieren",
             "import_ref_confirm": "Möchten Sie wirklich, dass alle Assets über eine Importreferenz verfügen? Dies kann eine Weile dauern und kann nicht rückgängig gemacht werden.",
-            "import_sub": "Importiert das Standard-CSV-Format für Homebox. Ohne eine '<code>'HB.import_ref'</code>' Spalte werden vorhandenen Artikel in Ihrem Bestand '<b>'nicht'</b>' überschrieben, sondern nur neue Artikel hinzugefügt. Zeilen mit einer '<code>'HB.import_ref'</code>' Spalte werden mit vorhandenen Artikeln mit der gleichen import_ref zusammengeführt, sofern vorhanden."
+            "import_sub": "Importiert das Standard-CSV-Format für Homecrate. Ohne eine '<code>'HB.import_ref'</code>' Spalte werden vorhandenen Artikel in Ihrem Bestand '<b>'nicht'</b>' überschrieben, sondern nur neue Artikel hinzugefügt. Zeilen mit einer '<code>'HB.import_ref'</code>' Spalte werden mit vorhandenen Artikeln mit der gleichen import_ref zusammengeführt, sofern vorhanden."
         },
-        "import_export_sub": "Importieren und exportieren Sie Ihren Lagerbestand in und aus einer CSV-Datei. Dies ist nützlich zum migrieren ihres Inventars zu einer neuen Instanz von Homebox.",
+        "import_export_sub": "Importieren und exportieren Sie Ihren Lagerbestand in und aus einer CSV-Datei. Dies ist nützlich zum migrieren ihres Inventars zu einer neuen Instanz von Homecrate.",
         "reports": "Berichte",
         "reports_set": {
             "asset_labels": "Asset-ID-Etiketten",

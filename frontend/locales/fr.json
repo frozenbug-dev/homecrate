@@ -460,7 +460,7 @@
         "follow_dev": "Suivre le développeur",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/v{ version }\" target=\"_blank\"'>' Version : { version } Build : { build } '</a>'"
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version : { version } Build : { build } '</a>'"
         },
         "github": "Projet GitHub",
         "insured": "Assuré",
@@ -870,9 +870,9 @@
             "bordered_labels": "Étiquettes avec bords",
             "generate_page": "Générer page",
             "input_placeholder": "Tapez ici",
-            "instruction_1": "Le générateur d'étiquettes de HomeBox est un outil pour vous aider à imprimer des étiquettes pour votre inventaire. Ces étiquette générés d'avance\nvous permettre d'en imprimer plusieurs afin qu'elles soit prêtes à être utilisées pour identifier vos items",
-            "instruction_2": "Servent à imprimer un code QR contenant le lien URL et les identifiants des ressources sur une étiquette. Si vous avez désactivé\n les ID de ressource dans vos paramètres HomeBox, vous pouvez quand même utiliser cet outil, mais les ID de Ressource ne référenceront aucun article",
-            "instruction_3": "Cette fonctionnalité en est aux premiers stades de développement et peut changer dans les versions futures, si vous avez du feedback, veuillez\n le fournir dans la '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\"> 'Discussion GitHub'</a>'",
+            "instruction_1": "Le générateur d'étiquettes de Homecrate est un outil pour vous aider à imprimer des étiquettes pour votre inventaire. Ces étiquette générés d'avance\nvous permettre d'en imprimer plusieurs afin qu'elles soit prêtes à être utilisées pour identifier vos items",
+            "instruction_2": "Servent à imprimer un code QR contenant le lien URL et les identifiants des ressources sur une étiquette. Si vous avez désactivé\n les ID de ressource dans vos paramètres Homecrate, vous pouvez quand même utiliser cet outil, mais les ID de Ressource ne référenceront aucun article",
+            "instruction_3": "Cette fonctionnalité en est aux premiers stades de développement et peut changer dans les versions futures, si vous avez du feedback, veuillez\n le fournir dans la '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\"> 'Discussion GitHub'</a>'",
             "label_height": "Hauteur de l'étiquette",
             "label_width": "Largeur de l’étiquette",
             "measure_type": "Type de mesure",
@@ -884,13 +884,6 @@
             "page_width": "Largeur de la page",
             "print_location_row": "Imprimer la ligne de l'emplacement",
             "qr_code_example": "Exemple de QR code",
-            "replace_homebox_behavior": "Remplacer le comportement du texte « HomeBox »",
-            "replace_homebox_behavior_always_replace": "Toujours remplacez « HomeBox »",
-            "replace_homebox_behavior_item_no_location": "Remplacez « HomeBox » lorsque l'élément n'a pas d'emplacement",
-            "replace_homebox_behavior_item_no_name": "Remplacez « HomeBox » lorsque l'élément n'a pas de nom",
-            "replace_homebox_behavior_item_no_name_no_location": "Remplacez « HomeBox » lorsque l'élément n'a ni nom ni emplacement",
-            "replace_homebox_behavior_show_homebox": "Afficher \"HomeBox\"",
-            "replace_homebox_text": "Texte de remplacement",
             "skip_first_labels": "Passer les premières étiquettes",
             "tip_1": "Ces valeurs par défaut sont configurées pour les\n '<a href=\"https://www.avery.com/templates/5260\">' étiquettes Avery 5260 '</a>'. Si vous utilisez des étiquettes différentes,\n vous devrez ajuster les paramètres correspondre à vos étiquettes.",
             "tip_2": "Si vous personnalisez votre étiquette, les dimensions sont en pouces. Lors de la conception des étiquettes 5260, j'ai remarqué que les\n dimensions utilisées dans leur template ne correspondaient pas à ce qui était nécessaire pour imprimer à l'intérieur des boîtes.\n '<b>'Soyez prêts à faire de l'essai-erreur.'</b>'",
@@ -947,7 +940,7 @@
             "create_missing_thumbnails": "Crée les miniatures manquantes",
             "create_missing_thumbnails_button": "Crée les miniatures",
             "create_missing_thumbnails_confirm": "Êtes-vous sûr de vouloir créer les vignettes manquantes ? Cette opération peut prendre un certain temps et ne peut pas être interrompue.",
-            "create_missing_thumbnails_sub": "Crée des miniatures pour toutes les pièces jointes prises en charge par la configuration actuelle. Ceci est utile pour les pièces jointes importées avant la version 0.20.0 de Homebox. Cette opération n'écrase pas les miniatures existantes, mais crée de nouvelles miniatures pour les pièces jointes sans miniature. Veuillez noter que la création des miniatures s'effectue en arrière-plan et peut prendre un certain temps.",
+            "create_missing_thumbnails_sub": "Crée des miniatures pour toutes les pièces jointes prises en charge par la configuration actuelle. Ceci est utile pour les pièces jointes importées avant la version 0.20.0 de Homecrate. Cette opération n'écrase pas les miniatures existantes, mais crée de nouvelles miniatures pour les pièces jointes sans miniature. Veuillez noter que la création des miniatures s'effectue en arrière-plan et peut prendre un certain temps.",
             "ensure_ids": "Vérifier les ID de ressources",
             "ensure_ids_button": "Vérifier les ID de ressources",
             "ensure_ids_confirm": "Êtes-vous certain de vous assurer que toutes les ressources ont une ID ? Cela peut prendre du temps et est irréversible.",
@@ -958,7 +951,7 @@
             "set_primary_photo": "Définir la photo principale",
             "set_primary_photo_button": "Définir la photo principale",
             "set_primary_photo_confirm": "Êtes-vous certain de vouloir définir les photos principales ? Cela peut prendre du temps et est irréversible.",
-            "set_primary_photo_sub": "Dans la version v0.10.0 d'Homebox, le champ d'image principal à été ajouté aux pièces jointes de type photo. Cette action définira en tant qu'image principale toute première image en pièce jointe déjà présente en base de donnée, si le champ n'est pas déjà défini. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Voir GitHub PR #576'</a>'",
+            "set_primary_photo_sub": "Dans la version v0.10.0 d'Homecrate, le champ d'image principal à été ajouté aux pièces jointes de type photo. Cette action définira en tant qu'image principale toute première image en pièce jointe déjà présente en base de donnée, si le champ n'est pas déjà défini. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Voir GitHub PR #576'</a>'",
             "wipe_inventory": "Effacer l'inventaire",
             "wipe_inventory_button": "Effacer l'inventaire",
             "wipe_inventory_confirm": "Êtes-vous sur de vouloir supprimer l'intégralité de l'inventaire ? Cette action supprimera tous les articles et est irréversible.",
@@ -994,19 +987,19 @@
         },
         "backups_sub": "Exporter l'intégralité de votre collection - entités, balises, pièces jointe, et métadata - vers un fichier archive ZIP portable. Restaurer une archive vers une nouvelle collection vide sur ce serveur ou un autre.",
         "demo_mode_error": {
-            "wipe_inventory": "L'inventaire, les étiquettes, les emplacements et les entretiens ne peuvent pas être effacés lorsque HomeBox est en mode démonstration. Veuillez vérifier que vous n'êtes pas en mode démo et réessayer."
+            "wipe_inventory": "L'inventaire, les étiquettes, les emplacements et les entretiens ne peuvent pas être effacés lorsque Homecrate est en mode démonstration. Veuillez vérifier que vous n'êtes pas en mode démo et réessayer."
         },
         "import_export": "Importer/Exporter",
         "import_export_set": {
             "export": "Exporter l'inventaire",
             "export_button": "Exporter l'inventaire",
-            "export_sub": "Exporte l'inventaire au format CSV Homebox. Cela exportera l'intégralité de votre inventaire.",
+            "export_sub": "Exporte l'inventaire au format CSV Homecrate. Cela exportera l'intégralité de votre inventaire.",
             "import": "Importer l'inventaire",
             "import_button": "Importer l'inventaire",
             "import_ref_confirm": "Êtes-vous certain de vouloir vérifier que toutes les ressources ont un import_ref ? Cela peut prendre du temps et est irréversible.",
-            "import_sub": "Importer un fichier CSV au format Homebox. Sans la colonne '<code>'HB.import_ref'</code>' , cela '<b>'n'écrasera pas'</b>' d'éléments de votre inventaire actuel, seuls les nouveaux éléments seront importés. Les lignes contenant une colonne '<code>'HB.import_ref'</code>' seront fusionnées avec les éléments existants comportant le même import_ref, si existant."
+            "import_sub": "Importer un fichier CSV au format Homecrate. Sans la colonne '<code>'HB.import_ref'</code>' , cela '<b>'n'écrasera pas'</b>' d'éléments de votre inventaire actuel, seuls les nouveaux éléments seront importés. Les lignes contenant une colonne '<code>'HB.import_ref'</code>' seront fusionnées avec les éléments existants comportant le même import_ref, si existant."
         },
-        "import_export_sub": "Importez et exportez votre inventaire vers et depuis un fichier CSV. Ceci est utile pour migrer votre inventaire vers une nouvelle instance de Homebox.",
+        "import_export_sub": "Importez et exportez votre inventaire vers et depuis un fichier CSV. Ceci est utile pour migrer votre inventaire vers une nouvelle instance de Homecrate.",
         "reports": "Rapports",
         "reports_set": {
             "asset_labels": "Étiquettes d’ID de ressource",

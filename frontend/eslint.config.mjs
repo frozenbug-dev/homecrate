@@ -54,7 +54,7 @@ export default withNuxt([
         {
           // Plain CSS classes defined in assets/css/main.css. `inputs` is the
           // plugin misreading the `...inputs` rest parameter of cn().
-          whitelist: ["homebox", "markdown", "scroll-bg", "text-no-transform", "inputs"],
+          whitelist: ["markdown", "scroll-bg", "text-no-transform", "inputs"],
         },
       ],
 

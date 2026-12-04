@@ -459,7 +459,7 @@
         "follow_dev": "Seguir o desenvolvedor",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/v{ version }\" target=\"_blank\"'>' Versão: { version } Build: { build } '</a>'"
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Versão: { version } Build: { build } '</a>'"
         },
         "github": "Projeto GitHub",
         "insured": "Segurado",
@@ -827,9 +827,9 @@
             "bordered_labels": "Etiquetas com bordas",
             "generate_page": "Gerando Página",
             "input_placeholder": "Digite aqui",
-            "instruction_1": "O Gerador de etiquetas do HomeBox é uma ferramenta que ajuda você a imprimir etiquetas do seu inventário. Ele foi feita para\n antecipar arquivo de impressão das etiquetas e deixá-lo pronto para imprimir e usar",
-            "instruction_2": "Dessa forma, essas é geradoum código QR com o URL e informações de AssetID em uma etiqueta. Se você desativou os\n AssetIDs nas configurações do HomeBox, a ferramenta ainda funciona, mas os AssetIDs não farão referência a nenhum item",
-            "instruction_3": "Este recurso está em estágios iniciais de desenvolvimento e pode mudar em versões futuras. Se você tiver algum feedback,\nfaça-o na '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'Discussão do GitHub'</a>'",
+            "instruction_1": "O Gerador de etiquetas do Homecrate é uma ferramenta que ajuda você a imprimir etiquetas do seu inventário. Ele foi feita para\n antecipar arquivo de impressão das etiquetas e deixá-lo pronto para imprimir e usar",
+            "instruction_2": "Dessa forma, essas é geradoum código QR com o URL e informações de AssetID em uma etiqueta. Se você desativou os\n AssetIDs nas configurações do Homecrate, a ferramenta ainda funciona, mas os AssetIDs não farão referência a nenhum item",
+            "instruction_3": "Este recurso está em estágios iniciais de desenvolvimento e pode mudar em versões futuras. Se você tiver algum feedback,\nfaça-o na '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'Discussão do GitHub'</a>'",
             "label_height": "Altura da Etiqueta",
             "label_width": "Largura da Etiqueta",
             "measure_type": "Tipo da Medida",
@@ -841,13 +841,6 @@
             "page_width": "Largura da Página",
             "print_location_row": "Imprimir linha de localização",
             "qr_code_example": "Exemplo de QR Code",
-            "replace_homebox_behavior": "Substituir o comportamento do texto \"HomeBox\"",
-            "replace_homebox_behavior_always_replace": "Sempre substituir \"HomeBox\"",
-            "replace_homebox_behavior_item_no_location": "Substituir \"HomeBox\" quando o item não tiver localização",
-            "replace_homebox_behavior_item_no_name": "Substituir \"HomeBox\" quando o item não tiver nome",
-            "replace_homebox_behavior_item_no_name_no_location": "Substituir \"HomeBox\" quando o item não tiver nome nem localização",
-            "replace_homebox_behavior_show_homebox": "Mostrar \"HomeBox\"",
-            "replace_homebox_text": "Texto substituto",
             "skip_first_labels": "Ignorar os primeiros rótulos",
             "tip_1": "Os padrões aqui são configurados para as\n'<a href=\"https://www.avery.com/templates/5260\">'Folhas de etiquetas Avery 5260'</a>'. Se estiver usando uma folha diferente,\nserá necessário ajustar as configurações para corresponder à sua folha.",
             "tip_2": "Se você estiver personalizando sua planilha, as dimensões estão em polegadas. Ao criar a planilha 5260, descobri que as\ndimensões usadas no modelo não correspondiam ao que era necessário para imprimir dentro das caixas.\n'<b>'Esteja preparado para algumas tentativas e erros.'</b>'",
@@ -904,7 +897,7 @@
             "create_missing_thumbnails": "Criar Miniaturas Ausentes",
             "create_missing_thumbnails_button": "Miniatura Criada",
             "create_missing_thumbnails_confirm": "Tem certeza de que deseja criar as miniaturas ausentes? Isso pode demorar um pouco e não pode ser pausado.",
-            "create_missing_thumbnails_sub": "Cria miniaturas para todos os anexos suportados pela configuração atual. Isso é útil para anexos enviados antes da versão v0.20.0 do Homebox. Isso não substituirá as miniaturas existentes, apenas criará novas para anexos que não tenham miniatura. Observe que as miniaturas são criadas em segundo plano e podem levar algum tempo para serem concluídas.",
+            "create_missing_thumbnails_sub": "Cria miniaturas para todos os anexos suportados pela configuração atual. Isso é útil para anexos enviados antes da versão v0.20.0 do Homecrate. Isso não substituirá as miniaturas existentes, apenas criará novas para anexos que não tenham miniatura. Observe que as miniaturas são criadas em segundo plano e podem levar algum tempo para serem concluídas.",
             "ensure_ids": "Garantir IDs de ativos",
             "ensure_ids_button": "Garantir IDs de ativos",
             "ensure_ids_confirm": "Tem certeza de que deseja garantir que todos os ativos tenham um ID? Isso pode demorar um pouco e não pode ser desfeito.",
@@ -915,7 +908,7 @@
             "set_primary_photo": "Definir foto principal",
             "set_primary_photo_button": "Definir foto principal",
             "set_primary_photo_confirm": "Tem certeza de que deseja definir as fotos principais? Isso pode demorar um pouco e não pode ser desfeito.",
-            "set_primary_photo_sub": "Na versão v0.10.0 do Homebox, o campo principal de foto foi adicionado aos anexos do tipo foto. Essa ação irá marcar o campo da imagem principal para a primeira imagem no array de anexos do banco de dados, se não estiver feito ainda.'<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Veja no GitHub PR #576'</a>'",
+            "set_primary_photo_sub": "Na versão v0.10.0 do Homecrate, o campo principal de foto foi adicionado aos anexos do tipo foto. Essa ação irá marcar o campo da imagem principal para a primeira imagem no array de anexos do banco de dados, se não estiver feito ainda.'<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Veja no GitHub PR #576'</a>'",
             "wipe_inventory": "Apagar inventário",
             "wipe_inventory_button": "Apagar inventário",
             "wipe_inventory_confirm": "Tem certeza de que deseja limpar todo o seu inventário? Isso deletará todos os itens e não poderá ser desfeito.",
@@ -931,19 +924,19 @@
         },
         "actions_sub": "Aplicar ações ao seu inventário em massa. Essas ações são irreversíveis. '<b>'Tenha cuidado'</b>'",
         "demo_mode_error": {
-            "wipe_inventory": "Inventários, tags, localizações e registros de manutenção não podem ser apagados no modo demo do Homebox. Certifique-se que está no modo de produção e tente novamente."
+            "wipe_inventory": "Inventários, tags, localizações e registros de manutenção não podem ser apagados no modo demo do Homecrate. Certifique-se que está no modo de produção e tente novamente."
         },
         "import_export": "Importar/Exportar",
         "import_export_set": {
             "export": "Exportar inventário",
             "export_button": "Exportar inventário",
-            "export_sub": "Exporta o formato CSV padrão para o Homebox. Isso irá exportar todos os itens do seu inventário.",
+            "export_sub": "Exporta o formato CSV padrão para o Homecrate. Isso irá exportar todos os itens do seu inventário.",
             "import": "Importar inventário",
             "import_button": "Importar inventário",
             "import_ref_confirm": "Tem certeza de que deseja garantir que todos os ativos tenham um import_ref? Isso pode demorar um pouco e não pode ser desfeito.",
-            "import_sub": "Importa o formato CSV padrão para o Homebox. Sem uma coluna '<code>'HB.import_ref'</code>' , isso '<b>não</b>' vai sobrescrever nenhum item de seu inventário, apenas adicionar novos items. Linhas que tenham '<code>'HB.import_ref'</code>' colunas são mescladas em itens existentes com o mesmo import_ref, se existir."
+            "import_sub": "Importa o formato CSV padrão para o Homecrate. Sem uma coluna '<code>'HB.import_ref'</code>' , isso '<b>não</b>' vai sobrescrever nenhum item de seu inventário, apenas adicionar novos items. Linhas que tenham '<code>'HB.import_ref'</code>' colunas são mescladas em itens existentes com o mesmo import_ref, se existir."
         },
-        "import_export_sub": "Importar e exportar seu inventário de ou para um arquivo CSV. Isso é útil para migrar o seu inventário para uma nova instância do Homebox.",
+        "import_export_sub": "Importar e exportar seu inventário de ou para um arquivo CSV. Isso é útil para migrar o seu inventário para uma nova instância do Homecrate.",
         "reports": "Relatórios",
         "reports_set": {
             "asset_labels": "Etiquetas de ID de ativo",

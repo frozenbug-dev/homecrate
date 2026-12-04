@@ -15,7 +15,7 @@
   definePageMeta({ middleware: ["auth"] });
 
   const { t } = useI18n();
-  useHead({ title: () => `HomeBox | ${t("pages.templates.title")}` });
+  useHead({ title: () => `Homecrate | ${t("pages.templates.title")}` });
   usePageHeader(() => [{ label: t("pages.templates.title") }]);
 
   const api = useUserApi();

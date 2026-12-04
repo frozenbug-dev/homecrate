@@ -25,7 +25,7 @@
   const { t } = useI18n();
 
   useHead({
-    title: computed(() => `HomeBox | ${t("pages.label_templates.title")}`),
+    title: computed(() => `Homecrate | ${t("pages.label_templates.title")}`),
   });
   usePageHeader(() => [{ label: t("pages.label_templates.title") }]);
 

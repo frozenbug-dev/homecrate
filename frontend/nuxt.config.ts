@@ -25,7 +25,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       // OpenTelemetry configuration (can be overridden by environment variables)
-      otelServiceName: process.env.NUXT_PUBLIC_OTEL_SERVICE_NAME || "homebox-frontend",
+      otelServiceName: process.env.NUXT_PUBLIC_OTEL_SERVICE_NAME || "homecrate-frontend",
       otelServiceVersion: process.env.NUXT_PUBLIC_OTEL_SERVICE_VERSION || "1.0.0",
       otelSampleRate: process.env.NUXT_PUBLIC_OTEL_SAMPLE_RATE || "1.0",
       otelDebug: process.env.NUXT_PUBLIC_OTEL_DEBUG || "false",
@@ -54,7 +54,7 @@ export default defineNuxtConfig({
         { name: "mobile-web-app-capable", content: "yes" },
         { name: "apple-mobile-web-app-capable", content: "yes" },
         { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-        { name: "apple-mobile-web-app-title", content: "Homebox" },
+        { name: "apple-mobile-web-app-title", content: "Homecrate" },
         // Don't turn serial numbers, asset IDs and prices into tappable phone links
         { name: "format-detection", content: "telephone=no" },
       ],
@@ -90,8 +90,8 @@ export default defineNuxtConfig({
       enabled: false,
     },
     manifest: {
-      name: "Homebox",
-      short_name: "Homebox",
+      name: "Homecrate",
+      short_name: "Homecrate",
       description: "Home Inventory App",
       theme_color: "#5b7f67",
       start_url: "/home",

@@ -460,7 +460,7 @@
         "follow_dev": "Følg udvikleren",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Build: { build } '</a>'"
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Build: { build } '</a>'"
         },
         "github": "GitHub projekt",
         "insured": "Forsikret",
@@ -870,9 +870,9 @@
             "bordered_labels": "Etiketter med kant",
             "generate_page": "Generer side",
             "input_placeholder": "Skriv her",
-            "instruction_1": "HomeBox Label Generator er et værktøj, der hjælper dig med at udskrive etiketter til dit HomeBox-lager. Disse er beregnet til\n at være etiketter, der kan udskrives på forhånd, så du kan udskrive mange etiketter og have dem klar til påsætning",
-            "instruction_2": "Disse etiketter fungerer derfor ved at udskrive en URL, QR-kode og AssetID-oplysninger på en etiket. Hvis du har deaktiveret\n AssetID'er i dine HomeBox-indstillinger, kan du stadig bruge dette værktøj, men AssetID'erne vil ikke referere til nogen genstande",
-            "instruction_3": "Denne funktion er i de tidlige udviklingsfaser og kan ændres i fremtidige udgivelser. Hvis du har feedback, bedes\ndu give den i '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'GitHub-diskussionen'</a>'",
+            "instruction_1": "Homecrate Label Generator er et værktøj, der hjælper dig med at udskrive etiketter til dit Homecrate-lager. Disse er beregnet til\n at være etiketter, der kan udskrives på forhånd, så du kan udskrive mange etiketter og have dem klar til påsætning",
+            "instruction_2": "Disse etiketter fungerer derfor ved at udskrive en URL, QR-kode og AssetID-oplysninger på en etiket. Hvis du har deaktiveret\n AssetID'er i dine Homecrate-indstillinger, kan du stadig bruge dette værktøj, men AssetID'erne vil ikke referere til nogen genstande",
+            "instruction_3": "Denne funktion er i de tidlige udviklingsfaser og kan ændres i fremtidige udgivelser. Hvis du har feedback, bedes\ndu give den i '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'GitHub-diskussionen'</a>'",
             "label_height": "Etikethøjde",
             "label_width": "Etiketbredde",
             "measure_type": "Målingstype",
@@ -884,13 +884,6 @@
             "page_width": "Sidebredde",
             "print_location_row": "Print placeringsrække",
             "qr_code_example": "Eksempel på QR-kode",
-            "replace_homebox_behavior": "Erstat \"HomeBox\" tekst",
-            "replace_homebox_behavior_always_replace": "Udskift altid \"HomeBox\"",
-            "replace_homebox_behavior_item_no_location": "Udskift \"HomeBox\" når genstanden ikke har en placering",
-            "replace_homebox_behavior_item_no_name": "Udskift \"HomeBox\" når genstanden ikke har et navn",
-            "replace_homebox_behavior_item_no_name_no_location": "Udskift \"HomeBox\" når genstanden ikke har navn eller placering",
-            "replace_homebox_behavior_show_homebox": "Vis \"HomeBox\"",
-            "replace_homebox_text": "Erstatningstekst",
             "skip_first_labels": "Spring de første Labels over",
             "tip_1": "Standardindstillingerne her er konfigureret for\n'<a href=\"https://www.avery.com/templates/5260\">'Avery 5260 etiketark'</a>'. Hvis du bruger et andet ark,\nskal du justere indstillingerne, så de passer til dit ark.",
             "tip_2": "Hvis du tilpasser dit ark, er dimensionerne i tommer. Da jeg byggede 5260-arket, opdagede jeg, at de\ndimensioner, der blev brugt i deres skabelon, ikke matchede det, der var nødvendigt for at udskrive i felterne.\n'<b>'Vær forberedt på nogle forsøg og fejl.'</b>'",
@@ -947,7 +940,7 @@
             "create_missing_thumbnails": "Opret manglende miniaturebilleder",
             "create_missing_thumbnails_button": "Opret miniaturebilleder",
             "create_missing_thumbnails_confirm": "Er du sikker på, at du vil oprette manglende miniaturebilleder? Dette kan tage et stykke tid og kan ikke sættes på pause.",
-            "create_missing_thumbnails_sub": "Opretter miniaturebilleder for alle vedhæftede filer, der understøttes af den aktuelle konfiguration. Dette er nyttigt for vedhæftede filer, der blev uploadet før v0.20.0-udgivelsen af HomeBox. Dette overskriver ikke eksisterende miniaturebilleder, men opretter kun nye for vedhæftede filer, der ikke har et miniaturebillede. Bemærk, at miniaturebillederne oprettes i baggrunden og kan tage et stykke tid at fuldføre.",
+            "create_missing_thumbnails_sub": "Opretter miniaturebilleder for alle vedhæftede filer, der understøttes af den aktuelle konfiguration. Dette er nyttigt for vedhæftede filer, der blev uploadet før v0.20.0-udgivelsen af Homecrate. Dette overskriver ikke eksisterende miniaturebilleder, men opretter kun nye for vedhæftede filer, der ikke har et miniaturebillede. Bemærk, at miniaturebillederne oprettes i baggrunden og kan tage et stykke tid at fuldføre.",
             "ensure_ids": "Sørg for aktiv-id'er",
             "ensure_ids_button": "Sørg for aktiv-id'er",
             "ensure_ids_confirm": "Er du sikker på, at du vil sikre dig, at alle aktiver har et ID? Dette kan tage et stykke tid og kan ikke fortrydes.",
@@ -958,7 +951,7 @@
             "set_primary_photo": "Indstil primært billede",
             "set_primary_photo_button": "Indstil primært billede",
             "set_primary_photo_confirm": "Er du sikker på, at du vil indstille primære billeder? Dette kan tage et stykke tid og kan ikke fortrydes.",
-            "set_primary_photo_sub": "I version v0.10.0 af HomeBox blev det primære billedfelt tilføjet til vedhæftede filer af typen billede. Denne handling indstiller det primære billedfelt til det første billede i matrixen for vedhæftede filer i databasen, hvis det ikke allerede er angivet. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Se GitHub PR #576'</a>'",
+            "set_primary_photo_sub": "I version v0.10.0 af Homecrate blev det primære billedfelt tilføjet til vedhæftede filer af typen billede. Denne handling indstiller det primære billedfelt til det første billede i matrixen for vedhæftede filer i databasen, hvis det ikke allerede er angivet. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Se GitHub PR #576'</a>'",
             "wipe_inventory": "Ryd lagerbeholdning",
             "wipe_inventory_button": "Ryd lagerbeholdning",
             "wipe_inventory_confirm": "Er du sikker på at du vil rydde hele din lagerbeholdning? Dette vil slette alle genstande og kan ikke fortrydes.",
@@ -994,19 +987,19 @@
         },
         "backups_sub": "Eksporter hele din samling – enheder, tags, vedhæftede filer og metadata — til et bærbart zip-arkiv. Gendan et arkiv til en nyligt registreret, tom samling på denne eller en anden server.",
         "demo_mode_error": {
-            "wipe_inventory": "Lagerbeholdning, tags, placeringer og vedligeholdelse kan ikke slettes, når Homebox er i demo tilstand. Tjek at du ikke er i demo tilstand, og prøv igen."
+            "wipe_inventory": "Lagerbeholdning, tags, placeringer og vedligeholdelse kan ikke slettes, når Homecrate er i demo tilstand. Tjek at du ikke er i demo tilstand, og prøv igen."
         },
         "import_export": "Importer/Eksporter",
         "import_export_set": {
             "export": "Eksporter inventar",
             "export_button": "Eksporter inventar",
-            "export_sub": "Eksporterer standard CSV-formatet til HomeBox. Dette vil eksportere alle genstande i dit lager.",
+            "export_sub": "Eksporterer standard CSV-formatet til Homecrate. Dette vil eksportere alle genstande i dit lager.",
             "import": "Importeret beholdning",
             "import_button": "Importer beholdning",
             "import_ref_confirm": "Er du sikker på, at du vil sikre dig, at alle aktiver har en import_ref? Dette kan tage et stykke tid og kan ikke fortrydes.",
-            "import_sub": "Importerer standard CSV-formatet til HomeBox. Uden en '<code>'HB.import_ref'</code>'-kolonne vil dette '<b>'ikke'</b>' overskrive eksisterende genstande i dit lager, kun tilføje nye genstande. Rækker med kolonnen '<code>'HB.import_ref'</code>' flettes ind i eksisterende elementer med samme import_ref, hvis der findes en."
+            "import_sub": "Importerer standard CSV-formatet til Homecrate. Uden en '<code>'HB.import_ref'</code>'-kolonne vil dette '<b>'ikke'</b>' overskrive eksisterende genstande i dit lager, kun tilføje nye genstande. Rækker med kolonnen '<code>'HB.import_ref'</code>' flettes ind i eksisterende elementer med samme import_ref, hvis der findes en."
         },
-        "import_export_sub": "Importér og eksporter din lagerbeholdning til og fra en CSV-fil. Dette er nyttigt til at migrere dit lager til en ny forekomst af HomeBox.",
+        "import_export_sub": "Importér og eksporter din lagerbeholdning til og fra en CSV-fil. Dette er nyttigt til at migrere dit lager til en ny forekomst af Homecrate.",
         "reports": "Rapporter",
         "reports_set": {
             "asset_labels": "Etiketter for aktiv-id",
