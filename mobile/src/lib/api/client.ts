@@ -10,7 +10,7 @@ export class ApiError extends Error {
   }
 }
 
-/** Thrown when the server can't be reached or doesn't look like Homebox. */
+/** Thrown when the server can't be reached or doesn't look like Homecrate. */
 export class ServerUnreachableError extends Error {
   constructor(message: string) {
     super(message)
@@ -19,13 +19,13 @@ export class ServerUnreachableError extends Error {
 }
 
 /**
- * Turns what the user typed ("homebox.example.com", "192.168.1.5:7745/",
- * "https://example.com/homebox") into a base URL without a trailing slash.
+ * Turns what the user typed ("homecrate.example.com", "192.168.1.5:7745/",
+ * "https://example.com/homecrate") into a base URL without a trailing slash.
  * Plain hosts default to https; LAN addresses and localhost to http.
  */
 export function normalizeServerUrl(input: string): string {
   let value = input.trim()
-  if (!value) throw new ServerUnreachableError('Enter the address of your Homebox server.')
+  if (!value) throw new ServerUnreachableError('Enter the address of your Homecrate server.')
 
   if (!/^https?:\/\//i.test(value)) {
     const host = value.split(/[/:]/)[0]
@@ -72,7 +72,7 @@ export interface RequestOptions {
 }
 
 /**
- * Low-level JSON request against a Homebox server. Cookies are never sent or
+ * Low-level JSON request against a Homecrate server. Cookies are never sent or
  * stored: the server prefers its session cookie over the Authorization header,
  * and a stale cookie from another account would win otherwise.
  */
@@ -100,22 +100,22 @@ export async function request<T>(serverUrl: string, path: string, options: Reque
   return (await res.json()) as T
 }
 
-/** Checks that a Homebox server lives at this address and returns what it supports. */
+/** Checks that a Homecrate server lives at this address and returns what it supports. */
 export async function fetchServerStatus(serverUrl: string, signal?: AbortSignal): Promise<ServerStatus> {
   let status: ServerStatus
   try {
     status = await request<ServerStatus>(serverUrl, '/status', { signal })
   } catch (e) {
     if (e instanceof ApiError) {
-      throw new ServerUnreachableError(`No Homebox server found at this address (HTTP ${e.status}).`)
+      throw new ServerUnreachableError(`No Homecrate server found at this address (HTTP ${e.status}).`)
     }
     if (e instanceof SyntaxError) {
-      throw new ServerUnreachableError('No Homebox server found at this address.')
+      throw new ServerUnreachableError('No Homecrate server found at this address.')
     }
     throw e
   }
   if (!status || typeof status.oidc !== 'object') {
-    throw new ServerUnreachableError('No Homebox server found at this address.')
+    throw new ServerUnreachableError('No Homecrate server found at this address.')
   }
   return status
 }

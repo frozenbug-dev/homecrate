@@ -1,4 +1,4 @@
-Homecrate is the Expo / React Native mobile client for Homebox. Prioritize native look and feel, performance, and platform conventions over cross-platform sameness.
+Homecrate is the Expo / React Native mobile client for the Homecrate server. Prioritize native look and feel, performance, and platform conventions over cross-platform sameness.
 
 ## Expo has changed — do not trust your training data
 

@@ -63,7 +63,7 @@ const CONSTRAINTS: Constraint[] = [{ fps: 60 }]
 const REPEAT_MS = 2500
 
 /**
- * Scanner. Find: point at a Homebox label (QR with the item/place link or
+ * Scanner. Find: point at a Homecrate label (QR with the item/place link or
  * asset ID) to open it, or at a product barcode to look it up and add it.
  * Move: scan where things are going, then each thing to move there.
  */
@@ -120,7 +120,7 @@ export default function ScanScreen() {
 
       // Move mode.
       if (resolved.kind !== 'entity') {
-        setNotice(resolved.kind === 'product' ? 'That’s a product barcode, not a Homebox label.' : resolved.message)
+        setNotice(resolved.kind === 'product' ? 'That’s a product barcode, not a Homecrate label.' : resolved.message)
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning)
         return
       }
@@ -200,7 +200,7 @@ export default function ScanScreen() {
 
   const hint =
     mode === 'find'
-      ? 'Point at a Homebox label or a product barcode'
+      ? 'Point at a Homecrate label or a product barcode'
       : target
         ? `Scan things to move into ${target.name}`
         : 'First scan where things are going'

@@ -4,7 +4,7 @@ const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
  * Rewrites incoming links before routing:
  * - the OIDC browser session's return (homecrate://auth/callback) is consumed
  *   by WebBrowser.openAuthSessionAsync, so the router stays where it is;
- * - web-app style paths from Homebox labels map to app routes:
+ * - web-app style paths from Homecrate labels map to app routes:
  *   /location/<id> → /place/<id>, /a/<asset id> → /asset/<asset id>
  *   (/item/<id> already matches).
  */

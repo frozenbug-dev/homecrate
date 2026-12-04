@@ -56,14 +56,14 @@ export default function ServerScreen() {
         </form.Subscribe>
       }>
       <Text style={styles.intro}>
-        Enter the address of your Homebox server — the same one you open in the browser.
+        Enter the address of your Homecrate server — the same one you open in the browser.
       </Text>
 
       <form.Field name="server">
         {(field) => (
           <FormField
             label="Server address"
-            placeholder="homebox.example.com"
+            placeholder="homecrate.example.com"
             value={field.state.value}
             onChangeText={(text) => {
               setError(undefined)

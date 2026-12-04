@@ -74,7 +74,7 @@ const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
 const ASSET_ID = /^\d{3}-?\d{3}$/
 
 /**
- * Homebox labels encode links to the web app: `<server>/item/<id>`,
+ * Homecrate labels encode links to the web app: `<server>/item/<id>`,
  * `<server>/location/<id>` or `<server>/a/<asset id>`. The host may be the
  * server's public name rather than the address the app uses, so only the
  * path is matched. Plain numbers are product barcodes (EAN/UPC) or, in the
@@ -141,7 +141,7 @@ export async function resolveScan(api: ApiClient, target: ScanTarget, signal?: A
       return {
         kind: 'not-found',
         value: target.value,
-        message: 'This code isn’t a Homebox label or a product barcode.',
+        message: 'This code isn’t a Homecrate label or a product barcode.',
       }
   }
 }
