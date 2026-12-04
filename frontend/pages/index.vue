@@ -345,12 +345,8 @@
                     <p class="text-center text-xs italic">
                       {{ $t("global.demo_instance") }}
                     </p>
-                    <p class="text-center text-xs">
-                      <b>{{ $t("global.email") }}</b> demo@example.com
-                    </p>
-                    <p class="text-center text-xs">
-                      <b>{{ $t("global.password") }}</b> demodemo
-                    </p>
+                    <p class="text-center text-xs"><b>{{ $t("global.email") }}</b> demo@example.com</p>
+                    <p class="text-center text-xs"><b>{{ $t("global.password") }}</b> demodemo</p>
                   </template>
                   <FormTextField
                     id="login-username"
