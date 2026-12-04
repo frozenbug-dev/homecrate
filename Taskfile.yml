@@ -225,7 +225,7 @@ tasks:
     silent: true
 
   ui:fix:
-    desc: Runs prettier and eslint on the frontend
+    desc: Runs oxlint --fix and oxfmt on the frontend
     dir: frontend
     cmds:
       - pnpm run lint:fix

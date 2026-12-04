@@ -207,7 +207,7 @@ export function solveHomography(
     }
   }
 
-  const h = new Array(n).fill(0);
+  const h: number[] = Array.from({ length: n }, () => 0);
   for (let i = n - 1; i >= 0; i--) {
     h[i] = aug[i]![n]!;
     for (let j = i + 1; j < n; j++) {

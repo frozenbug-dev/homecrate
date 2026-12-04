@@ -13,11 +13,7 @@ export default defineNuxtConfig({
     transpile: ["vue-i18n"],
   },
 
-  modules: ["@pinia/nuxt", "@vueuse/nuxt", "@vite-pwa/nuxt", "shadcn-nuxt", "@nuxt/eslint"],
-
-  eslint: {
-    config: {},
-  },
+  modules: ["@pinia/nuxt", "@vueuse/nuxt", "@vite-pwa/nuxt", "shadcn-nuxt"],
 
   // Runtime config for OpenTelemetry
   // Note: otelEnabled is determined automatically by querying the backend status endpoint.
