@@ -457,7 +457,6 @@
         "email": "Epost",
         "entity": "Objekt",
         "entity_type": "Objekttyp",
-        "follow_dev": "Följ utvecklaren",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Bygge: { build } '</a>'"
@@ -466,7 +465,6 @@
         "insured": "Försäkrad",
         "item": "Föremål",
         "items": "Föremål",
-        "join_discord": "Gå med i Discord",
         "loading": "Laddar…",
         "location": "Plats",
         "locations": "Platser",
@@ -477,7 +475,6 @@
         "password": "Lösenord",
         "preview": "Förhandsvisning",
         "quantity": "Kvantitet",
-        "read_docs": "Läs dokumentationen",
         "return_home": "Till startsidan",
         "save": "Spara",
         "search": "Sök",

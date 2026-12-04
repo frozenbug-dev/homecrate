@@ -457,7 +457,6 @@
         "email": "E-mail",
         "entity": "Entiteit",
         "entity_type": "Entiteitstype",
-        "follow_dev": "Volg de ontwikkelaar",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Versie: { version } Build: { build } '</a>'"
@@ -466,7 +465,6 @@
         "insured": "Verzekerd",
         "item": "Item",
         "items": "artikelen",
-        "join_discord": "Sluit je aan bij de Discord",
         "loading": "Bezig met laden…",
         "location": "Locatie",
         "locations": "Locaties",
@@ -477,7 +475,6 @@
         "password": "Wachtwoord",
         "preview": "Preview",
         "quantity": "Aantal",
-        "read_docs": "Lees de documentatie",
         "return_home": "Terug naar startpagina",
         "save": "Opslaan",
         "search": "Zoeken",

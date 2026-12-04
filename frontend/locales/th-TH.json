@@ -123,7 +123,6 @@
         "duplicate": "ทำสำเนา",
         "edit": "แก้ไข",
         "email": "อีเมล์",
-        "follow_dev": "ติดตามผู้พัฒนา",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Version: { version } Build: { build } '</a>'"
@@ -131,14 +130,12 @@
         "github": "GitHub Project",
         "insured": "ประกัน",
         "items": "รายการ",
-        "join_discord": "เข้าร่วม Discord",
         "locations": "สถานที่",
         "maintenance": "การบำรุงรักษา",
         "name": "ชื่อ",
         "navigate": "นำทาง",
         "password": "รหัสผ่าน",
         "quantity": "ปริมาณ",
-        "read_docs": "อ่านเอกสาร",
         "save": "บันทึก",
         "search": "ค้นหา",
         "sign_out": "ลงชื่อออก",

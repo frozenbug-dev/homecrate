@@ -457,7 +457,6 @@
         "email": "E-mail",
         "entity": "Entita",
         "entity_type": "Typ entity",
-        "follow_dev": "Sledovat vývojáře",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\">' Verze: { version } Sestavení: { build }'</a>'"
@@ -466,7 +465,6 @@
         "insured": "Pojištěno",
         "item": "Položka",
         "items": "Položky",
-        "join_discord": "Připojte se na Discord",
         "loading": "Načítání…",
         "location": "Umístění",
         "locations": "Umístění",
@@ -477,7 +475,6 @@
         "password": "Heslo",
         "preview": "Náhled",
         "quantity": "Množství",
-        "read_docs": "Přečtěte si dokumentaci",
         "return_home": "Zpět domů",
         "save": "Uložit",
         "search": "Hledat",

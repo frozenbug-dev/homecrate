@@ -373,7 +373,6 @@
         "duplicate": "Kopî bike",
         "edit": "Sererast bike",
         "email": "E-name",
-        "follow_dev": "Pêşdebir bişopîne",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Guherto: { version } Avakirin: { build } '</a>'"
@@ -381,7 +380,6 @@
         "github": "Projeya GitHub",
         "insured": "Bîmeya wê heye",
         "items": "Tişt",
-        "join_discord": "Tevlî Discordê bibe",
         "loading": "Tê barkirin…",
         "locations": "Cih",
         "maintenance": "Lênêrîn",
@@ -391,7 +389,6 @@
         "password": "Şîfre",
         "preview": "Pêşdîtin",
         "quantity": "Hejmar",
-        "read_docs": "Belgeyan bixwîne",
         "return_home": "Vegere malê",
         "save": "Tomar bike",
         "search": "Bigere",

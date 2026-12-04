@@ -303,7 +303,6 @@
         "duplicate": "Duplicar",
         "edit": "Editar",
         "email": "Email",
-        "follow_dev": "Siga o Desenvolvedor",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Versão: { version } Compilação: { build } '</a>'"
@@ -311,7 +310,6 @@
         "github": "Projeto GitHub",
         "insured": "Com seguro",
         "items": "Itens",
-        "join_discord": "Junte-se ao Discord",
         "loading": "A Carregar…",
         "locations": "Localizações",
         "maintenance": "Manutenção",
@@ -320,7 +318,6 @@
         "password": "Palavra-passe",
         "preview": "Pré-visualização",
         "quantity": "Quantidade",
-        "read_docs": "Ler a Documentação",
         "return_home": "Voltar à Página Inicial",
         "save": "Guardar",
         "search": "Pesquisar",

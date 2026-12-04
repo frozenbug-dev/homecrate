@@ -147,7 +147,6 @@
         "duplicate": "Podvoji",
         "edit": "Uredi",
         "email": "E-pošta",
-        "follow_dev": "Sledi razvijjalcu",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Verzija: { version } Gradnja: { build } '</a>'"
@@ -155,7 +154,6 @@
         "github": "GitHub projekt",
         "insured": "Zavarovano",
         "items": "Predmeti",
-        "join_discord": "Pridruži se na Discord",
         "loading": "Nalaganje...",
         "locations": "Lokacije",
         "maintenance": "Vzdrževanje",
@@ -163,7 +161,6 @@
         "navigate": "Krmari",
         "password": "Geslo",
         "quantity": "Količina",
-        "read_docs": "Preberite dokumentacijo",
         "return_home": "Vrnitev domov",
         "save": "Shrani",
         "search": "Iskanje",

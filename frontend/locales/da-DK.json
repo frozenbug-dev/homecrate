@@ -457,7 +457,6 @@
         "email": "Email",
         "entity": "Enhed",
         "entity_type": "Enhedstype",
-        "follow_dev": "Følg udvikleren",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Version: { version } Build: { build } '</a>'"
@@ -466,7 +465,6 @@
         "insured": "Forsikret",
         "item": "Genstand",
         "items": "Genstande",
-        "join_discord": "Deltag i vores Discord",
         "loading": "Indlæser…",
         "location": "Placering",
         "locations": "Placeringer",
@@ -477,7 +475,6 @@
         "password": "Adgangskode",
         "preview": "Forhåndsvisning",
         "quantity": "Mængde",
-        "read_docs": "Læs Docs",
         "return_home": "Vend hjem",
         "save": "Gem",
         "search": "Søg",

@@ -348,7 +348,6 @@
         "duplicate": "Kopyala",
         "edit": "Düzenle",
         "email": "Elektronik posta",
-        "follow_dev": "Geliştiriciyi takip edin",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Sürüm: { version } Yapı: { build }'</a>"
@@ -356,7 +355,6 @@
         "github": "GitHub Projesi",
         "insured": "Sigortalı",
         "items": "Öğeler",
-        "join_discord": "Discord'a Katılın",
         "loading": "Yükleniyor…",
         "locations": "Konumlar",
         "maintenance": "Bakım",
@@ -365,7 +363,6 @@
         "password": "Şifre",
         "preview": "Önizleme",
         "quantity": "Miktar",
-        "read_docs": "Dokümanları okuyun",
         "return_home": "Anasayfaya Dön",
         "save": "Kaydet",
         "search": "Ara",

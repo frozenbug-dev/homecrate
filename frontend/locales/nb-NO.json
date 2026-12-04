@@ -147,7 +147,6 @@
         "duplicate": "Dupliser",
         "edit": "Rediger",
         "email": "E-post",
-        "follow_dev": "Følg utvikleren",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Versjon: { version } Bygg: { build } '</a>'"
@@ -155,7 +154,6 @@
         "github": "GitHub-prosjekt",
         "insured": "Forsikret",
         "items": "Objekter",
-        "join_discord": "Bli med på Discord",
         "loading": "Laster...",
         "locations": "Lokasjoner",
         "maintenance": "Vedlikehold",
@@ -163,7 +161,6 @@
         "navigate": "Naviger",
         "password": "Passord",
         "quantity": "Antall",
-        "read_docs": "Les dokumentasjonen",
         "return_home": "Returner hjem",
         "save": "Lagre",
         "search": "Søk",

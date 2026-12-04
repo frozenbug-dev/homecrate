@@ -456,7 +456,6 @@
         "email": "Адрес электронной почты",
         "entity": "Объект",
         "entity_type": "Тип сущности",
-        "follow_dev": "Подписаться",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Версия: { version } Сборка: { build } '</a>'"
@@ -465,7 +464,6 @@
         "insured": "Застрахован",
         "item": "Элемент",
         "items": "Элементы",
-        "join_discord": "Присоединяйтесь к Discord",
         "loading": "Загрузка…",
         "location": "Местоположение",
         "locations": "Места",
@@ -476,7 +474,6 @@
         "password": "Пароль",
         "preview": "Предпросмотр",
         "quantity": "Количество",
-        "read_docs": "Прочитать документацию",
         "return_home": "Вернуться домой",
         "save": "Сохранить",
         "search": "Поиск",

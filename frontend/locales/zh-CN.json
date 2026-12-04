@@ -457,7 +457,6 @@
         "email": "邮箱",
         "entity": "实体",
         "entity_type": "实体类型",
-        "follow_dev": "关注开发者",
         "footer": {
             "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API接口'</a>'",
             "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' 版本号: { version } 构建号: { build } '</a>'"
@@ -466,7 +465,6 @@
         "insured": "已投保",
         "item": "物品",
         "items": "物品",
-        "join_discord": "加入Discord讨论",
         "loading": "加载中…",
         "location": "位置",
         "locations": "位置",
@@ -477,7 +475,6 @@
         "password": "密码",
         "preview": "预览",
         "quantity": "数量",
-        "read_docs": "查阅文档",
         "return_home": "回到主页",
         "save": "保存",
         "search": "搜索",
