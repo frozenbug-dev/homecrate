@@ -28,7 +28,8 @@ export function AccountButton() {
       style={styles.avatar}
       hitSlop={10}
       accessibilityRole="button"
-      accessibilityLabel="Account">
+      accessibilityLabel="Account"
+    >
       <Text style={styles.initials}>{initials(self?.name, self?.email)}</Text>
     </PressableFeedback>
   )

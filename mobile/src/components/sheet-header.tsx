@@ -49,7 +49,8 @@ function MaterialSheetHeader({ title, left, right }: SheetHeaderProps) {
           borderless
           style={styles.close}
           accessibilityRole="button"
-          accessibilityLabel={left.label}>
+          accessibilityLabel={left.label}
+        >
           <Icon name={{ ios: 'xmark', android: 'close' }} size={24} color={theme.colors.text} />
         </PressableFeedback>
       ) : (
@@ -66,7 +67,8 @@ function MaterialSheetHeader({ title, left, right }: SheetHeaderProps) {
             style={styles.filled(!!right.disabled)}
             accessibilityRole="button"
             accessibilityLabel={right.label}
-            accessibilityState={{ disabled: right.disabled }}>
+            accessibilityState={{ disabled: right.disabled }}
+          >
             <Text style={styles.filledText(!!right.disabled)}>{right.label}</Text>
           </PressableFeedback>
         ) : (
@@ -86,7 +88,8 @@ function HeaderAction({ label, onPress, disabled, primary }: SheetAction) {
       hitSlop={8}
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ disabled }}>
+      accessibilityState={{ disabled }}
+    >
       <Text style={styles.actionText(!!primary, !!disabled)}>{label}</Text>
     </PressableFeedback>
   )

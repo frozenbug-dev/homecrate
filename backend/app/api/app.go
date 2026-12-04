@@ -3,13 +3,13 @@ package main
 import (
 	"time"
 
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/otel"
-	"github.com/sysadminsmedia/homebox/backend/pkgs/mailer"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting/eventbus"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/otel"
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/mailer"
 )
 
 type app struct {

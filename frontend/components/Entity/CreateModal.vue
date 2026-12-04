@@ -136,7 +136,7 @@
     }
   }
 
-  const LAST_TEMPLATE_KEY = "homebox:lastUsedTemplate";
+  const LAST_TEMPLATE_KEY = "homecrate:lastUsedTemplate";
 
   const loading = ref(false);
   const selectedTemplate = ref<EntityTemplateSummary | null>(null);

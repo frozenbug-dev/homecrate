@@ -12,7 +12,7 @@ type NotifierConf struct {
 	// If this is filled, these networks will be blocked from notifiers.
 	BlockNets []string `yaml:"block_nets"`
 	// BlockLocalhost will prevent notifiers from sending to localhost. On by
-	// default: loopback is the Homebox host/container itself (IPv6 ::1 was
+	// default: loopback is the Homecrate host/container itself (IPv6 ::1 was
 	// already blocked via BlockBogonNets), so this is rarely a real notifier.
 	BlockLocalhost bool `yaml:"block_localhost" conf:"default:true"`
 	// BlockLocalNets will prevent notifiers from sending to local networks. (RFC1918)

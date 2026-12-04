@@ -135,7 +135,7 @@
       // Autofit sizes the box back to data.fixedWidth, so keep both in step.
       emit("updateObject", {
         width,
-        data: { ...(props.selectedObject?.data || {}), fixedWidth: width },
+        data: { ...props.selectedObject?.data, fixedWidth: width },
       });
     }
   }

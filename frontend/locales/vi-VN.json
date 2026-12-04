@@ -38,10 +38,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "tài liệu",
                 "failed_to_copy": "Chép văn bản vào vùng lưu trữ dữ liệu tạm thời đã thất bại",
-                "https_required": "Bởi vì HTTPS là bắt buộc",
-                "learn_more": "Học thêm trong  của chúng tôi"
+                "https_required": "Bởi vì HTTPS là bắt buộc"
             },
             "date_time": {
                 "ago": "{0} trước",

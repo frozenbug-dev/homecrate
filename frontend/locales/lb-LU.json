@@ -37,10 +37,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "Dokumentatioun",
                 "failed_to_copy": "Konnt den Text net op de Clipboard kopéieren",
-                "https_required": "well HTTPS gebraucht gëtt",
-                "learn_more": "Léier méi an eisem"
+                "https_required": "well HTTPS gebraucht gëtt"
             },
             "date_time": {
                 "ago": "{0} hier",

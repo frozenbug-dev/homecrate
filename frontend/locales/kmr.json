@@ -126,10 +126,8 @@
         "global": {
             "copy_text": {
                 "continue": "Bidomîne",
-                "documentation": "belgekirin",
                 "failed_to_copy": "Kopîkirina nivîsê bo panoya kopîkirinê bi ser neket",
-                "https_required": "ji ber ku HTTPS pêwîst e",
-                "learn_more": "Zêdetir fêr bibe di"
+                "https_required": "ji ber ku HTTPS pêwîst e"
             },
             "date_time": {
                 "ago": "berî {0}",
@@ -373,15 +371,13 @@
         "duplicate": "Kopî bike",
         "edit": "Sererast bike",
         "email": "E-name",
-        "follow_dev": "Pêşdebir bişopîne",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/v{ version }\" target=\"_blank\"'>' Guherto: { version } Avakirin: { build } '</a>'"
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Guherto: { version } Avakirin: { build } '</a>'"
         },
         "github": "Projeya GitHub",
         "insured": "Bîmeya wê heye",
         "items": "Tişt",
-        "join_discord": "Tevlî Discordê bibe",
         "loading": "Tê barkirin…",
         "locations": "Cih",
         "maintenance": "Lênêrîn",
@@ -391,7 +387,6 @@
         "password": "Şîfre",
         "preview": "Pêşdîtin",
         "quantity": "Hejmar",
-        "read_docs": "Belgeyan bixwîne",
         "return_home": "Vegere malê",
         "save": "Tomar bike",
         "search": "Bigere",
@@ -775,9 +770,9 @@
             "bordered_labels": "Etîketên bi sînor",
             "generate_page": "Rûpelê biafirîne",
             "input_placeholder": "Li vir binivîse",
-            "instruction_1": "Çêkerê etîketên HomeBox amûrek e ku alîkariya te dike etîketên envantera HomeBox çap bikî. Ev ji bo etîketên pêşçapkirî ne, da ku tu gelek etîketan çap bikî û amade bikî ku li envantera xwe bisepînî",
-            "instruction_2": "Ji ber vê yekê, ev etîket bi çapkirina Koda QR ya URL û agahiyên AssetID li ser etîketê dixebitin. Heke te AssetID di mîhengên HomeBox de neçalak kiribe, tu hîn jî dikarî vê amûrê bikar bînî, lê AssetID dê tu tiştê nîşan nedin",
-            "instruction_3": "Ev taybetmendî hîn di qonaxên destpêkê yên pêşdebirinê de ye û dibe ku di weşanên bê de biguhere. Heke te bersiv/feedback hebe, ji kerema xwe wê di '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'Gotûbêja GitHub'</a>' de parve bike",
+            "instruction_1": "Çêkerê etîketên Homecrate amûrek e ku alîkariya te dike etîketên envantera Homecrate çap bikî. Ev ji bo etîketên pêşçapkirî ne, da ku tu gelek etîketan çap bikî û amade bikî ku li envantera xwe bisepînî",
+            "instruction_2": "Ji ber vê yekê, ev etîket bi çapkirina Koda QR ya URL û agahiyên AssetID li ser etîketê dixebitin. Heke te AssetID di mîhengên Homecrate de neçalak kiribe, tu hîn jî dikarî vê amûrê bikar bînî, lê AssetID dê tu tiştê nîşan nedin",
+            "instruction_3": "Ev taybetmendî hîn di qonaxên destpêkê yên pêşdebirinê de ye û dibe ku di weşanên bê de biguhere. Heke te bersiv/feedback hebe, ji kerema xwe wê di '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'Gotûbêja GitHub'</a>' de parve bike",
             "label_height": "Bilindiya etîketê",
             "label_width": "Firehiya etîketê",
             "measure_type": "Cureya pîvanê",
@@ -789,13 +784,6 @@
             "page_width": "Firehiya rûpelê",
             "print_location_row": "Rêza cihê çap bike",
             "qr_code_example": "Mînaka Koda QR",
-            "replace_homebox_behavior": "Tevgera guhertina nivîsa \"HomeBox\"",
-            "replace_homebox_behavior_always_replace": "Her dem \"HomeBox\" biguherîne",
-            "replace_homebox_behavior_item_no_location": "Dema tişt cih tune be \"HomeBox\" biguherîne",
-            "replace_homebox_behavior_item_no_name": "Dema tişt nav tune be \"HomeBox\" biguherîne",
-            "replace_homebox_behavior_item_no_name_no_location": "Dema tişt ne nav û ne cih hebe \"HomeBox\" biguherîne",
-            "replace_homebox_behavior_show_homebox": "\"HomeBox\" nîşan bide",
-            "replace_homebox_text": "Nivîsa cîgir",
             "skip_first_labels": "Etîketên destpêkê derbas bike",
             "tip_1": "Nirxên pêşdanasînî yên vir ji bo '<a href=\"https://www.avery.com/templates/5260\">'pelên etîketên Avery 5260'</a>' hatine saz kirin. Heke tu pelekî cuda bikar tînî, pêwîst e mîhengan li gorî pelê xwe biguncînî.",
             "tip_2": "Heke tu pela xwe taybet dikî, pîvan bi înç in. Dema pelê 5260 ava dikir, min dît ku pîvanên di şablona wan de bi ya pêwîst ji bo çapkirina di nav qutiyan de lihev nakirin. '<b>'Ji bo ceribandin û çewtiyan amade be.'</b>'",
@@ -852,7 +840,7 @@
             "create_missing_thumbnails": "Wêneyên piçûk ên winda çêbike",
             "create_missing_thumbnails_button": "Wêneyên piçûk çêbike",
             "create_missing_thumbnails_confirm": "Tu piştrastî dixwazî wêneyên piçûk ên winda çêbikî? Ev dikare demekê bistîne û nayê rawestandin.",
-            "create_missing_thumbnails_sub": "Ji bo hemû pêvekên ku mîhengên heyî piştgirî dikin wêneyên piçûk çêdike. Ev ji bo pêvekên berî weşana v0.20.0 ya Homebox hatine barkirin bikêr e. Ev wêneyên piçûk ên heyî li ser nanivîse, tenê ji bo pêvekên bê wêneyê piçûk yên nû çêdike. Ji kerema xwe hay jê hebin ku wêneyên piçûk li paşxaneyê têne çêkirin û dikare demekê bistîne.",
+            "create_missing_thumbnails_sub": "Ji bo hemû pêvekên ku mîhengên heyî piştgirî dikin wêneyên piçûk çêdike. Ev ji bo pêvekên berî weşana v0.20.0 ya Homecrate hatine barkirin bikêr e. Ev wêneyên piçûk ên heyî li ser nanivîse, tenê ji bo pêvekên bê wêneyê piçûk yên nû çêdike. Ji kerema xwe hay jê hebin ku wêneyên piçûk li paşxaneyê têne çêkirin û dikare demekê bistîne.",
             "ensure_ids": "ID-yên sermayeyê piştrast bike",
             "ensure_ids_button": "ID-yên sermayeyê piştrast bike",
             "ensure_ids_confirm": "Tu piştrastî dixwazî piştrast bikî ku hemû sermaye xwedî ID ne? Ev dikare demekê bistîne û nayê vegerandin.",
@@ -863,7 +851,7 @@
             "set_primary_photo": "Wêneyê sereke saz bike",
             "set_primary_photo_button": "Wêneyê sereke saz bike",
             "set_primary_photo_confirm": "Tu piştrastî dixwazî wêneyên sereke saz bikî? Ev dikare demekê bistîne û nayê vegerandin.",
-            "set_primary_photo_sub": "Di guhertoya v0.10.0 ya Homebox de, qada wêneyê sereke li pêvekên cureya wêne hate zêdekirin. Ev kiryar dê qada wêneyê sereke li ser wêneyê yekem di rêza pêvekan a danegehê de saz bike, heke jixwe nehatibe saz kirin. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'GitHub PR #576 bibîne'</a>'",
+            "set_primary_photo_sub": "Di guhertoya v0.10.0 ya Homecrate de, qada wêneyê sereke li pêvekên cureya wêne hate zêdekirin. Ev kiryar dê qada wêneyê sereke li ser wêneyê yekem di rêza pêvekan a danegehê de saz bike, heke jixwe nehatibe saz kirin. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'GitHub PR #576 bibîne'</a>'",
             "wipe_inventory": "Envanterê paqij bike",
             "wipe_inventory_button": "Envanterê paqij bike",
             "wipe_inventory_confirm": "Tu piştrastî dixwazî hemû envantera xwe paqij bikî? Ev dê hemû tiştan jê bibe û nayê vegerandin.",
@@ -899,19 +887,19 @@
         },
         "backups_sub": "Hemû koma xwe — hebûn, etîket, pêvek û metadata — wek arşîveke zip a veguhêz export bike. Arşîvekê vegerîne nav komeke vala û nû-tomarkirî li ser vê serverê an serverekî din.",
         "demo_mode_error": {
-            "wipe_inventory": "Dema Homebox di moda demo de ye, envanter, etîket, cih û tomarên lênêrînê nayên paqijkirin. Ji kerema xwe piştrast bike ku tu di moda demo de nînî û dîsa biceribîne."
+            "wipe_inventory": "Dema Homecrate di moda demo de ye, envanter, etîket, cih û tomarên lênêrînê nayên paqijkirin. Ji kerema xwe piştrast bike ku tu di moda demo de nînî û dîsa biceribîne."
         },
         "import_export": "Import/Export",
         "import_export_set": {
             "export": "Envanterê export bike",
             "export_button": "Envanterê export bike",
-            "export_sub": "Formata CSV ya standard ji bo Homebox export dike. Ev dê hemû tiştên di envantera te de export bike.",
+            "export_sub": "Formata CSV ya standard ji bo Homecrate export dike. Ev dê hemû tiştên di envantera te de export bike.",
             "import": "Envanterê import bike",
             "import_button": "Envanterê import bike",
             "import_ref_confirm": "Tu piştrastî dixwazî piştrast bikî ku hemû sermaye xwedî import_ref in? Ev dikare demekê bistîne û nayê vegerandin.",
-            "import_sub": "Formata CSV ya standard ji bo Homebox import dike. Bê stûna '<code>'HB.import_ref'</code>', ev '<b>'li ser'</b>' tiştên heyî yên di envantera te de nanivîse, tenê tiştên nû lê zêde dike. Rêzên bi stûna '<code>'HB.import_ref'</code>' bi tiştên heyî yên xwedî heman import_ref re têne yekgirtin, heke hebe."
+            "import_sub": "Formata CSV ya standard ji bo Homecrate import dike. Bê stûna '<code>'HB.import_ref'</code>', ev '<b>'li ser'</b>' tiştên heyî yên di envantera te de nanivîse, tenê tiştên nû lê zêde dike. Rêzên bi stûna '<code>'HB.import_ref'</code>' bi tiştên heyî yên xwedî heman import_ref re têne yekgirtin, heke hebe."
         },
-        "import_export_sub": "Envantera xwe bo û ji pelê CSV import û export bike. Ev ji bo veguhestina envantera te bo nimûneyeke nû ya Homebox bikêr e.",
+        "import_export_sub": "Envantera xwe bo û ji pelê CSV import û export bike. Ev ji bo veguhestina envantera te bo nimûneyeke nû ya Homecrate bikêr e.",
         "reports": "Rapor",
         "reports_set": {
             "asset_labels": "Etîketên ID-ya sermayeyê",

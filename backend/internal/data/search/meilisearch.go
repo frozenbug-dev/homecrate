@@ -12,15 +12,15 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting/eventbus"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entity"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/group"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/predicate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 	"github.com/google/uuid"
 	"github.com/meilisearch/meilisearch-go"
 	"github.com/rs/zerolog/log"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entity"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/group"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/predicate"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
 )
 
 const (

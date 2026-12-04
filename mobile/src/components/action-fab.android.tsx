@@ -69,8 +69,14 @@ export function ActionFab() {
         <Animated.View
           entering={reducedMotion ? undefined : FadeIn.duration(150)}
           exiting={reducedMotion ? undefined : FadeOut.duration(150)}
-          style={styles.scrim}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={close} accessibilityRole="button" accessibilityLabel="Close menu" />
+          style={styles.scrim}
+        >
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={close}
+            accessibilityRole="button"
+            accessibilityLabel="Close menu"
+          />
         </Animated.View>
       ) : null}
 
@@ -83,8 +89,16 @@ export function ActionFab() {
               return (
                 <Animated.View
                   key={a.key}
-                  entering={reducedMotion ? undefined : FadeInDown.springify().stiffness(SPRING.stiffness).damping(SPRING.damping).delay(order * STAGGER)}
-                  exiting={reducedMotion ? undefined : FadeOutDown.duration(100)}>
+                  entering={
+                    reducedMotion
+                      ? undefined
+                      : FadeInDown.springify()
+                          .stiffness(SPRING.stiffness)
+                          .damping(SPRING.damping)
+                          .delay(order * STAGGER)
+                  }
+                  exiting={reducedMotion ? undefined : FadeOutDown.duration(100)}
+                >
                   <PressableFeedback
                     onPress={() => {
                       close()
@@ -93,7 +107,8 @@ export function ActionFab() {
                     feedback="scale"
                     style={styles.item}
                     accessibilityRole="menuitem"
-                    accessibilityLabel={a.label}>
+                    accessibilityLabel={a.label}
+                  >
                     <Icon name={a.icon} size={22} color={theme.colors.onPrimaryContainer} />
                     <Text style={styles.itemText}>{a.label}</Text>
                   </PressableFeedback>
@@ -109,7 +124,8 @@ export function ActionFab() {
           style={styles.fab(open)}
           accessibilityRole="button"
           accessibilityLabel={open ? 'Close menu' : 'Add or scan'}
-          accessibilityState={{ expanded: open }}>
+          accessibilityState={{ expanded: open }}
+        >
           <Animated.View style={iconStyle}>
             <Icon name={{ ios: 'plus', android: 'add' }} size={28} color={theme.colors.onPrimary} />
           </Animated.View>
@@ -164,4 +180,3 @@ const styles = StyleSheet.create((theme) => ({
     elevation: 6,
   }),
 }))
-

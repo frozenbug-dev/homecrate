@@ -5,7 +5,7 @@
   definePageMeta({ middleware: ["auth"] });
 
   const { t } = useI18n();
-  useHead({ title: () => `HomeBox | ${t("menu.maintenance")}` });
+  useHead({ title: () => `Homecrate | ${t("menu.maintenance")}` });
   usePageHeader(() => [{ label: t("menu.maintenance") }]);
 </script>
 

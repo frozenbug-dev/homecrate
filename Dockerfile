@@ -57,7 +57,7 @@ ARG TARGETARCH
 ENV HBOX_MODE=production
 ENV HBOX_STORAGE_CONN_STRING=file:///?no_tmp_dir=true
 ENV HBOX_STORAGE_PREFIX_PATH=data
-ENV HBOX_DATABASE_SQLITE_PATH=/data/homebox.db?_pragma=busy_timeout=2000&_pragma=journal_mode=WAL&_fk=1&_time_format=sqlite
+ENV HBOX_DATABASE_SQLITE_PATH=/data/homecrate.db?_pragma=busy_timeout=2000&_pragma=journal_mode=WAL&_fk=1&_time_format=sqlite
 
 # Runtime dependencies; image codec libraries only where the binary loads them dynamically
 RUN apk --no-cache add ca-certificates wget mosquitto-clients && \
@@ -66,10 +66,10 @@ RUN apk --no-cache add ca-certificates wget mosquitto-clients && \
 COPY --from=builder --chmod=755 /go/bin/api /app/api
 
 # Labels and configuration for the final image
-LABEL Name=homebox Version=0.0.1
-LABEL org.opencontainers.image.source="https://github.com/frozenbug-dev/homebox"
+LABEL Name=homecrate Version=0.0.1
+LABEL org.opencontainers.image.source="https://github.com/frozenbug-dev/homecrate"
 
-# Expose necessary ports for Homebox
+# Expose necessary ports for Homecrate
 EXPOSE 7745
 WORKDIR /app
 

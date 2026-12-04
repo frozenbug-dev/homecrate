@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services"
 )
 
 // Native app sign-in ("app handoff")

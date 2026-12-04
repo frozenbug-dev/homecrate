@@ -131,10 +131,8 @@
         "global": {
             "copy_text": {
                 "continue": "Jatka",
-                "documentation": "dokumentaatio",
                 "failed_to_copy": "Tekstiä ei voitu kopioida leikepöydälle",
-                "https_required": "koska HTTPS vaaditaan",
-                "learn_more": "Lue lisää"
+                "https_required": "koska HTTPS vaaditaan"
             },
             "date_time": {
                 "ago": "{0} sitten",
@@ -373,15 +371,13 @@
         "duplicate": "Monista",
         "edit": "Muokkaa",
         "email": "Sähköposti",
-        "follow_dev": "Seuraa kehittäjää",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/v{ version }\" target=\"_blank\"'>' Versio: { version } Build: { build } '</a>'"
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/v{ version }\" target=\"_blank\"'>' Versio: { version } Build: { build } '</a>'"
         },
         "github": "GitHub Projekti",
         "insured": "Vakuutettu",
         "items": "Erä",
-        "join_discord": "Liity Discord-palvelimelle",
         "loading": "Lataa…",
         "locations": "Sijainnit",
         "maintenance": "Huolto",
@@ -391,7 +387,6 @@
         "password": "Salasana",
         "preview": "Esikatselu",
         "quantity": "Määrä",
-        "read_docs": "Lue dokumentaatio",
         "return_home": "Palaa etusivulle",
         "save": "Tallenna",
         "search": "Hae",
@@ -738,9 +733,9 @@
             "bordered_labels": "Kehystä tarrat",
             "generate_page": "Luo sivu",
             "input_placeholder": "Kirjoita tähän",
-            "instruction_1": "HomeBox Label Generator on työkalu, joka auttaa tulostamaan tarroja HomeBox-varastollesi.\n Tarrat on tarkoitettu etukäteen tulostettaviksi, jotta voit tulostaa monta tarraa ja pitää ne valmiina liitettäväksi kohteisiin",
-            "instruction_2": "Näin ollen nämä tarrat toimivat siten, että niihin tulostetaan URL-osoitteen QR-koodi ja resurssitunnus-tiedot.\nJos olet poistanut resurssitunnukset käytöstä HomeBox-asetuksissasi, voit silti käyttää tätä työkalua, mutta resurssitunnukset eivät viittaa mihinkään kohteeseen.",
-            "instruction_3": "Tämä ominaisuus on kehityksen alkuvaiheessa, ja se saattaa muuttua tulevissa julkaisuissa. Jos sinulla on palautetta,\nlähetä se '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">GitHub Discussion</a>' -keskusteluun",
+            "instruction_1": "Homecrate Label Generator on työkalu, joka auttaa tulostamaan tarroja Homecrate-varastollesi.\n Tarrat on tarkoitettu etukäteen tulostettaviksi, jotta voit tulostaa monta tarraa ja pitää ne valmiina liitettäväksi kohteisiin",
+            "instruction_2": "Näin ollen nämä tarrat toimivat siten, että niihin tulostetaan URL-osoitteen QR-koodi ja resurssitunnus-tiedot.\nJos olet poistanut resurssitunnukset käytöstä Homecrate-asetuksissasi, voit silti käyttää tätä työkalua, mutta resurssitunnukset eivät viittaa mihinkään kohteeseen.",
+            "instruction_3": "Tämä ominaisuus on kehityksen alkuvaiheessa, ja se saattaa muuttua tulevissa julkaisuissa. Jos sinulla on palautetta,\nlähetä se '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">GitHub Discussion</a>' -keskusteluun",
             "label_height": "Tarran korkeus",
             "label_width": "Tarran leveys",
             "measure_type": "Mittayksikkö",
@@ -752,13 +747,6 @@
             "page_width": "Sivun leveys",
             "print_location_row": "Tulosta sijaintirivi",
             "qr_code_example": "QR-koodi esimerkki",
-            "replace_homebox_behavior": "Korvaa \"HomeBox\" tekstin toiminta",
-            "replace_homebox_behavior_always_replace": "Korvaa \"HomeBox\" aina",
-            "replace_homebox_behavior_item_no_location": "Korvaa \"HomeBox\" kun esineellä ei ole sijaintia",
-            "replace_homebox_behavior_item_no_name": "Korvaa \"HomeBox\" kun esineellä ei ole nimeä",
-            "replace_homebox_behavior_item_no_name_no_location": "Korvaa \"HomeBox\" kun esineellä ei ole nimeä eikä sijaintia",
-            "replace_homebox_behavior_show_homebox": "Näytä \"HomeBox\"",
-            "replace_homebox_text": "Korvaava teksti",
             "skip_first_labels": "Ohita ensimmäiset tarrat",
             "tip_1": "Oletusasetukset on määritetty käytettäväksi <a href=\"https://www.avery.com/templates/5260\">Avery 5260 -tarra-arkkien</a> kanssa. Jos käytät eri arkkia, sinun täytyy säätää asetukset vastaamaan sitä.",
             "tip_2": "Jos mukautat omaa arkkiasi, mitat ovat tuumina. Rakentaessani 5260-arkkia huomasin, että heidän mallinsa mitat eivät vastanneet sitä, mitä tarvittiin tulostamiseen laatikoiden sisään.\n<b>Valmistaudu kokeiluun ja virheisiin.</b>",
@@ -799,7 +787,7 @@
             "create_missing_thumbnails": "Luo puuttuvat pikkukuvat",
             "create_missing_thumbnails_button": "Luo pikkukuvat",
             "create_missing_thumbnails_confirm": "Haluatko varmasti luoda puuttuvat pikkukuvat? Prosessissa voi mennä hetki, eikä sitä voi pysäyttää.",
-            "create_missing_thumbnails_sub": "Luo pikkukuvat kaikista liitteistä, joita nykyinen asetuskokoonpano tukee. Tämä on hyödyllistä liitteille, jotka on ladattu ennen Homeboxin v0.20.0-julkaisua. Tämä ei korvaa olemassa olevia pikkukuvia, vaan luo uusia vain niille liitteille, joilla ei vielä ole pikkukuvaa. Huomioithan, että pikkukuvat luodaan taustalla, ja prosessi saattaa kestää hetken.",
+            "create_missing_thumbnails_sub": "Luo pikkukuvat kaikista liitteistä, joita nykyinen asetuskokoonpano tukee. Tämä on hyödyllistä liitteille, jotka on ladattu ennen Homecraten v0.20.0-julkaisua. Tämä ei korvaa olemassa olevia pikkukuvia, vaan luo uusia vain niille liitteille, joilla ei vielä ole pikkukuvaa. Huomioithan, että pikkukuvat luodaan taustalla, ja prosessi saattaa kestää hetken.",
             "ensure_ids": "Tarkista resurssitunnukset",
             "ensure_ids_button": "Tarkista resurssitunnukset",
             "ensure_ids_confirm": "Haluatko varmasti varmistaa että kaikilla resursseilla on tunnus? Tämä voi kestää hetken, eikä prosessia voi perua.",
@@ -810,7 +798,7 @@
             "set_primary_photo": "Aseta pääkuva",
             "set_primary_photo_button": "Aseta pääkuva",
             "set_primary_photo_confirm": "Haluatko varmasti asettaa pääkuvat? Prosessissa voi mennä hetki, eikä sitä voi perua.",
-            "set_primary_photo_sub": "Homebox versiossa v0.10.0 pääkuvakenttä lisättiin tyypin kuva liitteisiin. Tämä toiminto asettaa ensisijaiseksi kuvakentäksi tietokannan liitteet-taulukon ensimmäisen kuvan, jos sitä ei ole jo asetettu. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Katso GitHub PR #576\" </a>\"",
+            "set_primary_photo_sub": "Homecrate versiossa v0.10.0 pääkuvakenttä lisättiin tyypin kuva liitteisiin. Tämä toiminto asettaa ensisijaiseksi kuvakentäksi tietokannan liitteet-taulukon ensimmäisen kuvan, jos sitä ei ole jo asetettu. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Katso GitHub PR #576\" </a>\"",
             "wipe_inventory": "Tyhjennä varasto",
             "wipe_inventory_button": "Tyhjennä varasto",
             "wipe_inventory_confirm": "Haluatko varmasti tyhjentää koko varastosi? Tämä poistaa kaikki esineet, eikä toimintoa voi perua.",
@@ -826,19 +814,19 @@
         },
         "actions_sub": "Käytä toimintoja varastoon massatoimintoina. Nämä ovat peruuttamattomia toimia. '<b>'Ole varovainen.</b>'",
         "demo_mode_error": {
-            "wipe_inventory": "Varastoa, tunnisteita, sijainteja ja ylläpitokirjauksia ei voida tyhjentää HomeBoxin ollessa demotilassa. Poistu demotilasta ja yritä uudelleen."
+            "wipe_inventory": "Varastoa, tunnisteita, sijainteja ja ylläpitokirjauksia ei voida tyhjentää Homecraten ollessa demotilassa. Poistu demotilasta ja yritä uudelleen."
         },
         "import_export": "Tuo/Vie",
         "import_export_set": {
             "export": "Vie varasto",
             "export_button": "Vie varasto",
-            "export_sub": "Vie Homebox CSV-standardin. Tämä vie kaikki varastossasi olevat tuotteet.",
+            "export_sub": "Vie Homecrate CSV-standardin. Tämä vie kaikki varastossasi olevat tuotteet.",
             "import": "Tuo varasto",
             "import_button": "Tuo varasto",
             "import_ref_confirm": "Varmistaa, että kaikilla varastosi kohteilla on voimassa oleva import_ref-kenttä. Tämä tehdään luomalla satunnaisesti 8 merkin pituinen merkkijono jokaiselle kohteelle, jolla ei ole asetettua import_ref-kenttää.",
-            "import_sub": "Tuo CSV-standardimuodon Homebox. Ilman ‘<code>'HB.import_ref’</code>‘ kolumni, tämä tulee ’<b>‘not’</b>' korvaa inventaariossasi olevia esineitä, vaan lisää vain uusia esineitä. Rivit, joissa on ‘<code>'HB.import_ref’</code>' sarakkeen tiedot yhdistetään olemassa oleviin kohteisiin, joilla on sama import_ref, jos sellainen on olemassa."
+            "import_sub": "Tuo CSV-standardimuodon Homecrate. Ilman ‘<code>'HB.import_ref’</code>‘ kolumni, tämä tulee ’<b>‘not’</b>' korvaa inventaariossasi olevia esineitä, vaan lisää vain uusia esineitä. Rivit, joissa on ‘<code>'HB.import_ref’</code>' sarakkeen tiedot yhdistetään olemassa oleviin kohteisiin, joilla on sama import_ref, jos sellainen on olemassa."
         },
-        "import_export_sub": "Tuo ja vie varastosi CSV-tiedostoon. Tämä on hyödyllistä siirrettäessä varastosi uuteen Homebox-asennukseen.",
+        "import_export_sub": "Tuo ja vie varastosi CSV-tiedostoon. Tämä on hyödyllistä siirrettäessä varastosi uuteen Homecrate-asennukseen.",
         "reports": "Raportit",
         "reports_set": {
             "asset_labels": "Resurssitunnustarrat",

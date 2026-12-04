@@ -24,9 +24,7 @@
     <slot name="leading" />
     <div class="min-w-0 flex-1">
       <div class="flex min-w-0 items-center gap-2 text-sm font-medium">
-        <slot name="title"
-          ><span class="truncate">{{ title }}</span></slot
-        >
+        <slot name="title"><span class="truncate">{{ title }}</span></slot>
       </div>
       <div v-if="subtitle || $slots.subtitle" class="truncate text-[12.5px] text-muted-foreground">
         <slot name="subtitle">{{ subtitle }}</slot>

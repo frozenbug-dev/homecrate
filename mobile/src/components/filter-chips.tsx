@@ -23,7 +23,8 @@ export function FilterChips<T extends string>({ options, value, onChange }: Filt
             style={styles.chip(selected)}
             accessibilityRole="button"
             accessibilityState={{ selected }}
-            accessibilityLabel={o.label}>
+            accessibilityLabel={o.label}
+          >
             <Text style={styles.label(selected)}>{o.label}</Text>
           </PressableFeedback>
         )

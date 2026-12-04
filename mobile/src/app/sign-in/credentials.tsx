@@ -109,16 +109,19 @@ export default function CredentialsScreen() {
         ) : (
           oidcButton
         )
-      }>
+      }
+    >
       {title}
       <Text style={styles.intro}>
-        {build.version ? `Homebox ${build.version} · ` : ''}
-        {allowPassword ? 'Sign in with your Homebox account.' : 'This server signs you in through your identity provider.'}
+        {build.version ? `Homecrate ${build.version} · ` : ''}
+        {allowPassword
+          ? 'Sign in with your Homecrate account.'
+          : 'This server signs you in through your identity provider.'}
       </Text>
 
       {allowOidc && !oidc.appLogin ? (
         <Text style={styles.note}>
-          {`This server needs an update before you can use “${oidcLabel}” from the app. Ask your server admin to update Homebox.`}
+          {`This server needs an update before you can use “${oidcLabel}” from the app. Ask your server admin to update Homecrate.`}
         </Text>
       ) : null}
 

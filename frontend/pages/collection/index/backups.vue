@@ -127,14 +127,14 @@
           {{ statusLabel(b.status) }}
         </span>
         <Button v-if="b.status === 'completed'" variant="outline" size="sm" class="max-sm:hidden" as-child>
-          <a :href="downloadUrl(b.id)" :download="`homebox-export-${b.id}.zip`">
+          <a :href="downloadUrl(b.id)" :download="`homecrate-export-${b.id}.zip`">
             <Download /> {{ t("tools.backups_set.download") }}
           </a>
         </Button>
         <template #menu>
           <template v-if="b.status === 'completed'">
             <DropdownMenuItem as-child>
-              <a :href="downloadUrl(b.id)" :download="`homebox-export-${b.id}.zip`">
+              <a :href="downloadUrl(b.id)" :download="`homecrate-export-${b.id}.zip`">
                 <Download /> {{ t("tools.backups_set.download") }}
               </a>
             </DropdownMenuItem>

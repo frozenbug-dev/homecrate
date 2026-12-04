@@ -11,10 +11,10 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/apikey"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/predicate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/user"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/apikey"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/predicate"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/user"
 )
 
 // APIKeyUpdate is the builder for updating APIKey entities.

@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/validate"
 	"github.com/hay-kot/httpkit/errchain"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/validate"
 )
 
 const (

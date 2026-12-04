@@ -26,7 +26,8 @@ export function PhotoPager({ entityId, photos, height }: { entityId: string; pho
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        onMomentumScrollEnd={(ev) => setIndex(Math.round(ev.nativeEvent.contentOffset.x / width))}>
+        onMomentumScrollEnd={(ev) => setIndex(Math.round(ev.nativeEvent.contentOffset.x / width))}
+      >
         {photos.map((p, i) => (
           <PagerPhoto
             key={p.id}

@@ -46,7 +46,7 @@
   });
 
   useHead({
-    title: computed(() => `HomeBox | ${t("pages.label_templates.batch.title")}`),
+    title: computed(() => `Homecrate | ${t("pages.label_templates.batch.title")}`),
   });
 
   usePageHeader(() => [

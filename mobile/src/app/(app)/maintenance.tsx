@@ -52,7 +52,8 @@ export default function MaintenanceSheet() {
           left={{ label: 'Cancel', onPress: () => router.back() }}
           right={{ label: add.isPending ? 'Saving…' : 'Save', primary: true, disabled: !canSave, onPress: submit }}
         />
-      }>
+      }
+    >
       <FormField
         label="What was done"
         placeholder="e.g. Replaced filter"

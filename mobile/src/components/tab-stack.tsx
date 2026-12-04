@@ -49,7 +49,8 @@ export function TabStack({ root, title }: { root: string; title: string }) {
             ? title
             : undefined,
         ...headerOptions,
-      })}>
+      })}
+    >
       {/* Android: the screen draws a Material 3 search bar as its top app bar instead. */}
       <Stack.Screen
         name={root}

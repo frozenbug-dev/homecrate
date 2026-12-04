@@ -7,10 +7,10 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/validate"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/validate"
 )
 
 // startVictim spins up a loopback server that records whether it was reached.
@@ -103,7 +103,7 @@ func TestSendNotifierMessage_EnforcesPolicy(t *testing.T) {
 
 	err := validate.SendNotifierMessage(
 		"generic+"+victimURL,
-		"Test message from Homebox",
+		"Test message from Homecrate",
 		&config.NotifierConf{BlockLocalhost: true},
 	)
 
@@ -118,7 +118,7 @@ func TestSendNotifierMessage_DeliversPermitted(t *testing.T) {
 
 	err := validate.SendNotifierMessage(
 		"generic+"+victimURL,
-		"Test message from Homebox",
+		"Test message from Homecrate",
 		&config.NotifierConf{},
 	)
 

@@ -11,15 +11,15 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/apikey"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/authtokens"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/group"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/labeltemplate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/notifier"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/passwordresettokens"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/predicate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/user"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/apikey"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/authtokens"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/group"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/labeltemplate"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/notifier"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/passwordresettokens"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/predicate"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/user"
 )
 
 // UserUpdate is the builder for updating User entities.

@@ -26,7 +26,8 @@ export function FormSheet({ header, contentStyle, children }: FormSheetProps) {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         style={styles.scroll}
-        contentContainerStyle={[styles.content, contentStyle]}>
+        contentContainerStyle={[styles.content, contentStyle]}
+      >
         {children}
       </KeyboardAwareScrollView>
     </View>

@@ -9,15 +9,15 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/types"
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 	"github.com/samber/lo"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/types"
 )
 
 // IOSheet is the representation of a CSV/TSV sheet that is used for importing/exporting
-// items from homebox. It is used to read/write the data from/to a CSV/TSV file given
+// items from homecrate. It is used to read/write the data from/to a CSV/TSV file given
 // the standard format of the file.
 //
 // See ExportCSVRow for the format of the data in the sheet.

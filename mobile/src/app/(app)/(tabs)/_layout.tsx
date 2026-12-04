@@ -10,7 +10,8 @@ export default function TabsLayout() {
       backgroundColor={theme.colors.background}
       indicatorColor={theme.colors.primarySoft}
       iconColor={{ default: theme.colors.textMuted, selected: theme.colors.primary }}
-      labelStyle={{ default: { color: theme.colors.textMuted }, selected: { color: theme.colors.text } }}>
+      labelStyle={{ default: { color: theme.colors.textMuted }, selected: { color: theme.colors.text } }}
+    >
       <NativeTabs.Trigger name="(items)">
         <NativeTabs.Trigger.Label>Items</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="shippingbox" md="inventory_2" />

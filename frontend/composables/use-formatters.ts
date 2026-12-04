@@ -66,6 +66,8 @@ function getLocaleForDate() {
   const localeCode = getLocaleCode();
   const lang = localeCode.length > 1 ? localeCode.substring(0, 2) : localeCode;
   const region = localeCode.length > 2 ? localeCode.substring(3) : "";
+  // Locale names are only known at runtime.
+  // oxlint-disable-next-line import/namespace
   return Locales[(lang + region) as keyof typeof Locales] ?? Locales[lang as keyof typeof Locales] ?? Locales.enUS;
 }
 

@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 )
 
 // TestSwaggerDocHostNotAttackerControlled guards the unauthenticated
@@ -18,7 +18,7 @@ import (
 // TrustProxy.
 func TestSwaggerDocHostNotAttackerControlled(t *testing.T) {
 	const (
-		realHost = "homebox.example:3007"
+		realHost = "homecrate.example:3007"
 		evilHost = "evil.attacker.example"
 	)
 

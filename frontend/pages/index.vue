@@ -1,6 +1,6 @@
 <script setup lang="ts">
-  import { ArrowRight, Folder, Lock, LogIn, User, UserPlus } from "@lucide/vue";
-  import { DiscordIcon, GithubIcon, MastodonIcon } from "~/lib/brand-icons";
+  import { ArrowRight, Lock, LogIn, User, UserPlus } from "@lucide/vue";
+  import { GithubIcon } from "~/lib/brand-icons";
   import { useI18n } from "vue-i18n";
   import { toast } from "@/components/ui/sonner";
   import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -17,7 +17,7 @@
   const { t } = useI18n();
 
   useHead({
-    title: "HomeBox | " + t("index.title"),
+    title: "Homecrate | " + t("index.title"),
   });
 
   definePageMeta({
@@ -231,38 +231,11 @@
           <div class="z-10 mt-6 ml-auto flex items-center gap-4 sm:mt-0">
             <Tooltip>
               <TooltipTrigger as-child>
-                <a href="https://github.com/frozenbug-dev/homebox" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/frozenbug-dev/homecrate" target="_blank" rel="noopener noreferrer">
                   <GithubIcon class="size-8" />
                 </a>
               </TooltipTrigger>
               <TooltipContent>{{ $t("global.github") }}</TooltipContent>
-            </Tooltip>
-
-            <Tooltip>
-              <TooltipTrigger as-child>
-                <a href="https://noc.social/@sysadminszone" target="_blank" rel="noopener noreferrer">
-                  <MastodonIcon class="size-8" />
-                </a>
-              </TooltipTrigger>
-              <TooltipContent>{{ $t("global.follow_dev") }}</TooltipContent>
-            </Tooltip>
-
-            <Tooltip>
-              <TooltipTrigger as-child>
-                <a href="https://discord.gg/aY4DCkpNA9" target="_blank" rel="noopener noreferrer">
-                  <DiscordIcon class="size-8" />
-                </a>
-              </TooltipTrigger>
-              <TooltipContent>{{ $t("global.join_discord") }}</TooltipContent>
-            </Tooltip>
-
-            <Tooltip>
-              <TooltipTrigger as-child>
-                <a href="https://homebox.software/en/" target="_blank" rel="noopener noreferrer">
-                  <Folder class="size-8" />
-                </a>
-              </TooltipTrigger>
-              <TooltipContent>{{ $t("global.read_docs") }}</TooltipContent>
             </Tooltip>
 
             <LanguageSelector class="z-10 text-primary" :expanded="false" />
@@ -345,12 +318,8 @@
                     <p class="text-center text-xs italic">
                       {{ $t("global.demo_instance") }}
                     </p>
-                    <p class="text-center text-xs">
-                      <b>{{ $t("global.email") }}</b> demo@example.com
-                    </p>
-                    <p class="text-center text-xs">
-                      <b>{{ $t("global.password") }}</b> demodemo
-                    </p>
+                    <p class="text-center text-xs"><b>{{ $t("global.email") }}</b> demo@example.com</p>
+                    <p class="text-center text-xs"><b>{{ $t("global.password") }}</b> demodemo</p>
                   </template>
                   <FormTextField
                     id="login-username"

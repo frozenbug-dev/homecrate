@@ -1,4 +1,4 @@
-Homecrate is the Expo / React Native mobile client for Homebox. Prioritize native look and feel, performance, and platform conventions over cross-platform sameness.
+Homecrate is the Expo / React Native mobile client for the Homecrate server. Prioritize native look and feel, performance, and platform conventions over cross-platform sameness.
 
 ## Expo has changed — do not trust your training data
 
@@ -18,13 +18,14 @@ This project uses **pnpm** — run Expo CLI as `pnpm expo <cmd>`.
 pnpm expo install <package>  # ALWAYS use instead of pnpm add — resolves SDK-compatible versions
 pnpm start                   # Metro in dev-client mode
 pnpm ios | pnpm android      # build + run the dev client (needed after adding native code)
-pnpm lint                    # eslint .
+pnpm lint                    # oxlint
+pnpm fmt                     # oxfmt (format in place); fmt:check to verify
 pnpm typecheck               # tsc --noEmit
 pnpm doctor                  # expo-doctor
 pnpm expo install --fix      # fix incompatible package versions
 ```
 
-Run lint and typecheck before declaring any task done.
+Run fmt, lint and typecheck before declaring any task done.
 
 Expo Go is **not** supported (Unistyles, VisionCamera, Nitro modules ship native code). Always use the development build.
 
@@ -43,6 +44,7 @@ Homecrate should feel like a first-party app on each platform, not one design st
 ## Interaction guidelines
 
 ### Touch feedback
+
 Every tappable element must give immediate, platform-appropriate feedback.
 
 - **Android:** Material ripple. Use `Pressable` with `android_ripple={{ color: theme.colors.ripple, borderless: false, foreground: true }}` (borderless for icon buttons). Make sure the container clips (`overflow: 'hidden'`) so the ripple respects rounded corners.
@@ -51,6 +53,7 @@ Every tappable element must give immediate, platform-appropriate feedback.
 - **Haptics (`expo-haptics`):** `selectionAsync()` for pickers/toggles/segment changes, `impactAsync(Light)` when a swipe action crosses its threshold or on long-press, `notificationAsync(Success | Warning | Error)` for completed/failed/destructive operations. Don't fire haptics on every ordinary tap.
 
 ### Motion & transitions (Reanimated 4)
+
 - All custom animation goes through `react-native-reanimated` — never the RN `Animated` API, never JS-thread `setState` animation loops.
 - Use **layout animations** (`entering` / `exiting` / `layout={LinearTransition}`) for items appearing, disappearing, and reordering in lists and forms.
 - Prefer Reanimated 4 **CSS-style transitions/animations** (`transitionProperty`, `transitionDuration`, `animationName`) for simple state-driven style changes; use `useSharedValue` + `useAnimatedStyle` + `withSpring`/`withTiming` for gesture-driven or interruptible motion.
@@ -59,12 +62,14 @@ Every tappable element must give immediate, platform-appropriate feedback.
 - Animate only `transform` and `opacity` where possible; avoid animating layout props on large trees.
 
 ### Sheets & modals
+
 - **Navigational sheets** (a flow with its own screens, e.g. "Add item", "Edit location", filters) are **Expo Router routes** presented as native sheets: `presentation: 'formSheet'` with `sheetAllowedDetents` (e.g. `[0.5, 1]` or `'fitToContents'`), `sheetGrabberVisible: true`, and `sheetCornerRadius` left to the platform default. This gives native gestures, back handling, and deep links for free.
 - **Transient in-place sheets** (quick actions, small pickers, confirmations with options) use the native sheet from `@expo/ui` (`BottomSheet` from `@expo/ui` universal / `ModalBottomSheet` on Android) — not a JS sheet library.
 - Rules: one sheet at a time; always dismissible by swipe and by back (Android); start at the smallest detent that shows the primary action; keep the primary action reachable above the keyboard (see Keyboard); don't put long scrolling lists in a half-height sheet without expanding to full.
 - Destructive confirmations: native `Alert` (iOS shows an alert / action sheet, Android a Material dialog), not a custom modal.
 
 ### Swipe actions & quick actions
+
 Lists of items, locations, and labels should support fast actions without opening a detail screen.
 
 - **Swipe actions** on list rows via `ReanimatedSwipeable` (`react-native-gesture-handler/ReanimatedSwipeable`):
@@ -77,13 +82,16 @@ Lists of items, locations, and labels should support fast actions without openin
 - Consider **home-screen quick actions** and **pull-to-refresh** (native `RefreshControl` / `PullToRefreshBox`) on every list backed by server data.
 
 ### Keyboard
+
 `KeyboardProvider` (from `react-native-keyboard-controller`) is mounted in the root layout. Don't use RN's `KeyboardAvoidingView` or `Keyboard.dismiss()` hacks.
 
 **Form layout**
+
 - Wrap forms in `KeyboardAwareScrollView` so the focused field is always scrolled above the keyboard.
 - Pin the submit button above the keyboard with `KeyboardStickyView`, and add `KeyboardToolbar` (prev / next / done arrows) to forms with more than a couple of fields.
 
 **Field-to-field navigation ("tab" through the form)**
+
 - The keyboard's return key must move to the next field, like Tab on desktop. Every field except the last gets `returnKeyType="next"` and `submitBehavior="submit"` (this keeps the keyboard open instead of blurring). Its `onSubmitEditing` focuses the next field with `KeyboardController.setFocusTo('next')`, or with a ref's `.focus()` when the order isn't the visual order.
 - The **last** field gets `returnKeyType="done"` (or `"go"`/`"search"`/`"send"` to match the action), and its `onSubmitEditing` submits the form (TanStack Form `form.handleSubmit()`).
 - Multiline fields keep return as a newline. Move past them with the toolbar's next arrow instead.
@@ -91,22 +99,23 @@ Lists of items, locations, and labels should support fast actions without openin
 
 **Correct keyboard and autofill per field type**. Always set `keyboardType`/`inputMode`, `textContentType` (iOS) and `autoComplete` (Android + iOS), plus capitalization and correction:
 
-| Field | Props |
-| --- | --- |
-| Email | `keyboardType="email-address"`, `textContentType="emailAddress"`, `autoComplete="email"`, `autoCapitalize="none"`, `autoCorrect={false}` |
-| Password (login) | `secureTextEntry`, `textContentType="password"`, `autoComplete="current-password"`, `autoCapitalize="none"` |
-| Password (new) | `secureTextEntry`, `textContentType="newPassword"`, `autoComplete="new-password"`, plus `passwordRules` on iOS |
-| Username | `textContentType="username"`, `autoComplete="username"`, `autoCapitalize="none"`, `autoCorrect={false}` |
-| Integer (quantity) | `keyboardType="number-pad"` / `inputMode="numeric"` |
-| Decimal (price, weight) | `keyboardType="decimal-pad"` / `inputMode="decimal"`. Parse with the locale's decimal separator. |
-| Phone | `keyboardType="phone-pad"`, `textContentType="telephoneNumber"`, `autoComplete="tel"` |
-| URL | `keyboardType="url"`, `textContentType="URL"`, `autoCapitalize="none"`, `autoCorrect={false}` |
-| Search | `returnKeyType="search"`, `enterKeyHint="search"`, `clearButtonMode="while-editing"` (iOS) |
-| Names / titles | `autoCapitalize="words"` (item and location names) or `"sentences"` (descriptions) |
+| Field                   | Props                                                                                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Email                   | `keyboardType="email-address"`, `textContentType="emailAddress"`, `autoComplete="email"`, `autoCapitalize="none"`, `autoCorrect={false}` |
+| Password (login)        | `secureTextEntry`, `textContentType="password"`, `autoComplete="current-password"`, `autoCapitalize="none"`                              |
+| Password (new)          | `secureTextEntry`, `textContentType="newPassword"`, `autoComplete="new-password"`, plus `passwordRules` on iOS                           |
+| Username                | `textContentType="username"`, `autoComplete="username"`, `autoCapitalize="none"`, `autoCorrect={false}`                                  |
+| Integer (quantity)      | `keyboardType="number-pad"` / `inputMode="numeric"`                                                                                      |
+| Decimal (price, weight) | `keyboardType="decimal-pad"` / `inputMode="decimal"`. Parse with the locale's decimal separator.                                         |
+| Phone                   | `keyboardType="phone-pad"`, `textContentType="telephoneNumber"`, `autoComplete="tel"`                                                    |
+| URL                     | `keyboardType="url"`, `textContentType="URL"`, `autoCapitalize="none"`, `autoCorrect={false}`                                            |
+| Search                  | `returnKeyType="search"`, `enterKeyHint="search"`, `clearButtonMode="while-editing"` (iOS)                                               |
+| Names / titles          | `autoCapitalize="words"` (item and location names) or `"sentences"` (descriptions)                                                       |
 
 `number-pad` / `decimal-pad` have no return key on iOS, so make sure `KeyboardToolbar` is present to move on from them.
 
 **Interactive, animated keyboard dismissal**
+
 - Any scrollable screen that can show the keyboard (forms, lists with a search field, notes) must let the user **swipe the keyboard down** while scrolling, with the keyboard tracking the finger:
   - Set `keyboardDismissMode="interactive"` on the `ScrollView` / `KeyboardAwareScrollView` / `FlashList` (iOS native interactive dismissal).
   - On Android, wrap the scrollable in `KeyboardGestureArea` with `interpolator="ios"` (and `offset` matching any sticky input/toolbar height) to get the same finger-tracking behaviour.
@@ -115,24 +124,24 @@ Lists of items, locations, and labels should support fast actions without openin
 
 ## Library guidance — what to use for what
 
-| Need | Use | Don't use |
-| --- | --- | --- |
-| Routing, stacks, tabs, sheets, headers | `expo-router` (`NativeTabs`, `Stack`, `Stack.Toolbar`, `Stack.SearchBar`, `Link.Menu`/`Link.Preview`, `formSheet` routes) | `@react-navigation/*` directly, JS tab bars |
-| Native UI controls | `@expo/ui` — universal components first, then `@expo/ui/swift-ui` (iOS) / `@expo/ui/jetpack-compose` (Android) for platform-specific ones | JS UI kits (Paper, Tamagui, gluestack, …) |
-| iOS glass materials | `expo-glass-effect` | fake glass with blur + borders |
-| Icons | `expo-symbols` / SF Symbols on iOS, Material Symbols on Android (`sf` / `md` props on native tab icons) | icon fonts, PNG icon sets |
-| Styling & theming | `StyleSheet` from `react-native-unistyles` (theme in `src/theme/unistyles.ts`; tokens only, no hard-coded colors) | `StyleSheet` from `react-native`, inline color literals, NativeWind |
-| Animation | `react-native-reanimated` 4 (+ `react-native-worklets`) | RN `Animated`, `LayoutAnimation` |
-| Gestures, swipeable rows | `react-native-gesture-handler` 3 (`ReanimatedSwipeable`, gesture hooks) | PanResponder |
-| Touch feedback | `Pressable` + `android_ripple` / Reanimated press-scale (shared component) | `TouchableOpacity`, `TouchableHighlight` |
-| Haptics | `expo-haptics` | — |
-| Keyboard handling | `react-native-keyboard-controller` (`KeyboardAwareScrollView`, `KeyboardStickyView`, `KeyboardToolbar`, `KeyboardGestureArea`, `KeyboardController.setFocusTo`, `useReanimatedKeyboardAnimation`) | `KeyboardAvoidingView`, `Keyboard` event listeners + `setState` |
-| Lists | `@shopify/flash-list` v2 (`FlashList`) for anything that can grow | `FlatList`, `ScrollView` + `map` for long lists |
-| Server state | `@tanstack/react-query` (`src/lib/query-client.ts`); one `queryOptions` factory per resource, mutations invalidate/optimistically update | fetching in `useEffect`, global stores for server data |
-| Forms | `@tanstack/react-form` | ad-hoc `useState` per field |
-| HTTP | global `fetch` — already backed by `react-native-nitro-fetch` (`src/lib/polyfills.ts`); import from `react-native-nitro-fetch` directly only for `prefetch` / `prefetchOnAppStart` | axios, other HTTP clients |
-| Camera, scanning | `react-native-vision-camera` v5 (`Camera`, `useCameraPermission`, `usePhotoOutput`); barcode/QR via the v5 plugin packages | `expo-camera` |
-| Images | `expo-image` | RN `Image` |
+| Need                                   | Use                                                                                                                                                                                               | Don't use                                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Routing, stacks, tabs, sheets, headers | `expo-router` (`NativeTabs`, `Stack`, `Stack.Toolbar`, `Stack.SearchBar`, `Link.Menu`/`Link.Preview`, `formSheet` routes)                                                                         | `@react-navigation/*` directly, JS tab bars                         |
+| Native UI controls                     | `@expo/ui` — universal components first, then `@expo/ui/swift-ui` (iOS) / `@expo/ui/jetpack-compose` (Android) for platform-specific ones                                                         | JS UI kits (Paper, Tamagui, gluestack, …)                           |
+| iOS glass materials                    | `expo-glass-effect`                                                                                                                                                                               | fake glass with blur + borders                                      |
+| Icons                                  | `expo-symbols` / SF Symbols on iOS, Material Symbols on Android (`sf` / `md` props on native tab icons)                                                                                           | icon fonts, PNG icon sets                                           |
+| Styling & theming                      | `StyleSheet` from `react-native-unistyles` (theme in `src/theme/unistyles.ts`; tokens only, no hard-coded colors)                                                                                 | `StyleSheet` from `react-native`, inline color literals, NativeWind |
+| Animation                              | `react-native-reanimated` 4 (+ `react-native-worklets`)                                                                                                                                           | RN `Animated`, `LayoutAnimation`                                    |
+| Gestures, swipeable rows               | `react-native-gesture-handler` 3 (`ReanimatedSwipeable`, gesture hooks)                                                                                                                           | PanResponder                                                        |
+| Touch feedback                         | `Pressable` + `android_ripple` / Reanimated press-scale (shared component)                                                                                                                        | `TouchableOpacity`, `TouchableHighlight`                            |
+| Haptics                                | `expo-haptics`                                                                                                                                                                                    | —                                                                   |
+| Keyboard handling                      | `react-native-keyboard-controller` (`KeyboardAwareScrollView`, `KeyboardStickyView`, `KeyboardToolbar`, `KeyboardGestureArea`, `KeyboardController.setFocusTo`, `useReanimatedKeyboardAnimation`) | `KeyboardAvoidingView`, `Keyboard` event listeners + `setState`     |
+| Lists                                  | `@shopify/flash-list` v2 (`FlashList`) for anything that can grow                                                                                                                                 | `FlatList`, `ScrollView` + `map` for long lists                     |
+| Server state                           | `@tanstack/react-query` (`src/lib/query-client.ts`); one `queryOptions` factory per resource, mutations invalidate/optimistically update                                                          | fetching in `useEffect`, global stores for server data              |
+| Forms                                  | `@tanstack/react-form`                                                                                                                                                                            | ad-hoc `useState` per field                                         |
+| HTTP                                   | global `fetch` — already backed by `react-native-nitro-fetch` (`src/lib/polyfills.ts`); import from `react-native-nitro-fetch` directly only for `prefetch` / `prefetchOnAppStart`                | axios, other HTTP clients                                           |
+| Camera, scanning                       | `react-native-vision-camera` v5 (`Camera`, `useCameraPermission`, `usePhotoOutput`); barcode/QR via the v5 plugin packages                                                                        | `expo-camera`                                                       |
+| Images                                 | `expo-image`                                                                                                                                                                                      | RN `Image`                                                          |
 
 ## Project conventions
 

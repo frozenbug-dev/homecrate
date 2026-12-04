@@ -32,7 +32,8 @@ export function FilterChips<T extends string>({ options, value, onChange }: Filt
                 labelColor: theme.colors.text,
                 selectedContainerColor: theme.colors.primaryContainer,
                 selectedLabelColor: theme.colors.onPrimaryContainer,
-              }}>
+              }}
+            >
               {selected && check ? (
                 <FilterChip.LeadingIcon>
                   <Icon source={check} size={18} />

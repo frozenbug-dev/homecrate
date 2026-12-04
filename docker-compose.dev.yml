@@ -4,21 +4,21 @@
 #
 # Not for production: credentials are fixed dev values and ports bind to
 # 127.0.0.1 only.
-name: homebox-dev
+name: homecrate-dev
 
 services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_USER: homebox
-      POSTGRES_PASSWORD: homebox
-      POSTGRES_DB: homebox
+      POSTGRES_USER: homecrate
+      POSTGRES_PASSWORD: homecrate
+      POSTGRES_DB: homecrate
     ports:
       - 127.0.0.1:5432:5432
     volumes:
       - postgres:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U homebox -d homebox"]
+      test: ["CMD-SHELL", "pg_isready -U homecrate -d homecrate"]
       interval: 2s
       timeout: 5s
       retries: 30

@@ -39,7 +39,9 @@ function MaterialToolbarMenu({ label, icon, tint, groups }: ToolbarMenuProps) {
   return (
     <Box>
       <IconButton onClick={() => setExpanded(true)}>
-        {trigger ? <Icon source={trigger} size={24} tint={tint ?? theme.colors.text} contentDescription={label} /> : null}
+        {trigger ? (
+          <Icon source={trigger} size={24} tint={tint ?? theme.colors.text} contentDescription={label} />
+        ) : null}
       </IconButton>
       <DropdownMenuPopup expanded={expanded} onDismissRequest={() => setExpanded(false)}>
         {groups.map((items, g) => (
@@ -57,7 +59,8 @@ function MaterialToolbarMenu({ label, icon, tint, groups }: ToolbarMenuProps) {
                     onClick={() => {
                       setExpanded(false)
                       item.onPress()
-                    }}>
+                    }}
+                  >
                     {source ? (
                       <DropdownMenuItem.LeadingIcon>
                         <Icon source={source} size={24} tint={item.destructive ? color : theme.colors.textMuted} />

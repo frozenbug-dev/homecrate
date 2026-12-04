@@ -38,10 +38,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "dokumentacija",
                 "failed_to_copy": "Kopiranje v odložišče ni uspelo",
-                "https_required": "ker je potreben https",
-                "learn_more": "Več o tem v"
+                "https_required": "ker je potreben https"
             },
             "date_time": {
                 "ago": "pred {0}",
@@ -147,15 +145,13 @@
         "duplicate": "Podvoji",
         "edit": "Uredi",
         "email": "E-pošta",
-        "follow_dev": "Sledi razvijjalcu",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/{ version }\" target=\"_blank\"'>' Verzija: { version } Gradnja: { build } '</a>'"
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Verzija: { version } Gradnja: { build } '</a>'"
         },
         "github": "GitHub projekt",
         "insured": "Zavarovano",
         "items": "Predmeti",
-        "join_discord": "Pridruži se na Discord",
         "loading": "Nalaganje...",
         "locations": "Lokacije",
         "maintenance": "Vzdrževanje",
@@ -163,7 +159,6 @@
         "navigate": "Krmari",
         "password": "Geslo",
         "quantity": "Količina",
-        "read_docs": "Preberite dokumentacijo",
         "return_home": "Vrnitev domov",
         "save": "Shrani",
         "search": "Iskanje",
@@ -459,9 +454,9 @@
             "bordered_labels": "Nalepke z obrobo",
             "generate_page": "Generiraj stran",
             "input_placeholder": "Vnesite tukaj",
-            "instruction_1": "Homebox Generator Nalepk je orodje za pomoč pri tiskanju nalepk za vaš Homebox inventar. Te so namenjene za\n tisk vnaprej, da imate več nalepk pripravljenih za uporabo",
-            "instruction_2": "Te nalepke delujejo z uporabo URL naslovne QR kode in ID sredstva na nalepki. Če ste onemogočili\nIDje sredstev v vaših Homebox nastavitvah lahko to orodje še vedno uporabljate, vendar se IDji sredstev ne bodo nanašali na noben predmet",
-            "instruction_3": "Ta funkcija je v zgodnjih stopnjah razvoja in se lahko spremeni v prihodnjih verzijah. Če želite podati mnenje \nga prosimo podajte v '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'GitHub razpravah'</a>'",
+            "instruction_1": "Homecrate Generator Nalepk je orodje za pomoč pri tiskanju nalepk za vaš Homecrate inventar. Te so namenjene za\n tisk vnaprej, da imate več nalepk pripravljenih za uporabo",
+            "instruction_2": "Te nalepke delujejo z uporabo URL naslovne QR kode in ID sredstva na nalepki. Če ste onemogočili\nIDje sredstev v vaših Homecrate nastavitvah lahko to orodje še vedno uporabljate, vendar se IDji sredstev ne bodo nanašali na noben predmet",
+            "instruction_3": "Ta funkcija je v zgodnjih stopnjah razvoja in se lahko spremeni v prihodnjih verzijah. Če želite podati mnenje \nga prosimo podajte v '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'GitHub razpravah'</a>'",
             "label_height": "Višina nalepke",
             "label_width": "Širina nalepke",
             "measure_type": "Merska enota",
@@ -497,7 +492,7 @@
             "create_missing_thumbnails": "Ustvari manjkajoče predoglede",
             "create_missing_thumbnails_button": "Ustvari Predoglede",
             "create_missing_thumbnails_confirm": "Ali ste prepričani, da želite ustvariti manjkajoče predoglede? To lahko traja nekaj časa in ni možno ustaviti.",
-            "create_missing_thumbnails_sub": "Ustvari predoglede za vse priloge, ki jih omogoča trenutna konfiguracija. To je uporabno za priloge, ki so bile naložene pred Homebox izdajo v0.20.0. To ne bo prepisalo obstoječih predogledov, ampak samo izdelalo nove za priloge ki še nimajo predogledov. Upoštevajte da so predogledi izdelani v ozadju in da to lahko traja nekaj časa.",
+            "create_missing_thumbnails_sub": "Ustvari predoglede za vse priloge, ki jih omogoča trenutna konfiguracija. To je uporabno za priloge, ki so bile naložene pred Homecrate izdajo v0.20.0. To ne bo prepisalo obstoječih predogledov, ampak samo izdelalo nove za priloge ki še nimajo predogledov. Upoštevajte da so predogledi izdelani v ozadju in da to lahko traja nekaj časa.",
             "ensure_ids": "Zagotovi ID-je sredstev",
             "ensure_ids_button": "Zagotovi ID-je sredstev",
             "ensure_ids_confirm": "Ali ste prepričani, da želite zagotoviti, da imajo vsi predmeti ID? To lahko traja nekaj časa in ni možno razveljaviti.",
@@ -508,7 +503,7 @@
             "set_primary_photo": "Nastavi primarno fotografijo",
             "set_primary_photo_button": "Nastavi primarno fotografijo",
             "set_primary_photo_confirm": "Ali ste prepričani, da želite nastaviti glavne fotografije? To lahko traja nekaj časa in ni možno razveljaviti.",
-            "set_primary_photo_sub": "V različici v0.10.0 Homeboxa je bilo primarno slikovno polje dodano prilogam tipa fotografija. To dejanje bo polje primarne slike nastavilo na prvo sliko v tabeli prilog v bazi podatkov, če še ni nastavljeno. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Glej GitHub PR #576'</a>'",
+            "set_primary_photo_sub": "V različici v0.10.0 Homecrata je bilo primarno slikovno polje dodano prilogam tipa fotografija. To dejanje bo polje primarne slike nastavilo na prvo sliko v tabeli prilog v bazi podatkov, če še ni nastavljeno. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Glej GitHub PR #576'</a>'",
             "zero_datetimes": "Datumski časi ničelnega elementa",
             "zero_datetimes_button": "Datumski časi ničelnega elementa",
             "zero_datetimes_confirm": "Ali ste prepričani, da želite ponastaviti vse vnose datuma in časa? To lahko traja nekaj časa in ni možno razveljaviti.",
@@ -519,13 +514,13 @@
         "import_export_set": {
             "export": "Izvozi inventar",
             "export_button": "Izvozi Inventar",
-            "export_sub": "Izvozi standardni format CSV za Homebox. S tem boste izvozili vse predmete v vašem inventarju.",
+            "export_sub": "Izvozi standardni format CSV za Homecrate. S tem boste izvozili vse predmete v vašem inventarju.",
             "import": "Uvozi inventar",
             "import_button": "Uvozi inventar",
             "import_ref_confirm": "Ali ste prepričani, da želite zagotoviti, da imajo vsa sredstva določen import_ref? To lahko traja nekaj časa in ni možno razveljaviti.",
-            "import_sub": "Uvozi standardni format CSV za Homebox. Brez stolpca '<code>'HB.import_ref'</code>' to '<b>'ne'</b>' bo prepisalo vse obstoječe elemente v vašem inventarju, samo dodaja nove elemente. Vrstice s stolpcem '<code>'HB.import_ref'</code>' so združene v obstoječe elemente z istim import_ref, če le ta obstaja."
+            "import_sub": "Uvozi standardni format CSV za Homecrate. Brez stolpca '<code>'HB.import_ref'</code>' to '<b>'ne'</b>' bo prepisalo vse obstoječe elemente v vašem inventarju, samo dodaja nove elemente. Vrstice s stolpcem '<code>'HB.import_ref'</code>' so združene v obstoječe elemente z istim import_ref, če le ta obstaja."
         },
-        "import_export_sub": "Uvozite in izvozite svoj inventar v in iz datoteke CSV. To je uporabno za selitev vašega inventarja v novo namestitev Homeboxa.",
+        "import_export_sub": "Uvozite in izvozite svoj inventar v in iz datoteke CSV. To je uporabno za selitev vašega inventarja v novo namestitev Homecrata.",
         "reports": "Poročila",
         "reports_set": {
             "asset_labels": "Oznake ID-jev sredstev",

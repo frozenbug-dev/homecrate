@@ -17,7 +17,13 @@ import { ListRow, RowSeparator } from '@/components/list-row'
 import { PropertyChip } from '@/components/property-chip'
 import { SectionHeader } from '@/components/section-header'
 import { TagChip } from '@/components/tag-chip'
-import { confirmDelete, useDeleteEntity, useDuplicateEntity, usePatchEntity, type EntityPatch } from '@/lib/api/mutations'
+import {
+  confirmDelete,
+  useDeleteEntity,
+  useDuplicateEntity,
+  usePatchEntity,
+  type EntityPatch,
+} from '@/lib/api/mutations'
 import { useSheets } from '@/lib/use-sheets'
 import type { Entity } from '@/lib/api/api'
 import { entityPathQuery, entityQuery, groupQuery, maintenanceQuery, seedEntityFromList } from '@/lib/api/queries'
@@ -30,7 +36,6 @@ import { usePullToRefresh } from '@/lib/use-pull-to-refresh'
 import { formatDate, formatPrice, parseDate } from '@/lib/format'
 
 import { ItemAttachments } from './item-attachments'
-
 
 export default function ItemDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -127,14 +132,8 @@ export default function ItemDetailScreen() {
     router.push({ pathname: '/item/[id]', params: { id: copy.id!, name: copy.name } })
   }
 
-
   const coverHeight = Math.round(width * 0.95) + rt.insets.top
-  const refresh = (
-    <RefreshControl
-      {...pull}
-      progressViewOffset={photos.length ? rt.insets.top + 56 : undefined}
-    />
-  )
+  const refresh = <RefreshControl {...pull} progressViewOffset={photos.length ? rt.insets.top + 56 : undefined} />
 
   // The header only holds delete; every other action lives in the bottom toolbar.
   const toolbar = (overCover = false) => (
@@ -161,7 +160,11 @@ export default function ItemDetailScreen() {
         groups: [
           [
             { label: 'Take photo', icon: { ios: 'camera', android: 'photo_camera' }, onPress: takePhotos },
-            { label: 'Choose from library', icon: { ios: 'photo.on.rectangle', android: 'photo_library' }, onPress: pickPhotos },
+            {
+              label: 'Choose from library',
+              icon: { ios: 'photo.on.rectangle', android: 'photo_library' },
+              onPress: pickPhotos,
+            },
           ],
         ],
       })}
@@ -176,7 +179,11 @@ export default function ItemDetailScreen() {
         icon: { ios: 'ellipsis', android: 'more_vert' },
         groups: [
           [
-            { label: 'Duplicate', icon: { ios: 'plus.square.on.square', android: 'content_copy' }, onPress: onDuplicate },
+            {
+              label: 'Duplicate',
+              icon: { ios: 'plus.square.on.square', android: 'content_copy' },
+              onPress: onDuplicate,
+            },
             {
               label: 'Print label',
               icon: { ios: 'printer', android: 'print' },
@@ -205,7 +212,9 @@ export default function ItemDetailScreen() {
           [
             {
               label: e.archived ? 'Unarchive' : 'Archive',
-              icon: e.archived ? { ios: 'tray.and.arrow.up', android: 'unarchive' } : { ios: 'archivebox', android: 'archive' },
+              icon: e.archived
+                ? { ios: 'tray.and.arrow.up', android: 'unarchive' }
+                : { ios: 'archivebox', android: 'archive' },
               onPress: () => save({ archived: !e.archived }),
             },
           ],
@@ -229,7 +238,8 @@ export default function ItemDetailScreen() {
                     c.type === 'location'
                       ? router.push({ pathname: '/place/[id]', params: { id: c.id!, name: c.name } })
                       : router.push({ pathname: '/item/[id]', params: { id: c.id!, name: c.name } })
-                  }>
+                  }
+                >
                   {c.name}
                 </Text>
               </Text>
@@ -240,7 +250,8 @@ export default function ItemDetailScreen() {
           onPress={() => editText('Name', e.name, (name) => ({ name }), 'text', true)}
           accessibilityRole="button"
           accessibilityHint="Rename"
-          style={styles.titlePress}>
+          style={styles.titlePress}
+        >
           <Text style={styles.title}>{e.name}</Text>
         </PressableFeedback>
         {e.assetId && e.assetId !== '000-000' ? <Text style={styles.asset}>#{e.assetId}</Text> : null}
@@ -276,21 +287,33 @@ export default function ItemDetailScreen() {
             )
           }
         />
-        {e.insured ? <PropertyChip icon={icons.insured} label="Insured" onPress={() => save({ insured: false })} accessibilityLabel="Insured. Tap to unmark" /> : null}
-        {e.archived ? <PropertyChip icon={icons.archived} label="Archived" onPress={() => save({ archived: false })} accessibilityLabel="Archived. Tap to unarchive" /> : null}
-        {e.tags?.map((t) => <TagChip key={t.id} tag={t} onPress={editTags} />)}
-        <PropertyChip
-          icon={icons.tag}
-          label={e.tags?.length ? 'Edit tags' : 'Add tags'}
-          empty
-          onPress={editTags}
-        />
+        {e.insured ? (
+          <PropertyChip
+            icon={icons.insured}
+            label="Insured"
+            onPress={() => save({ insured: false })}
+            accessibilityLabel="Insured. Tap to unmark"
+          />
+        ) : null}
+        {e.archived ? (
+          <PropertyChip
+            icon={icons.archived}
+            label="Archived"
+            onPress={() => save({ archived: false })}
+            accessibilityLabel="Archived. Tap to unarchive"
+          />
+        ) : null}
+        {e.tags?.map((t) => (
+          <TagChip key={t.id} tag={t} onPress={editTags} />
+        ))}
+        <PropertyChip icon={icons.tag} label={e.tags?.length ? 'Edit tags' : 'Add tags'} empty onPress={editTags} />
       </View>
 
       <PressableFeedback
         onPress={() => editText('Description', e.description, (description) => ({ description }), 'multiline')}
         accessibilityRole="button"
-        accessibilityLabel={e.description ? `Description: ${e.description}. Edit` : 'Add a description'}>
+        accessibilityLabel={e.description ? `Description: ${e.description}. Edit` : 'Add a description'}
+      >
         <Text style={[styles.description, !e.description && styles.placeholder]}>
           {e.description || 'Add a description…'}
         </Text>
@@ -336,7 +359,8 @@ export default function ItemDetailScreen() {
             {toolbar(tint === '#ffffff')}
             {bottomToolbar}
           </>
-        )}>
+        )}
+      >
         {body}
       </CoverScrollView>
     )
@@ -349,7 +373,8 @@ export default function ItemDetailScreen() {
         style={styles.root}
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={{ paddingBottom }}
-        refreshControl={refresh}>
+        refreshControl={refresh}
+      >
         {/* The name is in the page; `title` only names this screen in the back menu. */}
         <Stack.Screen options={{ title: e.name ?? '', headerTitle: EmptyHeaderTitle }} />
         {toolbar()}
@@ -389,9 +414,15 @@ function Maintenance({ entityId, currency }: { entityId: string; currency?: stri
         return (
           <View key={m.id}>
             {i > 0 ? <RowSeparator /> : null}
-            <View style={styles.maintenanceRow} accessible accessibilityLabel={[m.name, meta, m.description].filter(Boolean).join('. ')}>
+            <View
+              style={styles.maintenanceRow}
+              accessible
+              accessibilityLabel={[m.name, meta, m.description].filter(Boolean).join('. ')}
+            >
               <Icon
-                name={done ? { ios: 'checkmark.circle', android: 'check_circle' } : { ios: 'calendar', android: 'event' }}
+                name={
+                  done ? { ios: 'checkmark.circle', android: 'check_circle' } : { ios: 'calendar', android: 'event' }
+                }
                 size={18}
                 style={styles.rowIcon}
               />
@@ -404,7 +435,9 @@ function Maintenance({ entityId, currency }: { entityId: string; currency?: stri
           </View>
         )
       })}
-      {log.isError ? <Text style={[styles.maintenanceMeta, styles.maintenanceError]}>Couldn’t load maintenance</Text> : null}
+      {log.isError ? (
+        <Text style={[styles.maintenanceMeta, styles.maintenanceError]}>Couldn’t load maintenance</Text>
+      ) : null}
       <View style={styles.details}>
         <PressableFeedback style={styles.detailRow} onPress={record} accessibilityRole="button">
           <Text style={[styles.detailLabel, styles.addField]}>Record maintenance</Text>
@@ -438,7 +471,13 @@ function Details({ entity: e, onEdit }: { entity: Entity; onEdit: EditText }) {
   ]
   const visible = rows.filter(([, v]) => !!v)
   const fieldValue = (f: NonNullable<Entity['fields']>[number]) =>
-    f.type === 'boolean' ? (f.booleanValue ? 'Yes' : 'No') : f.type === 'number' ? String(f.numberValue ?? '') : (f.textValue ?? '')
+    f.type === 'boolean'
+      ? f.booleanValue
+        ? 'Yes'
+        : 'No'
+      : f.type === 'number'
+        ? String(f.numberValue ?? '')
+        : (f.textValue ?? '')
   const editField = (fieldId?: string) =>
     router.push({ pathname: '/edit-field', params: fieldId ? { entityId: e.id!, fieldId } : { entityId: e.id! } })
 
@@ -452,7 +491,8 @@ function Details({ entity: e, onEdit }: { entity: Entity; onEdit: EditText }) {
             style={styles.detailRow}
             onPress={() => onEdit(label, value, toPatch)}
             accessibilityRole="button"
-            accessibilityLabel={`${label}: ${value || 'not set'}. Edit`}>
+            accessibilityLabel={`${label}: ${value || 'not set'}. Edit`}
+          >
             <Text style={styles.detailLabel}>{label}</Text>
             <Text style={[styles.detailValue, !value && styles.placeholder]} numberOfLines={2}>
               {value || 'Add'}
@@ -484,7 +524,8 @@ function Details({ entity: e, onEdit }: { entity: Entity; onEdit: EditText }) {
               style={styles.detailRow}
               onPress={() => editField(f.id)}
               accessibilityRole="button"
-              accessibilityLabel={`${f.name}: ${value || 'empty'}. Edit`}>
+              accessibilityLabel={`${f.name}: ${value || 'empty'}. Edit`}
+            >
               <Text style={styles.detailLabel}>{f.name}</Text>
               <Text style={[styles.detailValue, !value && styles.placeholder]} numberOfLines={2}>
                 {value || 'Empty'}
@@ -500,7 +541,8 @@ function Details({ entity: e, onEdit }: { entity: Entity; onEdit: EditText }) {
       <PressableFeedback
         onPress={() => onEdit('Notes', e.notes, (notes) => ({ notes }), 'multiline')}
         accessibilityRole="button"
-        accessibilityLabel={e.notes ? `Notes: ${e.notes}. Edit` : 'Add notes'}>
+        accessibilityLabel={e.notes ? `Notes: ${e.notes}. Edit` : 'Add notes'}
+      >
         <Text style={[styles.notes, !e.notes && styles.placeholder]}>{e.notes || 'Add notes…'}</Text>
       </PressableFeedback>
     </>

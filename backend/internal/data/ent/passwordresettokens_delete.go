@@ -8,8 +8,8 @@ import (
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/passwordresettokens"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/predicate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/passwordresettokens"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/predicate"
 )
 
 // PasswordResetTokensDelete is the builder for deleting a PasswordResetTokens entity.

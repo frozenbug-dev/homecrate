@@ -2,6 +2,7 @@ package main
 
 import (
 	"net"
+	"os"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -27,10 +28,10 @@ func TestIsActivationAddress(t *testing.T) {
 	t.Parallel()
 
 	activation := []string{
-		"unix?path=/tmp/homebox.sock",
-		"unix?path=/tmp/homebox.sock&mode=660",
+		"unix?path=/tmp/homecrate.sock",
+		"unix?path=/tmp/homecrate.sock&mode=660",
 		"sysd",
-		"sysd?name=homebox",
+		"sysd?name=homecrate",
 	}
 	for _, addr := range activation {
 		assert.True(t, isActivationAddress(addr), "%q should be an activation address", addr)
@@ -78,7 +79,11 @@ func TestActivationListenerEmptyHostYieldsNoListener(t *testing.T) {
 // A unix socket address is a genuine activation mode and must still produce a
 // listener for the server to Serve.
 func TestActivationListenerReturnsUnixSocket(t *testing.T) {
-	sock := t.TempDir() + "/homebox.sock"
+	// t.TempDir() on macOS is too long for a unix socket path (104-byte limit).
+	dir, err := os.MkdirTemp("", "hc")
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = os.RemoveAll(dir) })
+	sock := dir + "/homecrate.sock"
 
 	listener, err := activationListener("unix?path=" + sock + "&remove_existing=true")
 	require.NoError(t, err)

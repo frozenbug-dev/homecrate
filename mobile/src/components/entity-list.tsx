@@ -122,12 +122,7 @@ export function EntityList({
       }}
       onEndReachedThreshold={0.5}
       onScrollBeginDrag={closeOpenSwipeable}
-      refreshControl={
-        <RefreshControl
-          {...pull}
-          progressViewOffset={edgeToEdge ? refreshOffset : undefined}
-        />
-      }
+      refreshControl={<RefreshControl {...pull} progressViewOffset={edgeToEdge ? refreshOffset : undefined} />}
       renderItem={({ item }) => (
         <SwipeableRow
           leading={{
@@ -150,7 +145,8 @@ export function EntityList({
             onPress: async () => {
               if (await confirmDelete(`“${item.name}”`)) remove.mutate(item.id!)
             },
-          }}>
+          }}
+        >
           <EntityRow
             entity={item}
             showPlace={showPlace}

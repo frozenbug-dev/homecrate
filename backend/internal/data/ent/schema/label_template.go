@@ -5,9 +5,9 @@ import (
 	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
 	"entgo.io/ent/schema/index"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/schema/mixins"
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/labelmaker"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/schema/mixins"
-	"github.com/sysadminsmedia/homebox/backend/pkgs/labelmaker"
 )
 
 // LabelTemplate holds the schema definition for the LabelTemplate entity.

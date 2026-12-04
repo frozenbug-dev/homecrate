@@ -1,6 +1,14 @@
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { BackHandler, ScrollView, Text, TextInput, View, useWindowDimensions, type TextInputInstance } from 'react-native'
+import {
+  BackHandler,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+  useWindowDimensions,
+  type TextInputInstance,
+} from 'react-native'
 import { KeyboardController } from 'react-native-keyboard-controller'
 import Animated, {
   Easing,
@@ -187,7 +195,8 @@ export default function FindScreen() {
             <Animated.View
               style={[motion.avatar, { left: origin.x + origin.width - 12 - 32, top: origin.y + 12 }, avatarStyle]}
               pointerEvents="none"
-              importantForAccessibility="no-hide-descendants">
+              importantForAccessibility="no-hide-descendants"
+            >
               <AccountButton />
             </Animated.View>
           ) : null}
@@ -242,7 +251,8 @@ export default function FindScreen() {
               <Animated.View
                 key={scope}
                 entering={reducedMotion ? undefined : FadeIn.duration(150)}
-                style={styles.results}>
+                style={styles.results}
+              >
                 <SearchResults
                   q={q}
                   scope={scope}
@@ -258,7 +268,8 @@ export default function FindScreen() {
               <Animated.View
                 entering={reducedMotion ? undefined : FadeIn.duration(150)}
                 exiting={reducedMotion ? undefined : FadeOut.duration(100)}
-                style={styles.results}>
+                style={styles.results}
+              >
                 <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag">
                   <View style={styles.recentHeader}>
                     <Text style={styles.recentTitle}>Recent searches</Text>
@@ -266,7 +277,8 @@ export default function FindScreen() {
                       onPress={recentSearches.clear}
                       style={styles.clearAll}
                       accessibilityRole="button"
-                      accessibilityLabel="Clear recent searches">
+                      accessibilityLabel="Clear recent searches"
+                    >
                       <Text style={styles.clearAllText}>Clear</Text>
                     </PressableFeedback>
                   </View>
@@ -280,7 +292,8 @@ export default function FindScreen() {
                       accessibilityLabel={`Search for ${s}`}
                       accessibilityHint="Long-press to remove it from recent searches"
                       accessibilityActions={[{ name: 'delete', label: 'Remove from recent searches' }]}
-                      onAccessibilityAction={(e) => e.nativeEvent.actionName === 'delete' && recentSearches.remove(s)}>
+                      onAccessibilityAction={(e) => e.nativeEvent.actionName === 'delete' && recentSearches.remove(s)}
+                    >
                       <Icon name={{ ios: 'clock.arrow.circlepath', android: 'history' }} size={24} />
                       <Text style={styles.recentText} numberOfLines={1}>
                         {s}
@@ -320,7 +333,8 @@ function IconButton({ icon, label, onPress }: { icon: IconName; label: string; o
       borderless
       style={styles.iconButton}
       accessibilityRole="button"
-      accessibilityLabel={label}>
+      accessibilityLabel={label}
+    >
       <Icon name={icon} size={24} color={theme.colors.text} />
     </PressableFeedback>
   )
@@ -331,7 +345,15 @@ function IconButton({ icon, label, onPress }: { icon: IconName; label: string; o
 const motion = {
   container: { position: 'absolute', overflow: 'hidden' },
   avatar: { position: 'absolute' },
-  searchIcon: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' },
+  searchIcon: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   body: { flex: 1 },
 } as const
 

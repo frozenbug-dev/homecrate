@@ -1,9 +1,7 @@
 import * as Haptics from 'expo-haptics'
 import { useRef, type ReactNode } from 'react'
 import { Platform, Text, View, type ColorValue } from 'react-native'
-import ReanimatedSwipeable, {
-  type SwipeableMethods,
-} from 'react-native-gesture-handler/ReanimatedSwipeable'
+import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable'
 import { StyleSheet } from 'react-native-unistyles'
 
 import { Icon, type IconName } from './icon'
@@ -52,7 +50,8 @@ export function SwipeableRow({ children, leading, trailing }: SwipeableRowProps)
       onPress={() => run(action)}
       style={[styles.action, { backgroundColor: action.color }]}
       accessibilityRole="button"
-      accessibilityLabel={action.label}>
+      accessibilityLabel={action.label}
+    >
       <Icon name={action.icon} size={20} color="#ffffff" />
       <Text style={styles.actionText}>{action.label}</Text>
     </PressableFeedback>
@@ -63,7 +62,8 @@ export function SwipeableRow({ children, leading, trailing }: SwipeableRowProps)
   return (
     <View
       accessibilityActions={actions.map((a) => ({ name: a.label, label: a.label }))}
-      onAccessibilityAction={(e) => actions.find((a) => a.label === e.nativeEvent.actionName)?.onPress()}>
+      onAccessibilityAction={(e) => actions.find((a) => a.label === e.nativeEvent.actionName)?.onPress()}
+    >
       <ReanimatedSwipeable
         ref={ref}
         friction={2}
@@ -85,7 +85,8 @@ export function SwipeableRow({ children, leading, trailing }: SwipeableRowProps)
         }}
         onSwipeableClose={() => {
           if (openRow === ref.current) openRow = null
-        }}>
+        }}
+      >
         {children}
       </ReanimatedSwipeable>
     </View>

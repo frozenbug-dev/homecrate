@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/attachment"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/attachment"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
 )
 
 func newExternalLinkEntity(t *testing.T) repo.EntityOut {

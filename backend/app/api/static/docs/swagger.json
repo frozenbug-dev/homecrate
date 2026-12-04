@@ -6,10 +6,10 @@
     "swagger": "2.0",
     "info": {
         "description": "Track, Manage, and Organize your Things.",
-        "title": "Homebox API",
+        "title": "Homecrate API",
         "contact": {
-            "name": "Homebox Team",
-            "url": "https://discord.homebox.software"
+            "name": "Homecrate Team",
+            "url": "https://github.com/frozenbug-dev/homecrate"
         },
         "version": "1.0"
     },

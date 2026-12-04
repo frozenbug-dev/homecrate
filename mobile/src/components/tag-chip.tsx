@@ -41,7 +41,8 @@ export function TagChip({ tag, onPress }: TagChipProps) {
       feedback="scale"
       style={styles.chip}
       accessibilityRole={onPress ? 'button' : 'text'}
-      accessibilityLabel={`Tag ${tag.name}`}>
+      accessibilityLabel={`Tag ${tag.name}`}
+    >
       <TagDot color={tag.color} />
       <Text style={styles.chipText} numberOfLines={1}>
         {tag.name}

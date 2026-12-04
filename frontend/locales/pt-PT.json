@@ -150,10 +150,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "documentação",
                 "failed_to_copy": "Falha ao copiar o texto para a área de transferência",
-                "https_required": "porque é necessário HTTPS",
-                "learn_more": "Saiba mais em"
+                "https_required": "porque é necessário HTTPS"
             },
             "date_time": {
                 "ago": "{0} atrás",
@@ -303,15 +301,13 @@
         "duplicate": "Duplicar",
         "edit": "Editar",
         "email": "Email",
-        "follow_dev": "Siga o Desenvolvedor",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/{ version }\" target=\"_blank\"'>' Versão: { version } Compilação: { build } '</a>'"
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Versão: { version } Compilação: { build } '</a>'"
         },
         "github": "Projeto GitHub",
         "insured": "Com seguro",
         "items": "Itens",
-        "join_discord": "Junte-se ao Discord",
         "loading": "A Carregar…",
         "locations": "Localizações",
         "maintenance": "Manutenção",
@@ -320,7 +316,6 @@
         "password": "Palavra-passe",
         "preview": "Pré-visualização",
         "quantity": "Quantidade",
-        "read_docs": "Ler a Documentação",
         "return_home": "Voltar à Página Inicial",
         "save": "Guardar",
         "search": "Pesquisar",
@@ -632,9 +627,9 @@
             "bordered_labels": "Etiquetas com Contorno",
             "generate_page": "Gerar Página",
             "input_placeholder": "Escreva aqui",
-            "instruction_1": "O Gerador de Etiquetas Homebox é uma ferramenta para ajudar a imprimir etiquetas para o seu inventário Homebox.\n Estas etiquetas são preparadas antecipadamente para poder imprimi-las em quantidade e aplicá-las depois",
-            "instruction_2": "Assim, estas etiquetas funcionam imprimindo um código QR com o URL e informação do AssetID na etiqueta. \n Se desativou os AssetIDs nas definições do Homebox, ainda pode usar esta ferramenta, mas os AssetIDs não irão referenciar nenhum item",
-            "instruction_3": "Esta funcionalidade está em fase inicial de desenvolvimento e pode mudar em futuras versões. \nSe tiver sugestões, envie através da '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'Discussão no GitHub'</a>'",
+            "instruction_1": "O Gerador de Etiquetas Homecrate é uma ferramenta para ajudar a imprimir etiquetas para o seu inventário Homecrate.\n Estas etiquetas são preparadas antecipadamente para poder imprimi-las em quantidade e aplicá-las depois",
+            "instruction_2": "Assim, estas etiquetas funcionam imprimindo um código QR com o URL e informação do AssetID na etiqueta. \n Se desativou os AssetIDs nas definições do Homecrate, ainda pode usar esta ferramenta, mas os AssetIDs não irão referenciar nenhum item",
+            "instruction_3": "Esta funcionalidade está em fase inicial de desenvolvimento e pode mudar em futuras versões. \nSe tiver sugestões, envie através da '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'Discussão no GitHub'</a>'",
             "label_height": "Altura da Etiqueta",
             "label_width": "Largura da Etiqueta",
             "measure_type": "Tipo de Medida",
@@ -672,7 +667,7 @@
             "create_missing_thumbnails": "Criar miniaturas em falta",
             "create_missing_thumbnails_button": "Criar miniaturas",
             "create_missing_thumbnails_confirm": "Tem a certeza que pretende criar miniaturas em falta? Esta ação poderá demorar e não pode ser colocada em pausa.",
-            "create_missing_thumbnails_sub": "Cria miniaturas para todos os anexos que são suportados pela configuração atual. Isto é útil para anexos que foram enviados antes do lançamento da v0.20.0 de Homebox. Isto não irá substituir as miniaturas existentes, apenas irá criar umas novas para anexos que não têm miniatura. Por favor note que as miniaturas são criadas em segundo plano e podem demorar a finalizar.",
+            "create_missing_thumbnails_sub": "Cria miniaturas para todos os anexos que são suportados pela configuração atual. Isto é útil para anexos que foram enviados antes do lançamento da v0.20.0 de Homecrate. Isto não irá substituir as miniaturas existentes, apenas irá criar umas novas para anexos que não têm miniatura. Por favor note que as miniaturas são criadas em segundo plano e podem demorar a finalizar.",
             "ensure_ids": "Garantir IDs dos Ativos",
             "ensure_ids_button": "Garantir IDs dos Ativos",
             "ensure_ids_confirm": "Tem a certeza de que deseja garantir que todos os ativos têm um ID? Isto pode demorar e não pode ser desfeito.",
@@ -683,7 +678,7 @@
             "set_primary_photo": "Definir Foto Principal",
             "set_primary_photo_button": "Definir Foto Principal",
             "set_primary_photo_confirm": "Tem a certeza de que deseja definir fotos principais? Isto pode demorar e não pode ser desfeito.",
-            "set_primary_photo_sub": "Na versão v0.10.0 do Homebox foi adicionado o campo de imagem principal aos anexos do tipo foto. Esta ação define a imagem principal como a primeira imagem no array de anexos da base de dados, caso ainda não esteja definida. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Ver PR #576 no GitHub'</a>'",
+            "set_primary_photo_sub": "Na versão v0.10.0 do Homecrate foi adicionado o campo de imagem principal aos anexos do tipo foto. Esta ação define a imagem principal como a primeira imagem no array de anexos da base de dados, caso ainda não esteja definida. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Ver PR #576 no GitHub'</a>'",
             "zero_datetimes": "Zerar Datas e Horas dos Itens",
             "zero_datetimes_button": "Zerar Datas e Horas dos Itens",
             "zero_datetimes_confirm": "Tem a certeza de que deseja repor todos os valores de data e hora? Isto pode demorar e não pode ser desfeito.",
@@ -694,13 +689,13 @@
         "import_export_set": {
             "export": "Exportar Inventário",
             "export_button": "Exportar Inventário",
-            "export_sub": "Exporta o formato CSV padrão para o Homebox. Isto vai exportar todos os items do inventário.",
+            "export_sub": "Exporta o formato CSV padrão para o Homecrate. Isto vai exportar todos os items do inventário.",
             "import": "Importar Inventário",
             "import_button": "Importar Inventário",
             "import_ref_confirm": "Tem a certeza de que deseja garantir que todos os ativos têm um import_ref? Isto pode demorar e não pode ser desfeito.",
-            "import_sub": "Importa o formato standard do CSV para o Homebox. Sem uma coluna '<code>'HB.import_ref'</code>' , isto '<b>'não '</b>' vai escrever por cima de items existentes no inventário, apenas adiciona novos. As linhas com uma coluna '<code>'HB.import_ref'</code>' vão ser fundidas com os items que tenham o mesmo import_ref, se existirem."
+            "import_sub": "Importa o formato standard do CSV para o Homecrate. Sem uma coluna '<code>'HB.import_ref'</code>' , isto '<b>'não '</b>' vai escrever por cima de items existentes no inventário, apenas adiciona novos. As linhas com uma coluna '<code>'HB.import_ref'</code>' vão ser fundidas com os items que tenham o mesmo import_ref, se existirem."
         },
-        "import_export_sub": "Importar e exportar o seu inventário de/para um ficheiro CSV. Útil para migração entre instâncias do Homebox.",
+        "import_export_sub": "Importar e exportar o seu inventário de/para um ficheiro CSV. Útil para migração entre instâncias do Homecrate.",
         "reports": "Relatórios",
         "reports_set": {
             "asset_labels": "Etiquetas de ID do Ativo",

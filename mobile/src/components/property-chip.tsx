@@ -23,7 +23,8 @@ export function PropertyChip({ icon, label, empty, onPress, accessibilityLabel }
       style={styles.chip}
       hitSlop={{ top: 8, bottom: 8 }}
       accessibilityRole={onPress ? 'button' : 'text'}
-      accessibilityLabel={accessibilityLabel ?? label}>
+      accessibilityLabel={accessibilityLabel ?? label}
+    >
       <Icon name={icon} size={15} />
       <Text style={styles.label(!!empty)} numberOfLines={1}>
         {label}

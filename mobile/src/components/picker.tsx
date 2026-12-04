@@ -51,7 +51,8 @@ export function PickerRow({
       onPress={onPress}
       accessibilityRole={accessibilityRole}
       accessibilityState={accessibilityState}
-      accessibilityLabel={accessibilityLabel}>
+      accessibilityLabel={accessibilityLabel}
+    >
       <View style={styles.leading}>{leading}</View>
       <View style={styles.text}>
         <Text style={styles.name(selected)} numberOfLines={1}>
@@ -64,7 +65,9 @@ export function PickerRow({
         ) : null}
       </View>
       {trailing ??
-        (selected ? <Icon name={{ ios: 'checkmark', android: 'check' }} size={18} color={theme.colors.primary} /> : null)}
+        (selected ? (
+          <Icon name={{ ios: 'checkmark', android: 'check' }} size={18} color={theme.colors.primary} />
+        ) : null)}
     </PressableFeedback>
   )
 }
@@ -86,7 +89,8 @@ export function PickerCreateRow({ noun, query, pending, onPress }: PickerCreateR
       onPress={onPress}
       disabled={pending}
       accessibilityRole="button"
-      accessibilityLabel={`Create ${noun} ${query}`}>
+      accessibilityLabel={`Create ${noun} ${query}`}
+    >
       <View style={styles.leading}>
         <Icon name={{ ios: 'plus', android: 'add' }} size={18} color={theme.colors.primary} />
       </View>

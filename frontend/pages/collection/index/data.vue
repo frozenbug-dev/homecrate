@@ -10,7 +10,7 @@
   import SettingsGroup from "~/components/Settings/Group.vue";
   import SettingsRow from "~/components/Settings/Row.vue";
 
-  /** Import & export: items in and out as Homebox CSV. */
+  /** Import & export: items in and out as Homecrate CSV. */
   definePageMeta({ middleware: ["auth"] });
 
   const { t } = useI18n();

@@ -65,10 +65,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "dokumentasi",
                 "failed_to_copy": "Gagal menyalin teks",
-                "https_required": "karena wajib menggunakan HTTPS",
-                "learn_more": "Pelajari lebih lanjut di"
+                "https_required": "karena wajib menggunakan HTTPS"
             },
             "date_time": {
                 "ago": "{0} lalu",
@@ -169,15 +167,13 @@
         "duplicate": "Duplikat",
         "edit": "Sunting",
         "email": "Email",
-        "follow_dev": "Ikuti Pengembang",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/{ version }\" target=\"_blank\"'>' Versi: { version } Build: { build } '</a>'"
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Versi: { version } Build: { build } '</a>'"
         },
         "github": "Proyek GitHub",
         "insured": "Diasuransikan",
         "items": "Barang",
-        "join_discord": "Bergabunglah dengan Discord",
         "loading": "Memuat…",
         "locations": "Lokasi",
         "maintenance": "Perbaikan",
@@ -185,7 +181,6 @@
         "navigate": "Navigasi",
         "password": "Kata Sandi",
         "quantity": "Jumlah",
-        "read_docs": "Baca Dokumen",
         "return_home": "Kembali ke halaman depan",
         "save": "Simpan",
         "search": "Cari",
@@ -418,7 +413,7 @@
             "ensure_import_refs_sub": "Memastikan semua item dalam inventaris Anda memiliki kolom import_ref yang valid. Hal ini dilakukan dengan membuat string 8 karakter acak untuk setiap item yang kolom import_ref-nya belum diatur.",
             "set_primary_photo": "Atur Foto Utama",
             "set_primary_photo_button": "Atur Foto Utama",
-            "set_primary_photo_sub": "Pada Homebox versi 0.10.0, kolom gambar utama ditambahkan ke lampiran bertipe foto. Ini akan mengatur kolom gambar utama ke gambar pertama dalam lampiran di database, jika belum diatur. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'See GitHub PR #576'</a>'",
+            "set_primary_photo_sub": "Pada Homecrate versi 0.10.0, kolom gambar utama ditambahkan ke lampiran bertipe foto. Ini akan mengatur kolom gambar utama ke gambar pertama dalam lampiran di database, jika belum diatur. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'See GitHub PR #576'</a>'",
             "zero_datetimes": "Format Waktu Kosong",
             "zero_datetimes_button": "Format Waktu Kosong",
             "zero_datetimes_sub": "Mengatur ulang nilai waktu untuk semua bidang tanggal dan waktu di inventaris Anda ke awal tanggal. Ini untuk memperbaiki bug yang muncul di awal pengembangan situs yang menyebabkan nilai waktu disimpan bersama waktu, yang mengakibatkan masalah pada tampilan nilai tanggal yang akurat. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/issues/236\" target=\"_blank\">'See Github Issue #236 for more details.'</a>'"
@@ -428,12 +423,12 @@
         "import_export_set": {
             "export": "Ekspor Inventaris",
             "export_button": "Ekspor Inventaris",
-            "export_sub": "Mengekspor semua item ke file CSV dengan format standar Homebox.",
+            "export_sub": "Mengekspor semua item ke file CSV dengan format standar Homecrate.",
             "import": "Impor Inventaris",
             "import_button": "Impor Inventaris",
-            "import_sub": "Mengimpor CSV dengan format standar Homebox. Tanpa kolom '<code>HB.import_ref</code>', impor ini <b>tidak</b> akan menimpa item yang sudah ada di inventaris Anda, hanya menambahkan item baru. Baris dengan kolom '<code>HB.import_ref</code>' akan digabungkan ke item yang sudah ada dengan import_ref yang sama, jika ada."
+            "import_sub": "Mengimpor CSV dengan format standar Homecrate. Tanpa kolom '<code>HB.import_ref</code>', impor ini <b>tidak</b> akan menimpa item yang sudah ada di inventaris Anda, hanya menambahkan item baru. Baris dengan kolom '<code>HB.import_ref</code>' akan digabungkan ke item yang sudah ada dengan import_ref yang sama, jika ada."
         },
-        "import_export_sub": "Impor dan ekspor inventaris Anda ke dan dari file CSV. Ini berguna untuk memigrasikan inventaris Anda ke instance Homebox yang baru.",
+        "import_export_sub": "Impor dan ekspor inventaris Anda ke dan dari file CSV. Ini berguna untuk memigrasikan inventaris Anda ke instance Homecrate yang baru.",
         "reports": "Laporan",
         "reports_set": {
             "asset_labels": "Label ID Aset",

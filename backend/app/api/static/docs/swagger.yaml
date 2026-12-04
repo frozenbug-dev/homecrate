@@ -3019,10 +3019,10 @@ definitions:
     type: object
 info:
   contact:
-    name: Homebox Team
-    url: https://discord.homebox.software
+    name: Homecrate Team
+    url: https://github.com/frozenbug-dev/homecrate
   description: Track, Manage, and Organize your Things.
-  title: Homebox API
+  title: Homecrate API
   version: "1.0"
 paths:
   /v1/actions/create-missing-thumbnails:

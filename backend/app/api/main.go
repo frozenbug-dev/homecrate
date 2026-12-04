@@ -12,19 +12,18 @@ import (
 	"strings"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/currencies"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting/eventbus"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/search"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/otel"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/validate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/web/mid"
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/hasher"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/currencies"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/search"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/analytics"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/otel"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/validate"
-	"github.com/sysadminsmedia/homebox/backend/internal/web/mid"
-	"github.com/sysadminsmedia/homebox/backend/pkgs/hasher"
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
@@ -37,10 +36,10 @@ import (
 	"github.com/rs/zerolog/pkgerrors"
 	"go.balki.me/anyhttp"
 
+	_ "github.com/frozenbug-dev/homecrate/backend/internal/data/migrations/postgres"
+	_ "github.com/frozenbug-dev/homecrate/backend/internal/data/migrations/sqlite3"
+	_ "github.com/frozenbug-dev/homecrate/backend/pkgs/cgofreesqlite"
 	_ "github.com/jackc/pgx/v5/stdlib"
-	_ "github.com/sysadminsmedia/homebox/backend/internal/data/migrations/postgres"
-	_ "github.com/sysadminsmedia/homebox/backend/internal/data/migrations/sqlite3"
-	_ "github.com/sysadminsmedia/homebox/backend/pkgs/cgofreesqlite"
 
 	_ "gocloud.dev/pubsub/awssnssqs"
 	_ "gocloud.dev/pubsub/azuresb"
@@ -79,11 +78,11 @@ func validatePostgresSSLMode(sslMode string) bool {
 	return validModes[strings.ToLower(strings.TrimSpace(sslMode))]
 }
 
-//	@title						Homebox API
+//	@title						Homecrate API
 //	@version					1.0
 //	@description				Track, Manage, and Organize your Things.
-//	@contact.name				Homebox Team
-//	@contact.url				https://discord.homebox.software
+//	@contact.name				Homecrate Team
+//	@contact.url				https://github.com/frozenbug-dev/homecrate
 //	@schemes					https http
 //	@BasePath					/api
 //	@securityDefinitions.apikey	Bearer
@@ -101,7 +100,7 @@ func main() {
 		os.Exit(code)
 	}
 
-	cfg, err := config.New(build(), "Homebox inventory management system")
+	cfg, err := config.New(build(), "Homecrate inventory management system")
 	if err != nil {
 		panic(err)
 	}
@@ -296,29 +295,6 @@ func run(cfg *config.Config) error {
 	// Start Reoccurring Tasks
 	registerRecurringTasks(app, cfg, runner)
 
-	// Send analytics if enabled at around midnight UTC
-	if cfg.Options.AllowAnalytics {
-		analyticsTime := time.Second
-		runner.AddPlugin(NewTask("send-analytics", analyticsTime, func(ctx context.Context) {
-			for {
-				now := time.Now().UTC()
-				nextMidnight := time.Date(now.Year(), now.Month(), now.Day()+1, 0, 0, 0, 0, time.UTC)
-				dur := time.Until(nextMidnight)
-				analyticsTime = dur
-				select {
-				case <-ctx.Done():
-					return
-				case <-time.After(dur):
-					log.Debug().Msg("running send analytics")
-					err := analytics.Send(version, build())
-					if err != nil {
-						log.Error().Err(err).Msg("failed to send analytics")
-					}
-				}
-			}
-		}))
-	}
-
 	return runner.Start(context.Background())
 }
 
@@ -343,7 +319,7 @@ func isActivationAddress(host string) bool {
 // The gate runs *before* anyhttp is called, and that ordering is the whole
 // point. anyhttp.GetListener binds a TCP socket for any non-activation address
 // before it returns, and when Web.Host is empty (the default) that socket is
-// port 80, because anyhttp maps "" to ":http". Homebox never serves it, so the
+// port 80, because anyhttp maps "" to ":http". Homecrate never serves it, so the
 // process would sit on :80 for its entire lifetime without accepting anything:
 // under host networking that denies :80 to every other service, and clients
 // that do connect reach a socket nobody answers, so they hang rather than being

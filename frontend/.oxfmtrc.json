@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "arrowParens": "avoid",
+  "semi": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "vueIndentScriptAndStyle": true,
+  "singleQuote": false,
+  "trailingComma": "es5",
+  "printWidth": 120,
+  "sortPackageJson": false,
+  // components/ui is vendored shadcn-vue; lib/api/types is generated; locales are 4-space JSON managed by translators.
+  "ignorePatterns": ["components/ui/**", "lib/api/types/**", "locales/**", "public/**", "pnpm-lock.yaml"]
+}

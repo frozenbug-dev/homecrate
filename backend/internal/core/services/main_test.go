@@ -6,16 +6,16 @@ import (
 	"os"
 	"testing"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
 
-	"github.com/sysadminsmedia/homebox/backend/internal/core/currencies"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	_ "github.com/sysadminsmedia/homebox/backend/pkgs/cgofreesqlite"
-	"github.com/sysadminsmedia/homebox/backend/pkgs/faker"
-	"github.com/sysadminsmedia/homebox/backend/pkgs/hasher"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/currencies"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting/eventbus"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	_ "github.com/frozenbug-dev/homecrate/backend/pkgs/cgofreesqlite"
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/faker"
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/hasher"
 )
 
 var (
@@ -82,7 +82,7 @@ func MainNoExit(m *testing.M) int {
 		Height:  0,
 	}, nil)
 
-	err = os.MkdirAll(os.TempDir()+"/homebox", 0o755)
+	err = os.MkdirAll(os.TempDir()+"/homecrate", 0o755)
 	if err != nil {
 		return 0
 	}

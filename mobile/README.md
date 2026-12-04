@@ -1,22 +1,22 @@
 # Homecrate
 
-The Homebox mobile app, built with [Expo](https://expo.dev) (SDK 58) and Expo Router.
+The Homecrate mobile app, built with [Expo](https://expo.dev) (SDK 58) and Expo Router.
 
 ## Stack
 
-| Concern       | Library                                                                                       |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| Routing       | `expo-router` (native tabs, routes in `src/app/`)                                             |
-| Dev builds    | `expo-dev-client`                                                                             |
-| Styling       | `react-native-unistyles` v3 — themes in `src/theme/unistyles.ts`                               |
-| Native UI     | `@expo/ui` (SwiftUI / Jetpack Compose), `expo-glass-effect`, `expo-haptics`                  |
-| Animation     | `react-native-reanimated` v4 + `react-native-worklets`                                        |
-| Gestures      | `react-native-gesture-handler` v3 (swipeable rows)                                            |
-| Keyboard      | `react-native-keyboard-controller` (`KeyboardProvider` in the root layout)                     |
-| Data fetching | `@tanstack/react-query`, `@tanstack/react-form`                                               |
+| Concern       | Library                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------- |
+| Routing       | `expo-router` (native tabs, routes in `src/app/`)                                               |
+| Dev builds    | `expo-dev-client`                                                                               |
+| Styling       | `react-native-unistyles` v3 — themes in `src/theme/unistyles.ts`                                |
+| Native UI     | `@expo/ui` (SwiftUI / Jetpack Compose), `expo-glass-effect`, `expo-haptics`                     |
+| Animation     | `react-native-reanimated` v4 + `react-native-worklets`                                          |
+| Gestures      | `react-native-gesture-handler` v3 (swipeable rows)                                              |
+| Keyboard      | `react-native-keyboard-controller` (`KeyboardProvider` in the root layout)                      |
+| Data fetching | `@tanstack/react-query`, `@tanstack/react-form`                                                 |
 | Networking    | `react-native-nitro-fetch` — replaces global `fetch`/`XMLHttpRequest` in `src/lib/polyfills.ts` |
-| Camera        | `react-native-vision-camera` v5 (+ `react-native-nitro-image`)                                |
-| Lists         | `@shopify/flash-list` v2                                                                      |
+| Camera        | `react-native-vision-camera` v5 (+ `react-native-nitro-image`)                                  |
+| Lists         | `@shopify/flash-list` v2                                                                        |
 
 See [`AGENTS.md`](./AGENTS.md) for design and library guidance (native-first UI, Liquid Glass / Material 3, interactions).
 
@@ -37,7 +37,7 @@ From the repo root: `task mobile:dev`, `task mobile:ios`, `task mobile:android`,
 
 ## Signing in
 
-The first screen asks for the Homebox server address, then offers whatever that
+The first screen asks for the Homecrate server address, then offers whatever that
 server allows (`GET /api/v1/status`): email + password and/or OIDC.
 
 - **Password**: `POST /users/login`; the bearer token is kept in `expo-secure-store`
@@ -56,7 +56,7 @@ session cookie over the `Authorization` header.
 ```bash
 docker compose -f docker-compose.dev.yml --profile oidc up -d   # postgres, mailpit, mock OIDC on :8080
 HBOX_OIDC_ENABLED=true HBOX_OIDC_ISSUER_URL=http://localhost:8080/default \
-  HBOX_OIDC_CLIENT_ID=homebox HBOX_OIDC_CLIENT_SECRET=secret task go:run:postgresql
+  HBOX_OIDC_CLIENT_ID=homecrate HBOX_OIDC_CLIENT_SECRET=secret task go:run:postgresql
 adb reverse tcp:7745 tcp:7745 && adb reverse tcp:8080 tcp:8080
 ```
 
