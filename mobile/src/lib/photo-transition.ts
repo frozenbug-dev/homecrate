@@ -63,7 +63,8 @@ export function measureSlot(source: PhotoSource, id: string): Promise<SlotRect |
   return new Promise((resolve) => {
     view.measureInWindow((x, y, width, height) => {
       const screen = Dimensions.get('window')
-      const onScreen = width > 0 && height > 0 && x < screen.width && x + width > 0 && y < screen.height && y + height > 0
+      const onScreen =
+        width > 0 && height > 0 && x < screen.width && x + width > 0 && y < screen.height && y + height > 0
       resolve(onScreen ? { x, y, width, height, radius: slot.radius } : null)
     })
   })

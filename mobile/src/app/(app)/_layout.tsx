@@ -8,7 +8,12 @@ import { useUnistyles } from 'react-native-unistyles'
 
 import { useHeaderOptions } from '@/components/tab-stack'
 
-const TAB_TITLES: Record<string, string> = { '(items)': 'Items', '(places)': 'Places', '(tags)': 'Tags', '(search)': 'Search' }
+const TAB_TITLES: Record<string, string> = {
+  '(items)': 'Items',
+  '(places)': 'Places',
+  '(tags)': 'Tags',
+  '(search)': 'Search',
+}
 
 // Deep links straight to an item or place still get the tabs behind them.
 export const unstable_settings = { anchor: '(tabs)' }
@@ -28,15 +33,30 @@ function sheet(detents: number[]) {
  * by the expo-quick-actions config plugin from assets/shortcuts.
  */
 const QUICK_ACTIONS: RouterAction[] = [
-  { id: 'scan', title: 'Scan', icon: Platform.select({ ios: 'symbol:qrcode.viewfinder', default: 'shortcut_scan' }), params: { href: '/scan' } },
-  { id: 'item', title: 'New item', icon: Platform.select({ ios: 'symbol:shippingbox', default: 'shortcut_item' }), params: { href: '/new-item' } },
+  {
+    id: 'scan',
+    title: 'Scan',
+    icon: Platform.select({ ios: 'symbol:qrcode.viewfinder', default: 'shortcut_scan' }),
+    params: { href: '/scan' },
+  },
+  {
+    id: 'item',
+    title: 'New item',
+    icon: Platform.select({ ios: 'symbol:shippingbox', default: 'shortcut_item' }),
+    params: { href: '/new-item' },
+  },
   {
     id: 'place',
     title: 'New place',
     icon: Platform.select({ ios: 'symbol:square.stack.3d.up', default: 'shortcut_place' }),
     params: { href: '/new-item?kind=place' },
   },
-  { id: 'tag', title: 'New tag', icon: Platform.select({ ios: 'symbol:tag', default: 'shortcut_tag' }), params: { href: '/edit-tag' } },
+  {
+    id: 'tag',
+    title: 'New tag',
+    icon: Platform.select({ ios: 'symbol:tag', default: 'shortcut_tag' }),
+    params: { href: '/edit-tag' },
+  },
 ]
 
 export default function AppLayout() {
@@ -52,7 +72,12 @@ export default function AppLayout() {
     headerShown: false,
     contentStyle: { backgroundColor: 'transparent' },
   } as const
-  const detailOptions = { ...headerOptions, headerShown: true, headerBackButtonDisplayMode: 'minimal', title: '' } as const
+  const detailOptions = {
+    ...headerOptions,
+    headerShown: true,
+    headerBackButtonDisplayMode: 'minimal',
+    title: '',
+  } as const
 
   // Only registered while signed in (this layout is behind the auth guard),
   // and cleared again on sign-out by the root layout.
@@ -67,7 +92,10 @@ export default function AppLayout() {
           (back button long-press menu, VoiceOver). */}
       <Stack.Screen
         name="(tabs)"
-        options={({ route }) => ({ headerShown: false, title: TAB_TITLES[getFocusedRouteNameFromRoute(route) ?? ''] ?? 'Items' })}
+        options={({ route }) => ({
+          headerShown: false,
+          title: TAB_TITLES[getFocusedRouteNameFromRoute(route) ?? ''] ?? 'Items',
+        })}
       />
       <Stack.Screen name="item/[id]" options={detailOptions} />
       {/* Places list their items, so they get a large title that collapses as you scroll (iOS). */}

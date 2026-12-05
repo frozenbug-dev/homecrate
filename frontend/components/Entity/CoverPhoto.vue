@@ -44,10 +44,7 @@
 </script>
 
 <template>
-  <div
-    class="group/cover relative shrink-0 sm:size-[84px]"
-    :class="photo ? 'h-36 w-full' : 'size-16'"
-  >
+  <div class="group/cover relative shrink-0 sm:size-[84px]" :class="photo ? 'h-36 w-full' : 'size-16'">
     <button
       type="button"
       class="size-full overflow-hidden rounded-xl"

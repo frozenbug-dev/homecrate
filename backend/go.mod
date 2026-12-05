@@ -1,4 +1,4 @@
-module github.com/sysadminsmedia/homebox/backend
+module github.com/frozenbug-dev/homecrate/backend
 
 go 1.27.0
 

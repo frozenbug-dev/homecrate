@@ -117,10 +117,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "ドキュメント",
                 "failed_to_copy": "テキストをクリップボードにコピーできませんでした",
-                "https_required": "( HTTPSに非対応なため )",
-                "learn_more": "詳しくはこちら"
+                "https_required": "( HTTPSに非対応なため )"
             },
             "date_time": {
                 "ago": "{0} 前",
@@ -258,15 +256,13 @@
         "duplicate": "複製",
         "edit": "編集",
         "email": "メール",
-        "follow_dev": "開発者をフォローする",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'APIリファレンス(英語)'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/{ version }\" target=\"_blank\"'>' Version: { version } Build: { build } '</a>'"
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'APIリファレンス(英語)'</a>'",
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Version: { version } Build: { build } '</a>'"
         },
         "github": "GitHub プロジェクト",
         "insured": "保険適用",
         "items": "アイテム",
-        "join_discord": "Discordサーバーへの参加",
         "loading": "読込中…",
         "locations": "ロケーション",
         "maintenance": "メンテナンス情報",
@@ -274,7 +270,6 @@
         "navigate": "移動",
         "password": "パスワード",
         "quantity": "数量",
-        "read_docs": "ドキュメントを読む",
         "return_home": "トップページに戻る",
         "save": "保存",
         "search": "検索",
@@ -604,9 +599,9 @@
             "bordered_labels": "ラベルの境界線を印刷",
             "generate_page": "印刷プレビューを取得",
             "input_placeholder": "ここに入力",
-            "instruction_1": "Homebox ラベルジェネレーターは、Homeboxに登録されたアイテムの管理シールを印刷するツールです。\nシールはアイテムを登録する前に印刷できるため、事前に大量作成することが可能です！",
-            "instruction_2": "シールには、HomeboxのQRコードやAsset IDを印刷できます。\nAsset IDを無効にしている場合でもこのツールは使用できますが、Asset IDを利用してアイテムページを開く機能などは利用できません。",
-            "instruction_3": "この機能はまだ開発中であり、今後の更新で改修される可能性があります。\nバグ情報や機能提案がある方は、ぜひ'<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'GitHubディスカッションに投稿をお願いします。'</a>'",
+            "instruction_1": "Homecrate ラベルジェネレーターは、Homecrateに登録されたアイテムの管理シールを印刷するツールです。\nシールはアイテムを登録する前に印刷できるため、事前に大量作成することが可能です！",
+            "instruction_2": "シールには、HomecrateのQRコードやAsset IDを印刷できます。\nAsset IDを無効にしている場合でもこのツールは使用できますが、Asset IDを利用してアイテムページを開く機能などは利用できません。",
+            "instruction_3": "この機能はまだ開発中であり、今後の更新で改修される可能性があります。\nバグ情報や機能提案がある方は、ぜひ'<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'GitHubディスカッションに投稿をお願いします。'</a>'",
             "label_height": "シール 高さ",
             "label_width": "シール 横幅",
             "measure_type": "メジャータイプ",
@@ -655,7 +650,7 @@
             "set_primary_photo": "アイテムサムネイルの自動設定",
             "set_primary_photo_button": "操作を実行",
             "set_primary_photo_confirm": "サムネイルを自動設定します。'<br>'件数によっては時間がかかる場合があり、元に戻すことはできません。",
-            "set_primary_photo_sub": "Homebox v0.10.0 (2023年10月10日リリース)にて、アイテムのサムネイル画像を設定できるようになりました。'<br>'サムネイルが設定されていないアイテムは、この機能を利用して自動で設定できます。'<br>'この機能は、サムネイルが未設定のアイテムの添付画像の中で最も古い画像ファイルを自動的にサムネイルとして設定します。'<br>'詳しくは、'<a class=\"link\" target=\"_brank\" href=\"https://github.com/hay-kot/homebox/pull/576\">'このページをご覧ください (GitHub PR #576)'</a>'",
+            "set_primary_photo_sub": "Homecrate v0.10.0 (2023年10月10日リリース)にて、アイテムのサムネイル画像を設定できるようになりました。'<br>'サムネイルが設定されていないアイテムは、この機能を利用して自動で設定できます。'<br>'この機能は、サムネイルが未設定のアイテムの添付画像の中で最も古い画像ファイルを自動的にサムネイルとして設定します。'<br>'詳しくは、'<a class=\"link\" target=\"_brank\" href=\"https://github.com/hay-kot/homebox/pull/576\">'このページをご覧ください (GitHub PR #576)'</a>'",
             "zero_datetimes": "アイテムに設定された日時を消去",
             "zero_datetimes_button": "操作を実行",
             "zero_datetimes_confirm": "すべてアイテムの日付と時刻の値をリセットします。'<br>'件数によっては時間がかかる場合があり、元に戻すことはできません。",
@@ -666,13 +661,13 @@
         "import_export_set": {
             "export": "エクスポート (出力)",
             "export_button": "エクスポートの実行",
-            "export_sub": "Homeboxで利用可能なCSV形式のファイルをエクスポートします。'<br>'すべてのアイテムが対象です。一部のアイテムを選択してエクスポートすることはできません。",
+            "export_sub": "Homecrateで利用可能なCSV形式のファイルをエクスポートします。'<br>'すべてのアイテムが対象です。一部のアイテムを選択してエクスポートすることはできません。",
             "import": "インポート (CSVの取り込み)",
             "import_button": "CSVファイルを選択",
             "import_ref_confirm": "すべてのアイテムに import_ref の値があることを確認します。'<br>'件数によっては時間がかかる場合があり、元に戻すことはできません。",
-            "import_sub": "Homeboxで利用可能なCSVファイルをインポートします。\n'<code>'HB.import_ref'</code>'が存在しないアイテムに重複がある場合は上書きされません。\n'<code>'HB.import_ref'</code>'が存在するアイテムに重複がある場合は、同じ'<code>'HB.import_ref'</code>'を持つアイテムのデータが上書きされます。\nどちらも、重複していない場合は関係なく追加されます。"
+            "import_sub": "Homecrateで利用可能なCSVファイルをインポートします。\n'<code>'HB.import_ref'</code>'が存在しないアイテムに重複がある場合は上書きされません。\n'<code>'HB.import_ref'</code>'が存在するアイテムに重複がある場合は、同じ'<code>'HB.import_ref'</code>'を持つアイテムのデータが上書きされます。\nどちらも、重複していない場合は関係なく追加されます。"
         },
-        "import_export_sub": "登録されたアイテムをCSVファイルにインポートおよびエクスポートします。Homeboxのソフトウェアを切り替える場合などに便利です。",
+        "import_export_sub": "登録されたアイテムをCSVファイルにインポートおよびエクスポートします。Homecrateのソフトウェアを切り替える場合などに便利です。",
         "reports": "レポート",
         "reports_set": {
             "asset_labels": "管理ラベルの作成",

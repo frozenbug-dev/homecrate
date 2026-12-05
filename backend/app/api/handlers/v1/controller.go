@@ -8,16 +8,16 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/app/api/providers"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting/eventbus"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/validate"
 	"github.com/google/uuid"
 	"github.com/hay-kot/httpkit/errchain"
 	"github.com/hay-kot/httpkit/server"
 	"github.com/rs/zerolog/log"
-	"github.com/sysadminsmedia/homebox/backend/app/api/providers"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/validate"
 
 	"github.com/olahol/melody"
 )
@@ -188,7 +188,7 @@ func (ctrl *V1Controller) HandleBase(ready ReadyFunc, build Build) errchain.Hand
 	return func(w http.ResponseWriter, r *http.Request) error {
 		return server.JSON(w, http.StatusOK, APISummary{
 			Healthy:           ready(),
-			Title:             "Homebox",
+			Title:             "Homecrate",
 			Message:           "Track, Manage, and Organize your Things",
 			Build:             build,
 			Latest:            ctrl.svc.BackgroundService.GetLatestVersion(),

@@ -7,18 +7,18 @@ import (
 	"time"
 
 	"entgo.io/ent/dialect/sql"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entity"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entitytype"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/group"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/groupinvitationtoken"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/notifier"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/tag"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/user"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/usergroup"
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 	"github.com/samber/lo"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entity"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entitytype"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/group"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/groupinvitationtoken"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/notifier"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/tag"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/user"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/usergroup"
 )
 
 type GroupRepository struct {

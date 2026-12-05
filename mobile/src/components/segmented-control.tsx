@@ -14,7 +14,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
           Haptics.selectionAsync()
           onChange(next)
         }}
-        modifiers={[pickerStyle('segmented')]}>
+        modifiers={[pickerStyle('segmented')]}
+      >
         {options.map((o) => (
           <Text key={o.value} modifiers={[tag(o.value)]}>
             {o.label}

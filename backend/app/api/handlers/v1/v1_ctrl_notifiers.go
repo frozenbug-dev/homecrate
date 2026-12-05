@@ -5,13 +5,13 @@ import (
 	"net/http"
 	"net/url"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/validate"
+	"github.com/frozenbug-dev/homecrate/backend/internal/web/adapters"
 	"github.com/google/uuid"
 	"github.com/hay-kot/httpkit/errchain"
 	"github.com/rs/zerolog/log"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/validate"
-	"github.com/sysadminsmedia/homebox/backend/internal/web/adapters"
 )
 
 // HandleGetUserNotifiers godoc
@@ -121,7 +121,7 @@ func (ctrl *V1Controller) HandlerNotifierTest() errchain.HandlerFunc {
 
 		// Deliver through the guarded client so redirect hops and the resolved
 		// address are re-checked against the same policy.
-		if err := validate.SendNotifierMessage(q.URL, "Test message from Homebox", &ctrl.config.Notifier); err != nil {
+		if err := validate.SendNotifierMessage(q.URL, "Test message from Homecrate", &ctrl.config.Notifier); err != nil {
 			// The delivery error can quote the URL, which carries the notifier's
 			// credentials; keep it to the log and hand the caller a bare failure.
 			log.Err(err).Str("notifier_url", redactNotifierURL(q.URL)).Msg("notifier test failed")

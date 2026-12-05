@@ -10,8 +10,8 @@ const docTemplate = `{
         "description": "{{escape .Description}}",
         "title": "{{.Title}}",
         "contact": {
-            "name": "Homebox Team",
-            "url": "https://discord.homebox.software"
+            "name": "Homecrate Team",
+            "url": "https://github.com/frozenbug-dev/homecrate"
         },
         "version": "{{.Version}}"
     },
@@ -8123,7 +8123,7 @@ var SwaggerInfo = &swag.Spec{
 	Host:             "",
 	BasePath:         "/api",
 	Schemes:          []string{"https", "http"},
-	Title:            "Homebox API",
+	Title:            "Homecrate API",
 	Description:      "Track, Manage, and Organize your Things.",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,

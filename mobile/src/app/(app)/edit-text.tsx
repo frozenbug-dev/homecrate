@@ -21,11 +21,14 @@ export default function EditTextSheet() {
   const parsed = numeric ? Number(trimmed.replace(',', '.')) : NaN
   const invalid =
     (request.required && !trimmed) ||
-    (numeric && trimmed !== '' && (!Number.isFinite(parsed) || parsed < 0 || (kind === 'integer' && !Number.isInteger(parsed))))
+    (numeric &&
+      trimmed !== '' &&
+      (!Number.isFinite(parsed) || parsed < 0 || (kind === 'integer' && !Number.isInteger(parsed))))
 
   const save = () => {
     if (invalid) return
-    if (value !== request.value) request.onSave(numeric ? (trimmed === '' ? '' : String(parsed)) : kind === 'multiline' ? value.trim() : trimmed)
+    if (value !== request.value)
+      request.onSave(numeric ? (trimmed === '' ? '' : String(parsed)) : kind === 'multiline' ? value.trim() : trimmed)
     router.back()
   }
 

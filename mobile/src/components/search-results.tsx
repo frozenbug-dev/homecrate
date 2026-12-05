@@ -100,7 +100,14 @@ export function SearchResults({ q, scope = 'all', onScopeChange, onOpen }: Searc
   }
 
   if (scope === 'items') {
-    return <EntityList filters={{ q }} onOpen={onOpen} emptyTitle="No items match" emptyMessage={`Nothing matches “${q}”.`} />
+    return (
+      <EntityList
+        filters={{ q }}
+        onOpen={onOpen}
+        emptyTitle="No items match"
+        emptyMessage={`Nothing matches “${q}”.`}
+      />
+    )
   }
 
   // "All": a few places and tags up front, then every matching item.

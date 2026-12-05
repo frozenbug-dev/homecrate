@@ -94,7 +94,6 @@ export default function NewItemSheet() {
         ]),
     })
 
-
   const form = useForm({
     defaultValues: {
       name: params.name ?? '',
@@ -133,7 +132,10 @@ export default function NewItemSheet() {
       if (notes && created.id && api) {
         const id = created.id
         await unwrap(api.PATCH('/v1/entities/{id}', { params: { path: { id } }, body: { id, notes } })).catch(() =>
-          Alert.alert(`${created.name ?? 'The item'} was added`, 'But its notes couldn’t be saved. Add them from the item page.'),
+          Alert.alert(
+            `${created.name ?? 'The item'} was added`,
+            'But its notes couldn’t be saved. Add them from the item page.',
+          ),
         )
       }
       if (!isPlace) {
@@ -171,7 +173,8 @@ export default function NewItemSheet() {
             />
           )}
         </form.Subscribe>
-      }>
+      }
+    >
       <form.Field name="name" validators={{ onSubmit: ({ value }) => (value.trim() ? undefined : 'Give it a name') }}>
         {(field) => (
           <FormField
@@ -195,7 +198,8 @@ export default function NewItemSheet() {
             feedback="scale"
             style={[styles.camera, styles.photo]}
             accessibilityRole="button"
-            accessibilityLabel="Take more photos">
+            accessibilityLabel="Take more photos"
+          >
             <Icon name={{ ios: 'camera', android: 'photo_camera' }} size={22} color={theme.colors.textMuted} />
             <Text style={styles.cameraLabel}>Add</Text>
           </PressableFeedback>
@@ -209,7 +213,8 @@ export default function NewItemSheet() {
               feedback="scale"
               style={styles.photo}
               accessibilityRole="button"
-              accessibilityLabel={`Photo ${i + 1}${i === 0 ? ', cover' : ''}. Remove`}>
+              accessibilityLabel={`Photo ${i + 1}${i === 0 ? ', cover' : ''}. Remove`}
+            >
               <Image source={{ uri: p.uri }} style={styles.photoImage} contentFit="cover" />
               <View style={styles.remove}>
                 <Icon name={{ ios: 'xmark', android: 'close' }} size={12} color="#ffffff" />
@@ -223,7 +228,8 @@ export default function NewItemSheet() {
           feedback="scale"
           style={[styles.camera, styles.cameraWide]}
           accessibilityRole="button"
-          accessibilityLabel="Take photos">
+          accessibilityLabel="Take photos"
+        >
           <Icon name={{ ios: 'camera', android: 'photo_camera' }} size={26} color={theme.colors.textMuted} />
           <Text style={styles.cameraLabel}>Take photos</Text>
         </PressableFeedback>

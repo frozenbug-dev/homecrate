@@ -144,7 +144,7 @@
   const icon = computed(() => (selected.value?.icon ? getIconComponent(selected.value.icon) : undefined));
 
   useHead({
-    title: () => `HomeBox | ${selected.value?.name ?? t("global.tags")}`,
+    title: () => `Homecrate | ${selected.value?.name ?? t("global.tags")}`,
   });
   usePageHeader(() => [
     { label: t("global.tags"), to: selected.value ? "/tags" : undefined },

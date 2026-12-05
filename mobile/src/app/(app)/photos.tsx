@@ -58,7 +58,10 @@ export default function PhotosScreen() {
   const update = useUpdateAttachment(entityId)
   const remove = useDeleteAttachment(entityId)
   const { photos } = splitAttachments(item.data?.attachments)
-  const initial = Math.max(0, photos.findIndex((p) => p.id === start))
+  const initial = Math.max(
+    0,
+    photos.findIndex((p) => p.id === start),
+  )
   const [index, setIndex] = useState(initial)
   const [zoomed, setZoomed] = useState(false)
 
@@ -256,11 +259,7 @@ export default function PhotosScreen() {
   }))
   const pagerStyle = useAnimatedStyle(() => ({
     opacity: pagerVisible.value,
-    transform: [
-      { translateX: dragX.value },
-      { translateY: dragY.value },
-      { scale: dragScale(dragY.value, height) },
-    ],
+    transform: [{ translateX: dragX.value }, { translateY: dragY.value }, { scale: dragScale(dragY.value, height) }],
   }))
   const chromeStyle = useAnimatedStyle(() => ({
     opacity: reveal.value * interpolate(Math.abs(dragY.value), [0, 60], [1, 0], Extrapolation.CLAMP),
@@ -315,7 +314,9 @@ export default function PhotosScreen() {
           <Image
             key={flightPhoto.id}
             source={attachmentSource(session, entityId, flightPhoto.id!)}
-            placeholder={flightPhoto.thumbnail?.id ? attachmentSource(session, entityId, flightPhoto.thumbnail.id) : undefined}
+            placeholder={
+              flightPhoto.thumbnail?.id ? attachmentSource(session, entityId, flightPhoto.thumbnail.id) : undefined
+            }
             placeholderContentFit="cover"
             contentFit="cover"
             onDisplay={onFlightDrawn}
@@ -341,12 +342,16 @@ export default function PhotosScreen() {
       {current ? (
         <Animated.View style={[styles.bottom, chromeStyle]} pointerEvents="box-none">
           <PressableFeedback
-            onPress={() => !current.primary && update.mutate({ attachmentId: current.id!, primary: true, title: current.title, type: current.type })}
+            onPress={() =>
+              !current.primary &&
+              update.mutate({ attachmentId: current.id!, primary: true, title: current.title, type: current.type })
+            }
             disabled={current.primary || update.isPending}
             feedback="scale"
             style={styles.pill}
             accessibilityRole="button"
-            accessibilityLabel={current.primary ? 'This is the cover photo' : 'Set as cover photo'}>
+            accessibilityLabel={current.primary ? 'This is the cover photo' : 'Set as cover photo'}
+          >
             <Icon
               name={current.primary ? { ios: 'star.fill', android: 'star' } : { ios: 'star', android: 'star_outline' }}
               size={18}
@@ -369,7 +374,8 @@ function RoundButton({ icon, label, onPress }: { icon: IconName; label: string; 
       style={styles.round}
       hitSlop={8}
       accessibilityRole="button"
-      accessibilityLabel={label}>
+      accessibilityLabel={label}
+    >
       <Icon name={icon} size={22} color="#ffffff" />
     </PressableFeedback>
   )

@@ -10,9 +10,9 @@ import (
 
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entity"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/entityfield"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entity"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/entityfield"
 )
 
 // EntityFieldCreate is the builder for creating a EntityField entity.

@@ -16,10 +16,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "Dokumentacioni",
                 "failed_to_copy": "Kopjimi i tekstit në memorien e përkohshme dështoi",
-                "https_required": "sepse kërkohet HTTPS",
-                "learn_more": "Mëso më shumë në"
+                "https_required": "sepse kërkohet HTTPS"
             },
             "date_time": {
                 "ago": "{0} më parë",
@@ -98,16 +96,13 @@
         "duplicate": "Dubliko",
         "edit": "Modifiko",
         "email": "Email",
-        "follow_dev": "Ndiq Zhvilluesin",
         "github": "Projekt Github",
         "items": "Artikuj",
-        "join_discord": "Bashkoju Discord",
         "locations": "Vendndodhjet",
         "maintenance": "Mirëmbajtja",
         "name": "Emri",
         "navigate": "Drejto.",
         "password": "Fjalëkalimi",
-        "read_docs": "Lexo dokumentet",
         "save": "Ruaj",
         "search": "Kërko",
         "sign_out": "Dil",

@@ -63,7 +63,8 @@ export default function PlaceDetailScreen() {
       title: 'Rename place',
       value: title,
       required: true,
-      onSave: (name) => patch.mutate({ name }, { onSettled: () => qc.invalidateQueries({ queryKey: entityKeys.tree() }) }),
+      onSave: (name) =>
+        patch.mutate({ name }, { onSettled: () => qc.invalidateQueries({ queryKey: entityKeys.tree() }) }),
     })
 
   const move = () =>

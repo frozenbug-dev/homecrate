@@ -7,8 +7,8 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 	"github.com/rs/zerolog/log"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
 )
 
 // genericScheme is the shoutrrr service name for the generic webhook service.

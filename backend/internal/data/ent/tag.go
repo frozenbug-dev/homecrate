@@ -9,9 +9,9 @@ import (
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/group"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/tag"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/group"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/tag"
 )
 
 // Tag is the model entity for the Tag schema.

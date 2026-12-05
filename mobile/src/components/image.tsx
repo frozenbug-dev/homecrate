@@ -64,7 +64,12 @@ export function Image(props: ImageProps) {
   )
   if (!props.accessibilityLabel) return image
   return (
-    <View style={[styles.clip, props.style]} accessible accessibilityRole="image" accessibilityLabel={props.accessibilityLabel}>
+    <View
+      style={[styles.clip, props.style]}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={props.accessibilityLabel}
+    >
       {image}
     </View>
   )
@@ -109,7 +114,8 @@ function LoadedImage({
       style={[styles.clip, style]}
       accessible={!!accessibilityLabel}
       accessibilityRole="image"
-      accessibilityLabel={accessibilityLabel}>
+      accessibilityLabel={accessibilityLabel}
+    >
       {placeholder ? (
         <NitroImage
           image={toAsync(placeholder)}

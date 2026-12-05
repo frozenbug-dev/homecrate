@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
 )
 
 // skipOnWindows skips shell-based tests on Windows.

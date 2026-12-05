@@ -25,7 +25,7 @@
   definePageMeta({ middleware: ["auth"] });
 
   const { t } = useI18n();
-  useHead({ title: () => `HomeBox | ${t("shell.items")}` });
+  useHead({ title: () => `Homecrate | ${t("shell.items")}` });
   usePageHeader(() => [{ label: t("shell.items") }]);
 
   const tagStore = useTagStore();
@@ -135,7 +135,7 @@
 
   // ----- Display options (per browser) -----
 
-  const columns = useLocalStorage<Record<ItemColumn, boolean>>("homebox/items/columns", {
+  const columns = useLocalStorage<Record<ItemColumn, boolean>>("homecrate/items/columns", {
     asset: true,
     place: true,
     tags: true,

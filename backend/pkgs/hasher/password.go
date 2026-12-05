@@ -161,7 +161,7 @@ func timingEqualizationHash() string {
 			return
 		}
 
-		h, err := HashPassword("homebox-timing-equalization-placeholder")
+		h, err := HashPassword("homecrate-timing-equalization-placeholder")
 		if err != nil {
 			dummyHash = staticDummyHash
 			return

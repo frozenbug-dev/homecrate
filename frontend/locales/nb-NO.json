@@ -38,10 +38,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "dokumentasjon",
                 "failed_to_copy": "Kunne ikke kopiere tekst til utklippstavle",
-                "https_required": "fordi HTTPS er påkrevd",
-                "learn_more": "Lær mer i vår"
+                "https_required": "fordi HTTPS er påkrevd"
             },
             "date_time": {
                 "ago": "{0} siden",
@@ -147,15 +145,13 @@
         "duplicate": "Dupliser",
         "edit": "Rediger",
         "email": "E-post",
-        "follow_dev": "Følg utvikleren",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/{ version }\" target=\"_blank\"'>' Versjon: { version } Bygg: { build } '</a>'"
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Versjon: { version } Bygg: { build } '</a>'"
         },
         "github": "GitHub-prosjekt",
         "insured": "Forsikret",
         "items": "Objekter",
-        "join_discord": "Bli med på Discord",
         "loading": "Laster...",
         "locations": "Lokasjoner",
         "maintenance": "Vedlikehold",
@@ -163,7 +159,6 @@
         "navigate": "Naviger",
         "password": "Passord",
         "quantity": "Antall",
-        "read_docs": "Les dokumentasjonen",
         "return_home": "Returner hjem",
         "save": "Lagre",
         "search": "Søk",
@@ -459,9 +454,9 @@
             "bordered_labels": "Kantede etiketter",
             "generate_page": "Generer side",
             "input_placeholder": "Skriv her",
-            "instruction_1": "Homebox Label Generator er et verktøy som hjelper deg med å skrive ut etiketter for Homebox-oversikten din. Disse er ment\n som forhåndsutskrevne etiketter, slik at du kan skrive ut mange etiketter og ha dem klare til bruk",
-            "instruction_2": "Etikettene fungerer ved å skrive ut en QR-kode med URL og AssetID-informasjon på etiketten. Hvis du har deaktivert\n AssetID-er i Homebox-innstillingene dine, kan du fortsatt bruke dette verktøyet, men AssetID-ene vil da ikke vise til noen gjenstand",
-            "instruction_3": "Denne funksjonen er i en tidlig utviklingsfase og kan endres i fremtidige versjoner. Hvis du har tilbakemeldinger,\n vennligst legg dem inn i '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'GitHub-diskusjonen'</a>'",
+            "instruction_1": "Homecrate Label Generator er et verktøy som hjelper deg med å skrive ut etiketter for Homecrate-oversikten din. Disse er ment\n som forhåndsutskrevne etiketter, slik at du kan skrive ut mange etiketter og ha dem klare til bruk",
+            "instruction_2": "Etikettene fungerer ved å skrive ut en QR-kode med URL og AssetID-informasjon på etiketten. Hvis du har deaktivert\n AssetID-er i Homecrate-innstillingene dine, kan du fortsatt bruke dette verktøyet, men AssetID-ene vil da ikke vise til noen gjenstand",
+            "instruction_3": "Denne funksjonen er i en tidlig utviklingsfase og kan endres i fremtidige versjoner. Hvis du har tilbakemeldinger,\n vennligst legg dem inn i '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'GitHub-diskusjonen'</a>'",
             "label_height": "Etiketthøyde",
             "label_width": "Etikettbredde",
             "measure_type": "Måltype",
@@ -497,7 +492,7 @@
             "create_missing_thumbnails": "Opprett manglende miniatyrbilder",
             "create_missing_thumbnails_button": "Opprett miniatyrbilder",
             "create_missing_thumbnails_confirm": "Er du sikker på at du vil opprette manglende miniatyrbilder? Dette kan ta en stund og kan ikke settes på pause.",
-            "create_missing_thumbnails_sub": "Oppretter miniatyrbilder for alle vedlegg som støttes av gjeldende konfigurasjon. Dette er nyttig for vedlegg som ble lastet opp før v0.20.0-utgivelsen av Homebox. Eksisterende miniatyrbilder vil ikke bli overskrevet – det opprettes kun nye miniatyrbilder for vedlegg som mangler dette. Vær oppmerksom på at miniatyrbildene opprettes i bakgrunnen, og at det kan ta litt tid før prosessen er ferdig.",
+            "create_missing_thumbnails_sub": "Oppretter miniatyrbilder for alle vedlegg som støttes av gjeldende konfigurasjon. Dette er nyttig for vedlegg som ble lastet opp før v0.20.0-utgivelsen av Homecrate. Eksisterende miniatyrbilder vil ikke bli overskrevet – det opprettes kun nye miniatyrbilder for vedlegg som mangler dette. Vær oppmerksom på at miniatyrbildene opprettes i bakgrunnen, og at det kan ta litt tid før prosessen er ferdig.",
             "ensure_ids": "Sikre Asset IDer",
             "ensure_ids_button": "Sikre Asset IDer",
             "ensure_ids_confirm": "Er du sikker på at du vil sikre at alle ressurser har en ID? Dette kan ta en stund og kan ikke angres.",
@@ -508,7 +503,7 @@
             "set_primary_photo": "Angi primærbilde",
             "set_primary_photo_button": "Angi primærbilde",
             "set_primary_photo_confirm": "Er du sikker på at du vil sette primærbilder? Dette kan ta en stund og kan ikke angres.",
-            "set_primary_photo_sub": "I versjon v0.10.0 av Homebox ble det primære bildefeltet lagt til vedlegg som type foto. Denne handlingen vil sette verdien for det primære bildefeltet til det første bildet lagret i databasen, hvis det ikke allerede er angitt. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Jfr. GitHub PR #576'</a>'",
+            "set_primary_photo_sub": "I versjon v0.10.0 av Homecrate ble det primære bildefeltet lagt til vedlegg som type foto. Denne handlingen vil sette verdien for det primære bildefeltet til det første bildet lagret i databasen, hvis det ikke allerede er angitt. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Jfr. GitHub PR #576'</a>'",
             "zero_datetimes": "Null ut objektdatotider",
             "zero_datetimes_button": "Null ut objektdatotider",
             "zero_datetimes_confirm": "Er du sikker på at du vil tilbakestille alle dato- og tidsverdier? Dette kan ta en stund og kan ikke angres.",
@@ -519,13 +514,13 @@
         "import_export_set": {
             "export": "Eksporter inventar",
             "export_button": "Eksporter inventar",
-            "export_sub": "Eksporterer standard CSV-format for Homebox. Dette vil eksportere alle objektene i inventaret ditt.",
+            "export_sub": "Eksporterer standard CSV-format for Homecrate. Dette vil eksportere alle objektene i inventaret ditt.",
             "import": "Importer inventar",
             "import_button": "Importer inventar",
             "import_ref_confirm": "Er du sikker på at alle ressurser skal få en import_ref? Dette kan ta en stund og kan ikke angres.",
-            "import_sub": "Importerer standard CSV-format for Homebox. Uten en '<code>'HB.import_ref'</code>'-kolonne vil dette '<b>'ikke'</b>' overskrive noen eksisterende objekter i inventaret ditt, bare legge til nye. Rader med en '<code>'HB.import_ref'</code>'-kolonne slås sammen med eksisterende objekter med samme import_ref, hvis en eksisterer."
+            "import_sub": "Importerer standard CSV-format for Homecrate. Uten en '<code>'HB.import_ref'</code>'-kolonne vil dette '<b>'ikke'</b>' overskrive noen eksisterende objekter i inventaret ditt, bare legge til nye. Rader med en '<code>'HB.import_ref'</code>'-kolonne slås sammen med eksisterende objekter med samme import_ref, hvis en eksisterer."
         },
-        "import_export_sub": "Importer og eksporter inventaret ditt til og fra CSV-format. Dette er nyttig for å flytte inventaret ditt til en ny instans av Homebox.",
+        "import_export_sub": "Importer og eksporter inventaret ditt til og fra CSV-format. Dette er nyttig for å flytte inventaret ditt til en ny instans av Homecrate.",
         "reports": "Rapporter",
         "reports_set": {
             "asset_labels": "Asset-ID-merkelapper",

@@ -203,10 +203,8 @@
         "global": {
             "copy_text": {
                 "continue": "Parhau",
-                "documentation": "dogfennau",
                 "failed_to_copy": "Methwyd a chopio'r testun i'r clipfwrdd",
-                "https_required": "oherwydd mae HTTPS yn ofynnol",
-                "learn_more": "Dysgwch mwy yn ein"
+                "https_required": "oherwydd mae HTTPS yn ofynnol"
             },
             "date_time": {
                 "ago": "{0} yn ol",

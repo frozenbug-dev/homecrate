@@ -24,7 +24,7 @@
   });
 
   useHead({
-    title: computed(() => `HomeBox | ${t("reports.label_generator.title")}`),
+    title: computed(() => `Homecrate | ${t("reports.label_generator.title")}`),
   });
 
   const api = useUserApi();

@@ -6,7 +6,7 @@ import (
 	"entgo.io/ent/schema/edge"
 	"entgo.io/ent/schema/field"
 	"entgo.io/ent/schema/index"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent/schema/mixins"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent/schema/mixins"
 )
 
 // Entity holds the schema definition for the Entity entity.

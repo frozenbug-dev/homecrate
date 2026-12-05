@@ -167,9 +167,7 @@
     <SettingsGroup v-else>
       <SettingsListRow v-for="n in notifiers.data.value" :key="n.id" :title="n.name">
         <template #icon><Bell /></template>
-        <template #subtitle
-          ><span class="font-mono">{{ maskUrl(n.url) }}</span></template
-        >
+        <template #subtitle><span class="font-mono">{{ maskUrl(n.url) }}</span></template>
         <span
           class="inline-flex h-[22px] items-center gap-1.5 rounded-full px-2 text-xs font-medium max-sm:hidden"
           :class="n.isActive ? 'bg-accent text-accent-foreground' : 'bg-muted text-muted-foreground'"

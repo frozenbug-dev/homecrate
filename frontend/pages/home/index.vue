@@ -12,7 +12,7 @@
   definePageMeta({ middleware: ["auth"] });
 
   const { t, locale } = useI18n();
-  useHead({ title: () => `HomeBox | ${t("menu.home")}` });
+  useHead({ title: () => `Homecrate | ${t("menu.home")}` });
 
   const api = useUserApi();
   const preferences = useViewPreferences();

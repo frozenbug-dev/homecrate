@@ -35,7 +35,7 @@
 
   const { t, locale, availableLocales } = useI18n({ useScope: "global" });
   usePageHeader(() => [{ label: t("profile.settings.title") }]);
-  useHead({ title: () => `HomeBox | ${t("profile.settings.title")}` });
+  useHead({ title: () => `Homecrate | ${t("profile.settings.title")}` });
 
   const api = useUserApi();
   const auth = useAuthContext();

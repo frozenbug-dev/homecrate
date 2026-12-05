@@ -28,7 +28,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange, o
               inactiveContainerColor: 'transparent',
               inactiveContentColor: content,
               inactiveBorderColor: onDark ? 'rgba(255, 255, 255, 0.5)' : theme.colors.border,
-            }}>
+            }}
+          >
             <SegmentedButton.Label>
               <Text>{o.label}</Text>
             </SegmentedButton.Label>

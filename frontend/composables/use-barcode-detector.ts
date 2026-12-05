@@ -71,7 +71,7 @@ function lerpCorners(prev: Point2D[], next: Point2D[], t: number): Point2D[] {
   return prev.map((p, i) => lerpPoint(p, next[i]!, t));
 }
 
-function parseHomeboxUrl(rawValue: string): { entityType: "item" | "location" | "asset"; id: string } | null {
+function parseHomecrateUrl(rawValue: string): { entityType: "item" | "location" | "asset"; id: string } | null {
   try {
     let pathname: string;
     try {
@@ -207,13 +207,13 @@ export function solveHomography(
     }
   }
 
-  const h = new Array(n).fill(0);
+  const h: number[] = Array.from({ length: n }, () => 0);
   for (let i = n - 1; i >= 0; i--) {
-    h[i] = aug[i]![n]!;
+    let sum = aug[i]![n]!;
     for (let j = i + 1; j < n; j++) {
-      h[i] -= aug[i]![j]! * h[j];
+      sum -= aug[i]![j]! * h[j]!;
     }
-    h[i] /= aug[i]![i]!;
+    h[i] = sum / aug[i]![i]!;
   }
 
   return [...h, 1];
@@ -307,7 +307,7 @@ export function useBarcodeDetector(videoRef: Ref<HTMLVideoElement | undefined>) 
     const now = Date.now();
 
     for (const barcode of barcodes.slice(0, MAX_DETECTIONS)) {
-      const parsed = parseHomeboxUrl(barcode.rawValue);
+      const parsed = parseHomecrateUrl(barcode.rawValue);
       if (!parsed) continue;
 
       const key = `${parsed.entityType}:${parsed.id}`;

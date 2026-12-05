@@ -46,7 +46,7 @@
   const isDesktop = useMediaQuery("(width >= 48rem)");
 
   // Remembered per dialog, like Linear.
-  const createMore = useLocalStorage(`homebox:create-more:${props.dialogId}`, false);
+  const createMore = useLocalStorage(`homecrate:create-more:${props.dialogId}`, false);
 
   function submit() {
     if (!props.loading) emit("submit", props.allowCreateMore && createMore.value);

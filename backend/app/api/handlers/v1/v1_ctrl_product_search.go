@@ -13,12 +13,12 @@ import (
 	"sync"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/web/adapters"
 	"github.com/hay-kot/httpkit/errchain"
 	"github.com/hay-kot/httpkit/server"
 	"github.com/rs/zerolog/log"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
-	"github.com/sysadminsmedia/homebox/backend/internal/web/adapters"
 )
 
 const (
@@ -370,10 +370,10 @@ func lookupOpenFacts(contact string, source openFactsSource, iEan string) ([]rep
 	if err != nil {
 		return nil, err
 	}
-	userAgent := "Homebox/1.0 (https://github.com/frozenbug-dev/homebox)"
+	userAgent := "Homecrate/1.0 (https://github.com/frozenbug-dev/homecrate)"
 	safeContact := sanitizeHeader(strings.TrimSpace(contact))
 	if len(safeContact) > 0 {
-		userAgent = "Homebox/1.0 (contact: " + safeContact + ")"
+		userAgent = "Homecrate/1.0 (contact: " + safeContact + ")"
 	}
 	req.Header.Set("User-Agent", userAgent)
 

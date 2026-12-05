@@ -69,7 +69,8 @@ export function ListRow({
       style={styles.row}
       accessibilityRole="button"
       accessibilityLabel={[title, typeof subtitle === 'string' ? subtitle : null, detail].filter(Boolean).join(', ')}
-      accessibilityHint={accessibilityHint}>
+      accessibilityHint={accessibilityHint}
+    >
       {content}
     </PressableFeedback>
   )

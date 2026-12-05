@@ -40,7 +40,7 @@
   definePageMeta({ middleware: ["auth"] });
 
   const { t } = useI18n();
-  useHead({ title: () => `HomeBox | ${t("shell.places")}` });
+  useHead({ title: () => `Homecrate | ${t("shell.places")}` });
 
   const api = useUserApi();
   const queryClient = useQueryClient();
@@ -100,7 +100,7 @@
   // ----- Tree view state -----
 
   const filter = ref("");
-  const expanded = useLocalStorage<string[]>("homebox/places/expanded", []);
+  const expanded = useLocalStorage<string[]>("homecrate/places/expanded", []);
 
   const visibleTree = computed(() => filterTree(tree.value ?? [], filter.value));
 

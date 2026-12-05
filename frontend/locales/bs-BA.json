@@ -37,10 +37,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "dokumentacija",
                 "failed_to_copy": "Kopiranje teksta u clipboard nije uspjelo",
-                "https_required": "jer je HTTPS obavezan",
-                "learn_more": "Saznaj više u našoj"
+                "https_required": "jer je HTTPS obavezan"
             },
             "date_time": {
                 "ago": "prije {0}",

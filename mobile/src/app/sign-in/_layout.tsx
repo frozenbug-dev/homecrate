@@ -12,7 +12,8 @@ export default function SignInLayout() {
         headerLargeTitleShadowVisible: false,
         headerStyle: { backgroundColor: theme.colors.background },
         contentStyle: { backgroundColor: theme.colors.background },
-      }}>
+      }}
+    >
       <Stack.Screen name="index" options={{ title: 'Sign in' }} />
       <Stack.Screen name="credentials" options={{ title: '' }} />
     </Stack>

@@ -7,10 +7,10 @@ import (
 	"io"
 	"strings"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
 	"github.com/google/uuid"
 	"github.com/samber/lo"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"

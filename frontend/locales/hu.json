@@ -107,10 +107,8 @@
         },
         "global": {
             "copy_text": {
-                "documentation": "dokumentáció",
                 "failed_to_copy": "Nem sikerült a szöveget a vágólapra másolni",
-                "https_required": "mert a HTTPS kötelező",
-                "learn_more": "Tudj meg többet itt:"
+                "https_required": "mert a HTTPS kötelező"
             },
             "date_time": {
                 "ago": "{0} ezelőtt",
@@ -280,15 +278,13 @@
         "duplicate": "Másolás",
         "edit": "Szerkesztés",
         "email": "Email",
-        "follow_dev": "Kövesd a fejlesztőt",
         "footer": {
-            "api_link": "'<a href=\"https://homebox.software/en/api/\" target=\"_blank\">'API'</a>'",
-            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homebox/releases/tag/{ version }\" target=\"_blank\"'>' Verzió: { version } Build: { build } '</a>'"
+            "api_link": "'<a href=\"/swagger/index.html\" target=\"_blank\">'API'</a>'",
+            "version_link": "'<'a href=\"https://github.com/frozenbug-dev/homecrate/releases/tag/{ version }\" target=\"_blank\"'>' Verzió: { version } Build: { build } '</a>'"
         },
         "github": "Github projekt",
         "insured": "Biztosítva",
         "items": "Tételek",
-        "join_discord": "Csatlakozz a Discordhoz",
         "loading": "Betöltés…",
         "locations": "Helyek",
         "maintenance": "Karbantartás",
@@ -298,7 +294,6 @@
         "password": "Jelszó",
         "preview": "Előnézet",
         "quantity": "Mennyiség",
-        "read_docs": "Olvasd el a dokumentációt",
         "return_home": "Vissza a kezdőlapra",
         "save": "Mentés",
         "search": "Keresés",
@@ -615,9 +610,9 @@
             "bordered_labels": "Keretes címkék",
             "generate_page": "Oldal létrehozása",
             "input_placeholder": "Írj ide",
-            "instruction_1": "A Homebox Label Generator egy olyan eszköz, amely segít a Homebox-leltár címkéinek nyomtatásában. Ezeket előre\n kinyomtathatod, hogy bármikor felragaszthass egy új, még használatlan címkét",
-            "instruction_2": "Ezek a címkék ezért úgy működnek, hogy egy URL QR-kódot és eszközazonosítót nyomtatnak egy címkére. Ha kikapcsoltad\n az eszközazonosítókat a Homebox beállításokban, akkor is használhatod ezt az eszközt, de nem mutat majd az eszközazonosító semmilyen tételre",
-            "instruction_3": "Ez a funkció korai fejlesztési szakaszban van, és a jövőbeli kiadásokban változhat, ha visszajelzésed van, kérlek\nírd meg nekünk a '<a href=\"https://github.com/frozenbug-dev/homebox/discussions\">'GitHub vitafórumon'</a>'",
+            "instruction_1": "A Homecrate Label Generator egy olyan eszköz, amely segít a Homecrate-leltár címkéinek nyomtatásában. Ezeket előre\n kinyomtathatod, hogy bármikor felragaszthass egy új, még használatlan címkét",
+            "instruction_2": "Ezek a címkék ezért úgy működnek, hogy egy URL QR-kódot és eszközazonosítót nyomtatnak egy címkére. Ha kikapcsoltad\n az eszközazonosítókat a Homecrate beállításokban, akkor is használhatod ezt az eszközt, de nem mutat majd az eszközazonosító semmilyen tételre",
+            "instruction_3": "Ez a funkció korai fejlesztési szakaszban van, és a jövőbeli kiadásokban változhat, ha visszajelzésed van, kérlek\nírd meg nekünk a '<a href=\"https://github.com/frozenbug-dev/homecrate/discussions\">'GitHub vitafórumon'</a>'",
             "label_height": "Címke magassága",
             "label_width": "Címke szélessége",
             "measure_type": "Mértékegység",
@@ -628,7 +623,6 @@
             "page_top_padding": "Oldal felső margója",
             "page_width": "Oldalszélesség",
             "qr_code_example": "QR-kód példa",
-            "replace_homebox_text": "Helyettesítő szöveg",
             "tip_1": "Az alapértelmezett beállítások\n'<a href=\"https://www.avery.com/templates/5260\">'Avery 5260 címkeívek'</a>'nek felelnek meg. Ha más íveket használsz,\n módosítanod kell a beállításokat, hogy a laphoz igazodjanak.",
             "tip_2": "Ha a lapot testre szabod, a méretek hüvelykben vannak megadva. A 5260 ívek létrehozásakor feltűnt,\n hogy a hivatalosan megadott méretek nem azonosak a megfelelő szövegdoboz méretekkel.\n'<b>'Szükséged lehet néhány próbálkozásra a megfelelő méretek megtalálásához.'</b>'",
             "tip_3": "Nyomtatáskor ügyelj a következőkre:\n '<ol><li>'Állítsd a margókat 0-ra vagy Nincsre'</li><li>'Állítsd a skálázást 100% -ra'</li><li>'Tiltsd le a kétoldalas nyomtatást'</li><li>'Több oldal nyomtatása előtt nyomtass tesztoldalt'</li></ol>'",
@@ -656,7 +650,7 @@
             "create_missing_thumbnails": "Hiányzó bélyegképek létrehozása",
             "create_missing_thumbnails_button": "Bélyegképek létrehozása",
             "create_missing_thumbnails_confirm": "Biztosan létrehozod a hiányzó bélyegképeket? Ez eltarthat egy ideig, és nem lehet szüneteltetni.",
-            "create_missing_thumbnails_sub": "Bélyegképeket hoz létre minden olyan melléklethez, melyet a jelenlegi konfiguráció támogat. Ez abban az esetben lehet hasznos, ha a mellékletek a Homebox v0.20.0 verziója előtt lettek feltöltve. A folyamat nem ír felül már létező bélyegképeket, csak újakat készít, ha a melléklet még nem rendelkezik ilyennel. Figyelem, a bélyegképeket egy háttérfolyamat generálja, és egy ideig eltarthat, amíg mind elkészülnek.",
+            "create_missing_thumbnails_sub": "Bélyegképeket hoz létre minden olyan melléklethez, melyet a jelenlegi konfiguráció támogat. Ez abban az esetben lehet hasznos, ha a mellékletek a Homecrate v0.20.0 verziója előtt lettek feltöltve. A folyamat nem ír felül már létező bélyegképeket, csak újakat készít, ha a melléklet még nem rendelkezik ilyennel. Figyelem, a bélyegképeket egy háttérfolyamat generálja, és egy ideig eltarthat, amíg mind elkészülnek.",
             "ensure_ids": "Eszközazonosítók meglétének biztosítása",
             "ensure_ids_button": "Eszközazonosítók generálása",
             "ensure_ids_confirm": "Biztos elindítod az eszközazonosítók generálását? Ez eltarthat egy ideig, és nem lehet visszavonni.",
@@ -667,7 +661,7 @@
             "set_primary_photo": "Elsődleges fénykép hozzárendelése",
             "set_primary_photo_button": "Hozzárendelés",
             "set_primary_photo_confirm": "Biztosan elindítod az elsődleges fényképek hozzárendelését? Ez eltarthat egy ideig, és nem lehet visszavonni.",
-            "set_primary_photo_sub": "A Homebox v0.10.0 verziójában hozzáadtuk a fénykép típusú mellékletekhez az elsődleges fényképként történő megjelölés lehetőségét. Ezzel a művelettel a mellékletekben található első fényképet állítod be elsődleges fényképnek, ha ilyen a tételhez még nincs kiválasztva. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Lásd az #576 GitHub PR-t'</a>'",
+            "set_primary_photo_sub": "A Homecrate v0.10.0 verziójában hozzáadtuk a fénykép típusú mellékletekhez az elsődleges fényképként történő megjelölés lehetőségét. Ezzel a művelettel a mellékletekben található első fényképet állítod be elsődleges fényképnek, ha ilyen a tételhez még nincs kiválasztva. '<a class=\"link\" href=\"https://github.com/hay-kot/homebox/pull/576\">'Lásd az #576 GitHub PR-t'</a>'",
             "zero_datetimes": "Idő törlése a tételek dátummezőiből",
             "zero_datetimes_button": "Dátummezők javítása",
             "zero_datetimes_confirm": "Biztosan elindítod az összes dátummező időértékének törlését? Ez eltarthat egy ideig, és nem lehet visszavonni.",
@@ -678,13 +672,13 @@
         "import_export_set": {
             "export": "Készlet exportálása",
             "export_button": "Készlet exportálása",
-            "export_sub": "Exportálja a Homebox szabványos CSV formátumát. Ez minden készletedben található tételt exportál.",
+            "export_sub": "Exportálja a Homecrate szabványos CSV formátumát. Ez minden készletedben található tételt exportál.",
             "import": "Készlet importálása",
             "import_button": "Készlet importálása",
             "import_ref_confirm": "Biztos elindítod az importálási hivatkozások meglétének biztosítását? Ez eltarthat egy ideig, és nem lehet visszavonni.",
-            "import_sub": "Importálja a Homebox szabványos CSV formátumát. Amennyiben nem található '<code>'HB.import_ref'</code>' oszlop a fájlban, ez '<b>'nem'</b>' ír felül létező tételeket a készletedben, csak újakat ad hozzá. Azon sorok, melyeknél a '<code>'HB.import_ref'</code>' oszlop értéke megegyezik egy létező tétel import_ref mezőjének értékével, a sor tartalma beolvad a létező tételbe."
+            "import_sub": "Importálja a Homecrate szabványos CSV formátumát. Amennyiben nem található '<code>'HB.import_ref'</code>' oszlop a fájlban, ez '<b>'nem'</b>' ír felül létező tételeket a készletedben, csak újakat ad hozzá. Azon sorok, melyeknél a '<code>'HB.import_ref'</code>' oszlop értéke megegyezik egy létező tétel import_ref mezőjének értékével, a sor tartalma beolvad a létező tételbe."
         },
-        "import_export_sub": "Készlet importálása és exportálása CSV-fájlba és CSV-fájlból. Ez hasznos lehet a készleted átmozgatásához a Homebox egy új példányába.",
+        "import_export_sub": "Készlet importálása és exportálása CSV-fájlba és CSV-fájlból. Ez hasznos lehet a készleted átmozgatásához a Homecrate egy új példányába.",
         "reports": "Jelentések",
         "reports_set": {
             "asset_labels": "Eszközazonosító címkék",

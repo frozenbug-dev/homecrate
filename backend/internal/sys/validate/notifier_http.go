@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
 	"github.com/nicholas-fedor/shoutrrr/pkg/router"
 	"github.com/nicholas-fedor/shoutrrr/pkg/types"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
 )
 
 // maxNotifierRedirects caps redirect hops for outbound delivery, matching net/http's

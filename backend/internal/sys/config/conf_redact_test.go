@@ -54,12 +54,12 @@ func Test_MailerConf_RedactsPassword(t *testing.T) {
 func Test_Database_RedactsPasswordAndPubSubCreds(t *testing.T) {
 	c := Database{
 		Driver:           "postgres",
-		Username:         "homebox",
+		Username:         "homecrate",
 		Password:         "dbpass",
 		Host:             "db",
 		Port:             "5432",
-		Database:         "homebox",
-		PubSubConnString: "postgres://pubuser:pubpass@db:5432/homebox?sslmode=disable",
+		Database:         "homecrate",
+		PubSubConnString: "postgres://pubuser:pubpass@db:5432/homecrate?sslmode=disable",
 	}
 
 	out, err := json.Marshal(c)

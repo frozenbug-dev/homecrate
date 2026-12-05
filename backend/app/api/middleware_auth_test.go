@@ -8,18 +8,18 @@ import (
 	"os"
 	"testing"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services"
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting/eventbus"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/validate"
+	_ "github.com/frozenbug-dev/homecrate/backend/pkgs/cgofreesqlite"
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/hasher"
 	"github.com/google/uuid"
 	"github.com/hay-kot/httpkit/errchain"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/validate"
-	_ "github.com/sysadminsmedia/homebox/backend/pkgs/cgofreesqlite"
-	"github.com/sysadminsmedia/homebox/backend/pkgs/hasher"
 )
 
 func newAuthTestApp(t *testing.T) (*app, services.UserAuthTokenDetail) {

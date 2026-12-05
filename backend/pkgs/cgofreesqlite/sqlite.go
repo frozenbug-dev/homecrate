@@ -12,7 +12,7 @@ import (
 	"database/sql/driver"
 	"fmt"
 
-	"github.com/sysadminsmedia/homebox/backend/pkgs/textutils"
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/textutils"
 	"modernc.org/sqlite"
 )
 

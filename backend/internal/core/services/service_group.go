@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/validate"
+	"github.com/frozenbug-dev/homecrate/backend/pkgs/hasher"
 	"github.com/google/uuid"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/validate"
-	"github.com/sysadminsmedia/homebox/backend/pkgs/hasher"
 )
 
 // ErrNotGroupOwner is returned when a member of a collection attempts an action

@@ -33,7 +33,13 @@ import { loadImage } from 'react-native-nitro-image'
 import { scheduleOnRN } from 'react-native-worklets'
 
 import { ActionButton } from '@/components/action-button'
-import { CAMERA_ACCENT, FocusIndicator, LensPicker, useBackCamera, useCameraControls } from '@/components/camera-controls'
+import {
+  CAMERA_ACCENT,
+  FocusIndicator,
+  LensPicker,
+  useBackCamera,
+  useCameraControls,
+} from '@/components/camera-controls'
 import { Icon, type IconName } from '@/components/icon'
 import { Image } from '@/components/image'
 import { PressableFeedback } from '@/components/pressable-feedback'
@@ -128,7 +134,9 @@ export default function CaptureScreen() {
     new Promise<SlotRect | null>((resolve) => {
       const view = thumbs.current.get(uri)
       if (!view) return resolve(null)
-      view.measureInWindow((x, y, width, height) => resolve(width ? { x, y, width, height, radius: THUMB_RADIUS } : null))
+      view.measureInWindow((x, y, width, height) =>
+        resolve(width ? { x, y, width, height, radius: THUMB_RADIUS } : null),
+      )
     })
   const [request] = useState(() => (entityId ? undefined : getSheetRequest('capture')))
   const [flash, setFlash] = useState(0)
@@ -147,7 +155,10 @@ export default function CaptureScreen() {
       )
       const uri = file.filePath.startsWith('file://') ? file.filePath : `file://${file.filePath}`
       setShots((s) => [...s, { uri, name: `photo-${Date.now()}.jpg` }])
-      if (__DEV__) Promise.resolve(loadImage({ filePath: file.filePath.replace(/^file:\/\//, '') })).then((img) => console.log('photo captured', `${img.width}×${img.height}`))
+      if (__DEV__)
+        Promise.resolve(loadImage({ filePath: file.filePath.replace(/^file:\/\//, '') })).then((img) =>
+          console.log('photo captured', `${img.width}×${img.height}`),
+        )
     } catch (e) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
       console.warn('capture failed', e)
@@ -230,7 +241,8 @@ export default function CaptureScreen() {
           style={styles.round}
           hitSlop={8}
           accessibilityRole="button"
-          accessibilityLabel={shots.length ? 'Discard photos and close' : 'Close camera'}>
+          accessibilityLabel={shots.length ? 'Discard photos and close' : 'Close camera'}
+        >
           <Icon name={{ ios: 'xmark', android: 'close' }} size={22} color="#ffffff" />
         </PressableFeedback>
         {device?.hasFlash ? (
@@ -243,7 +255,8 @@ export default function CaptureScreen() {
             style={[styles.round, styles.flash]}
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel={`${flashMode.label}. Change flash`}>
+            accessibilityLabel={`${flashMode.label}. Change flash`}
+          >
             <Icon name={flashMode.icon} size={20} color={flashMode.mode === 'off' ? '#ffffff' : CAMERA_ACCENT} />
           </PressableFeedback>
         ) : null}
@@ -257,20 +270,23 @@ export default function CaptureScreen() {
                 key={s.uri}
                 entering={reducedMotion ? undefined : FadeIn.duration(150)}
                 exiting={reducedMotion ? undefined : FadeOut.duration(150)}
-                layout={layout}>
+                layout={layout}
+              >
                 <PressableFeedback
                   onPress={() => setPreview(i)}
                   feedback="scale"
                   style={styles.shot}
                   accessibilityRole="button"
-                  accessibilityLabel={`Photo ${i + 1}. Preview`}>
+                  accessibilityLabel={`Photo ${i + 1}. Preview`}
+                >
                   <View
                     ref={(v) => {
                       if (v) thumbs.current.set(s.uri, v)
                       else thumbs.current.delete(s.uri)
                     }}
                     collapsable={false}
-                    style={preview != null && previewUri === s.uri ? styles.hidden : undefined}>
+                    style={preview != null && previewUri === s.uri ? styles.hidden : undefined}
+                  >
                     <Image source={{ uri: s.uri }} style={styles.shotImage} contentFit="cover" />
                   </View>
                 </PressableFeedback>
@@ -291,21 +307,24 @@ export default function CaptureScreen() {
             borderless
             style={styles.shutter}
             accessibilityRole="button"
-            accessibilityLabel="Take photo">
+            accessibilityLabel="Take photo"
+          >
             <View style={[styles.shutterInner, busy && { backgroundColor: theme.colors.textMuted }]} />
           </PressableFeedback>
           <View style={styles.side}>
             {shots.length ? (
               <Animated.View
                 entering={reducedMotion ? undefined : ZoomIn.duration(180)}
-                exiting={reducedMotion ? undefined : ZoomOut.duration(150)}>
+                exiting={reducedMotion ? undefined : ZoomOut.duration(150)}
+              >
                 <PressableFeedback
                   onPress={done}
                   feedback="scale"
                   borderless
                   style={styles.done}
                   accessibilityRole="button"
-                  accessibilityLabel={`Done, ${shots.length === 1 ? '1 photo' : `${shots.length} photos`}`}>
+                  accessibilityLabel={`Done, ${shots.length === 1 ? '1 photo' : `${shots.length} photos`}`}
+                >
                   <Icon name={{ ios: 'checkmark', android: 'check' }} size={24} color={theme.colors.onPrimary} />
                 </PressableFeedback>
                 <View style={styles.count} pointerEvents="none">
@@ -536,7 +555,8 @@ function ShotPreview({
           style={styles.round}
           hitSlop={8}
           accessibilityRole="button"
-          accessibilityLabel="Back to camera">
+          accessibilityLabel="Back to camera"
+        >
           <Icon name={{ ios: 'chevron.down', android: 'expand_more' }} size={22} color="#ffffff" />
         </PressableFeedback>
         <Text style={styles.previewCount} accessibilityLiveRegion="polite">
@@ -548,7 +568,8 @@ function ShotPreview({
           style={styles.round}
           hitSlop={8}
           accessibilityRole="button"
-          accessibilityLabel={`Delete photo ${current + 1}`}>
+          accessibilityLabel={`Delete photo ${current + 1}`}
+        >
           <Icon name={{ ios: 'trash', android: 'delete' }} size={20} color="#ffffff" />
         </PressableFeedback>
       </Animated.View>

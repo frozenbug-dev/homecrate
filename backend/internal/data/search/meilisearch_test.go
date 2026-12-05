@@ -9,14 +9,14 @@ import (
 	"testing"
 	"time"
 
+	"github.com/frozenbug-dev/homecrate/backend/internal/core/services/reporting/eventbus"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/ent"
+	"github.com/frozenbug-dev/homecrate/backend/internal/sys/config"
+	_ "github.com/frozenbug-dev/homecrate/backend/pkgs/cgofreesqlite"
 	"github.com/google/uuid"
 	"github.com/meilisearch/meilisearch-go"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/ent"
-	"github.com/sysadminsmedia/homebox/backend/internal/sys/config"
-	_ "github.com/sysadminsmedia/homebox/backend/pkgs/cgofreesqlite"
 )
 
 // meiliTestConfig returns the Meilisearch connection settings for integration
@@ -34,7 +34,7 @@ func meiliTestConfig(t *testing.T) config.MeilisearchConf {
 		Host:   host,
 		APIKey: os.Getenv("TEST_MEILISEARCH_KEY"),
 		// unique index per run so concurrent/repeated runs don't interfere
-		Index:   "homebox_test_" + uuid.NewString(),
+		Index:   "homecrate_test_" + uuid.NewString(),
 		MaxHits: 1000,
 	}
 }

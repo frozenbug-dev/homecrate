@@ -1,10 +1,10 @@
 package reporting
 
 import (
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/repo"
+	"github.com/frozenbug-dev/homecrate/backend/internal/data/types"
 	"github.com/gocarina/gocsv"
 	"github.com/samber/lo"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/repo"
-	"github.com/sysadminsmedia/homebox/backend/internal/data/types"
 )
 
 // =================================================================================================

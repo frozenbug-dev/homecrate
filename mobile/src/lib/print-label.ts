@@ -14,7 +14,7 @@ function toDataUrl(blob: Blob) {
 }
 
 /**
- * Prints the server-rendered Homebox label (QR code, name, asset id) for an
+ * Prints the server-rendered Homecrate label (QR code, name, asset id) for an
  * item or place through the system print dialog (AirPrint / Android print).
  */
 export async function printLabel(session: Session, kind: 'item' | 'location', id: string) {
