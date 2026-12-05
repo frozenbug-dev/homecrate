@@ -3,6 +3,8 @@ import { View, type StyleProp, type ViewStyle } from 'react-native'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller'
 import { StyleSheet } from 'react-native-unistyles'
 
+import { KeyboardAwareScrollViewComponent } from './animated-scroll-view'
+
 interface FormSheetProps {
   /** Usually a `SheetHeader`. */
   header: ReactNode
@@ -22,6 +24,7 @@ export function FormSheet({ header, contentStyle, children }: FormSheetProps) {
       {/* Not a plain ScrollView: that one gets scrolled up under the header when
           an autofocused field opens the keyboard (iOS). */}
       <KeyboardAwareScrollView
+        ScrollViewComponent={KeyboardAwareScrollViewComponent}
         bottomOffset={24}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"

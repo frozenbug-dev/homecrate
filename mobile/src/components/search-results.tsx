@@ -1,3 +1,4 @@
+import { ScrollView } from 'react-native-gesture-handler'
 import { FlashList } from '@shopify/flash-list'
 import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
@@ -70,6 +71,7 @@ export function SearchResults({ q, scope = 'all', onScopeChange, onOpen }: Searc
     const rows: (PlaceResult | TagResult)[] = scope === 'places' ? places : matchingTags
     return (
       <FlashList
+        renderScrollComponent={ScrollView}
         data={rows}
         keyExtractor={(r) => r.id!}
         contentInsetAdjustmentBehavior="automatic"

@@ -4,6 +4,8 @@ import { Platform, View } from 'react-native'
 import { KeyboardAwareScrollView, KeyboardGestureArea, KeyboardStickyView } from 'react-native-keyboard-controller'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
+import { KeyboardAwareScrollViewComponent } from './animated-scroll-view'
+
 const FOOTER_HEIGHT = 84
 
 interface FormScreenProps {
@@ -28,6 +30,7 @@ export function FormScreen({ children, footer }: FormScreenProps) {
 
   const scroll = (
     <KeyboardAwareScrollView
+      ScrollViewComponent={KeyboardAwareScrollViewComponent}
       bottomOffset={footerSpace + 16}
       keyboardDismissMode="interactive"
       keyboardShouldPersistTaps="handled"

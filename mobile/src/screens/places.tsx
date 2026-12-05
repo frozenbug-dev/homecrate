@@ -1,3 +1,4 @@
+import { ScrollView } from 'react-native-gesture-handler'
 import { FlashList } from '@shopify/flash-list'
 import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
@@ -35,6 +36,7 @@ export default function PlacesScreen() {
   return (
     <TabScreen>
       <FlashList
+        renderScrollComponent={ScrollView}
         data={rows}
         keyExtractor={(p) => p.id}
         contentInsetAdjustmentBehavior="automatic"

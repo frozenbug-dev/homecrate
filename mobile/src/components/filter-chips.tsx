@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics'
-import { ScrollView, Text } from 'react-native'
+import { Text } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 import { StyleSheet } from 'react-native-unistyles'
 
 import type { FilterChipsProps } from './filter-chips.types'

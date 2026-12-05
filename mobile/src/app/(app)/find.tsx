@@ -1,14 +1,7 @@
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  BackHandler,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-  useWindowDimensions,
-  type TextInputInstance,
-} from 'react-native'
+import { BackHandler, Text, TextInput, View, useWindowDimensions, type TextInputInstance } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 import { KeyboardController } from 'react-native-keyboard-controller'
 import Animated, {
   Easing,

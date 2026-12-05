@@ -1,3 +1,4 @@
+import { ScrollView } from 'react-native-gesture-handler'
 import { FlashList } from '@shopify/flash-list'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
@@ -104,6 +105,7 @@ export function EntityList({
 
   return (
     <AnimatedFlashList
+      renderScrollComponent={ScrollView}
       data={items}
       keyExtractor={(item) => item.id!}
       contentInsetAdjustmentBehavior={edgeToEdge ? 'never' : 'automatic'}

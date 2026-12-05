@@ -15,6 +15,7 @@ import Animated, {
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 import { scheduleOnRN } from 'react-native-worklets'
 
+import { AnimatedScrollView } from './animated-scroll-view'
 import { useMoreMenuIcon } from './header-button'
 import { EmptyHeaderTitle } from './tab-stack'
 
@@ -205,7 +206,7 @@ export function CoverScrollView({
 
   return (
     <View style={styles.root}>
-      <Animated.ScrollView
+      <AnimatedScrollView
         onScroll={onScroll}
         scrollEventThrottle={16}
         refreshControl={refreshControl}
@@ -213,7 +214,7 @@ export function CoverScrollView({
       >
         {renderCover(cover)}
         <View style={sheetStyle}>{children}</View>
-      </Animated.ScrollView>
+      </AnimatedScrollView>
       {chrome}
       {/* Toolbars belong at the screen's top level (iOS ignores them inside a scroll view). */}
       {renderToolbar?.(menu, tint)}

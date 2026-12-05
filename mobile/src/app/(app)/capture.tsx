@@ -1,8 +1,8 @@
 import * as Haptics from 'expo-haptics'
 import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router'
 import { type ComponentRef, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
-import { FlatList, Platform, ScrollView, Text, useWindowDimensions, View } from 'react-native'
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler'
+import { Platform, Text, useWindowDimensions, View } from 'react-native'
+import { GestureDetector, usePanGesture, FlatList, ScrollView } from 'react-native-gesture-handler'
 import Animated, {
   Easing,
   Extrapolation,

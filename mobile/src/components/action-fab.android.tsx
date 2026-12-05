@@ -1,7 +1,8 @@
 import * as Haptics from 'expo-haptics'
 import { useFocusEffect } from 'expo-router'
 import { useCallback, useState } from 'react'
-import { BackHandler, Pressable, Text, View } from 'react-native'
+import { BackHandler, Text, View } from 'react-native'
+import { Touchable } from 'react-native-gesture-handler'
 import Animated, {
   FadeIn,
   FadeInDown,
@@ -71,8 +72,9 @@ export function ActionFab() {
           exiting={reducedMotion ? undefined : FadeOut.duration(150)}
           style={styles.scrim}
         >
-          <Pressable
+          <Touchable
             style={StyleSheet.absoluteFill}
+            accessible
             onPress={close}
             accessibilityRole="button"
             accessibilityLabel="Close menu"

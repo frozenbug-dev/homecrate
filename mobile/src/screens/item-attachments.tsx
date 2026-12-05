@@ -1,7 +1,8 @@
 import * as DocumentPicker from 'expo-document-picker'
 import { useRouter } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
-import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, Alert, Text, View } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { Icon, icons } from '@/components/icon'

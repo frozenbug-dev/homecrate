@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
-import { FlatList, Text, View, useWindowDimensions } from 'react-native'
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler'
+import { Text, View, useWindowDimensions } from 'react-native'
+import { GestureDetector, usePanGesture, FlatList } from 'react-native-gesture-handler'
 import Animated, {
   Extrapolation,
   interpolate,

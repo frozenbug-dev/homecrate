@@ -2,8 +2,8 @@ import { BlurView } from 'expo-blur'
 import * as Haptics from 'expo-haptics'
 import { useIsFocused, useRouter } from 'expo-router'
 import { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Platform, ScrollView, Text, View } from 'react-native'
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler'
+import { ActivityIndicator, Platform, Text, View } from 'react-native'
+import { GestureDetector, usePanGesture, ScrollView } from 'react-native-gesture-handler'
 import Animated, {
   Easing,
   FadeIn,
