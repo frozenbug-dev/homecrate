@@ -1,2 +1,2 @@
 patchedDependencies:
-  expo-router@58.0.30: patches/expo-router@58.0.30.patch
+  expo-router@58.0.34: patches/expo-router@58.0.34.patch
