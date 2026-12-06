@@ -1,0 +1,6 @@
+{
+  "name": "predictive-back",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lets Android play the predictive back-to-home animation when the app has nothing to go back to."
+}

@@ -49,6 +49,11 @@
               "FlatList"
             ],
             "message": "Use PressableFeedback (or Touchable), ScrollView and FlatList from react-native-gesture-handler."
+          },
+          {
+            "name": "react-native",
+            "importNames": ["BackHandler"],
+            "message": "Use addBackListener from @/lib/predictive-back: a raw BackHandler listener is skipped at the root on Android, where the system takes back."
           }
         ]
       }

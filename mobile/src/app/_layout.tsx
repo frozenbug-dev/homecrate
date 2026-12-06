@@ -8,6 +8,7 @@ import { KeyboardProvider } from 'react-native-keyboard-controller'
 import { useUnistyles } from 'react-native-unistyles'
 
 import { SessionProvider, useSession } from '@/lib/auth/session'
+import { usePredictiveBack } from '@/lib/predictive-back'
 import { queryClient } from '@/lib/query-client'
 
 SplashScreen.preventAutoHideAsync()
@@ -32,6 +33,7 @@ export default function RootLayout() {
 
 function RootNavigator() {
   const { isLoading, session } = useSession()
+  usePredictiveBack()
 
   // Keep the splash screen up until we know whether someone is signed in, so
   // the sign-in screen never flashes before the app.
