@@ -65,7 +65,7 @@ Every tappable element must give immediate, platform-appropriate feedback.
 ### Sheets & modals
 
 - **Navigational sheets** (a flow with its own screens, e.g. "Add item", "Edit location", filters) are **Expo Router routes** presented as native sheets: `presentation: 'formSheet'` with `sheetAllowedDetents` (e.g. `[0.5, 1]` or `'fitToContents'`), `sheetGrabberVisible: true`, and `sheetCornerRadius` left to the platform default. This gives native gestures, back handling, and deep links for free.
-- **Transient in-place sheets** (quick actions, small pickers, confirmations with options) use the native sheet from `@expo/ui` (`BottomSheet` from `@expo/ui` universal / `ModalBottomSheet` on Android) — not a JS sheet library.
+- **Transient in-place sheets** (quick actions, small pickers, confirmations with options) use the native sheet from `@expo/ui` (`BottomSheet` from `@expo/ui` universal / `ModalBottomSheet` on Android) — not a JS sheet library. Its content must be native (`@expo/ui`) only: on Android its window has no React root, so React Native touchables inside never get touches and a nested `Host` (e.g. `ActionButton`) crashes on tap. For interactive React Native content, use a `formSheet` route (e.g. `scan-result`, `sheetAllowedDetents: 'fitToContents'`) with the request store in `src/lib/sheet-requests.ts`.
 - Rules: one sheet at a time; always dismissible by swipe and by back (Android); start at the smallest detent that shows the primary action; keep the primary action reachable above the keyboard (see Keyboard); don't put long scrolling lists in a half-height sheet without expanding to full.
 - Destructive confirmations: native `Alert` (iOS shows an alert / action sheet, Android a Material dialog), not a custom modal.
 
@@ -73,7 +73,7 @@ Every tappable element must give immediate, platform-appropriate feedback.
 
 Lists of items, locations, and labels should support fast actions without opening a detail screen.
 
-- **Swipe actions** on list rows via `ReanimatedSwipeable` (`react-native-gesture-handler/ReanimatedSwipeable`):
+- **Swipe actions** on list rows via `SwipeableRow` (`src/components/swipeable-row.tsx`, a Gesture Handler pan). A swipe must be deliberate: it activates only after clear sideways travel and fails once the finger moves vertically, so a scroll never turns into a swipe. Past the open position the row resists and bounces back:
   - Trailing (swipe left) for destructive / secondary actions (Delete, Archive, Move); leading (swipe right) for positive/quick actions (Quick edit quantity, Mark as checked, Favorite).
   - Full-swipe executes the primary action; give a haptic when it crosses the threshold; destructive full-swipes require confirmation or offer Undo (snackbar on Android, toast/banner on iOS).
   - Only one row open at a time; close the open row on scroll or when another row opens.
@@ -133,7 +133,7 @@ Lists of items, locations, and labels should support fast actions without openin
 | Icons                                  | `expo-symbols` / SF Symbols on iOS, Material Symbols on Android (`sf` / `md` props on native tab icons)                                                                                           | icon fonts, PNG icon sets                                           |
 | Styling & theming                      | `StyleSheet` from `react-native-unistyles` (theme in `src/theme/unistyles.ts`; tokens only, no hard-coded colors)                                                                                 | `StyleSheet` from `react-native`, inline color literals, NativeWind |
 | Animation                              | `react-native-reanimated` 4 (+ `react-native-worklets`)                                                                                                                                           | RN `Animated`, `LayoutAnimation`                                    |
-| Gestures, swipeable rows               | `react-native-gesture-handler` 3 (`ReanimatedSwipeable`, gesture hooks)                                                                                                                           | PanResponder                                                        |
+| Gestures, swipeable rows               | `react-native-gesture-handler` 3 (gesture hooks; `SwipeableRow` for rows)                                                                                                                         | PanResponder                                                        |
 | Touch feedback                         | `PressableFeedback` (Gesture Handler `Touchable` + `androidRipple` / Reanimated press-scale)                                                                                                      | `Pressable`, `TouchableOpacity`, `TouchableHighlight`               |
 | Haptics                                | `expo-haptics`                                                                                                                                                                                    | —                                                                   |
 | Keyboard handling                      | `react-native-keyboard-controller` (`KeyboardAwareScrollView`, `KeyboardStickyView`, `KeyboardToolbar`, `KeyboardGestureArea`, `KeyboardController.setFocusTo`, `useReanimatedKeyboardAnimation`) | `KeyboardAvoidingView`, `Keyboard` event listeners + `setState`     |
@@ -147,7 +147,13 @@ Lists of items, locations, and labels should support fast actions without openin
 ## Project conventions
 
 - Entry point is `index.ts`: it installs the nitro-fetch globals (`src/lib/polyfills.ts`) and configures Unistyles (`src/theme/unistyles.ts`) before `expo-router/entry`. Keep that order.
-- Routes live in `src/app/` (every file is a screen, `_layout.tsx` defines navigators). Non-route code goes in `src/components/`, `src/lib/`, `src/theme/`. The Unistyles Babel plugin only processes files under `src/`.
+- Routes live in `src/app/` (every file is a screen, `_layout.tsx` defines navigators). Non-route code goes in `src/components/`, `src/lib/`, `src/theme/`.
 - Shared interaction primitives (pressable feedback, swipeable row, sheet wrappers) live in `src/components/` and are reused — don't re-implement them per screen.
+- **Android back:** predictive back is on (`android.predictiveBackGestureEnabled`). React Native normally intercepts every back press, which blocks the system's back-to-home animation, so `usePredictiveBack()` (root layout) and the local `modules/predictive-back` module hand back to the system whenever navigation can't go back. Custom back handling must use `addBackListener` from `src/lib/predictive-back.ts`, not `BackHandler.addEventListener`: otherwise back at the root skips your listener and leaves the app. In-app stack pops don't animate predictively yet (react-native-screens doesn't support it).
+- **Patched dependencies** (`patches/`, registered in `pnpm-workspace.yaml`; redo them with `pnpm patch` when upgrading):
+  - `expo-router`: indexes spacing bar-button items; gives the Android `Stack.Toolbar` host a near-invisible background so Gesture Handler doesn't treat it as see-through (taps fell through to touchables underneath).
+  - `react-native-gesture-handler` (Kotlin): clips the foreground ripple (`androidRipple.foreground`, used by `PressableFeedback`) to the button's border radius; unpatched, rounded buttons got square ripples.
+  - `@expo/ui` (Kotlin): `DropdownMenuPopup` with `anchorPosition="above"` sits right above its anchor instead of Material's 48dp-from-the-window-edge fallback, which left a gap above the bottom toolbar. Prebuilt modules ignore patches, so `package.json` → `expo.autolinking.android.buildFromSource` lists `expo-ui` (the Gradle project name).
+  - After changing a native patch, delete `android/build/generated/autolinking` before rebuilding: the cached autolinking still points Gradle at the unpatched copy in `node_modules/.pnpm`.
 - `ios/` and `android/` are generated (Continuous Native Generation). Never create or edit them by hand — configure native behaviour in `app.json` and config plugins. After adding a library with native code, rebuild with `pnpm ios` / `pnpm android`.
 - Use EAS for cloud builds and OTA updates: `pnpm dlx eas-cli@latest <command>`. Docs: https://docs.expo.dev/eas/index.md
