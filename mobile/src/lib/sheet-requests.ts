@@ -1,3 +1,6 @@
+import type { EntitySummary } from './api/api'
+import type { ProductInfo, ScanResult } from './scan'
+
 /**
  * Hands data between a screen and the sheet route it opens. Routes can only
  * receive strings, so the opener parks a request (with its callbacks) here and
@@ -37,6 +40,13 @@ export interface TextEditRequest {
   onSave: (value: string) => void
 }
 
+/** What a scanned code turned out to be, with what to do next. */
+export interface ScanResultRequest {
+  result: ScanResult
+  onOpen: (entity: EntitySummary) => void
+  onAdd: (code: string, product: ProductInfo | undefined) => void
+}
+
 /** Photos taken before there's an entity to attach them to (e.g. while adding an item). */
 export interface CaptureRequest {
   onDone: (photos: { uri: string; name: string }[]) => void
@@ -48,6 +58,7 @@ export interface SheetRequests {
   tagParent: TagParentPickRequest
   text: TextEditRequest
   capture: CaptureRequest
+  scanResult: ScanResultRequest
 }
 
 const slots: Partial<SheetRequests> = {}

@@ -6,6 +6,7 @@ import {
   getSheetRequest,
   setSheetRequest,
   type PlacePickRequest,
+  type ScanResultRequest,
   type SheetRequests,
   type TagParentPickRequest,
   type TagsPickRequest,
@@ -31,6 +32,11 @@ export function useSheets() {
     editText(request: TextEditRequest) {
       setSheetRequest('text', request)
       router.push('/edit-text')
+    },
+    /** Shows what the scanner found, over the frozen scanner. */
+    scanResult(request: ScanResultRequest) {
+      setSheetRequest('scanResult', request)
+      router.push('/scan-result')
     },
     /** Opens the camera and hands the photos back instead of uploading them. */
     capturePhotos(request: CaptureRequest) {
