@@ -1,0 +1,91 @@
+diff --git a/android/src/main/java/expo/modules/ui/menu/DropdownMenuPopup.kt b/android/src/main/java/expo/modules/ui/menu/DropdownMenuPopup.kt
+index f345b76ff640d0baa930e7d966d4b0ba36dac6dd..2ce1f323023b64d3f81aae2ee8b4f8a4e90c7d9c 100644
+--- a/android/src/main/java/expo/modules/ui/menu/DropdownMenuPopup.kt
++++ b/android/src/main/java/expo/modules/ui/menu/DropdownMenuPopup.kt
+@@ -1,8 +1,20 @@
+ package expo.modules.ui.menu
+ 
+ import androidx.compose.material3.DropdownMenuPopup
++import androidx.compose.material3.DropdownMenuPopupPositionProvider
+ import androidx.compose.material3.MenuDefaults
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.graphics.TransformOrigin
++import androidx.compose.runtime.remember
++import androidx.compose.ui.platform.LocalDensity
++import androidx.compose.ui.unit.IntOffset
++import androidx.compose.ui.unit.IntRect
++import androidx.compose.ui.unit.IntSize
++import androidx.compose.ui.unit.LayoutDirection
++import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.window.PopupProperties
+ import expo.modules.kotlin.views.FunctionalComposableScope
+ import expo.modules.ui.UIComposableScope
+@@ -13,13 +25,24 @@ fun FunctionalComposableScope.DropdownMenuPopupContent(
+   props: DropdownMenuPopupProps,
+   onDismissRequest: () -> Unit
+ ) {
++  val defaultProvider = MenuDefaults.rememberDropdownMenuPopupPositionProvider(
++    props.anchorPosition.toComposeAnchorPosition()
++  )
++  val density = LocalDensity.current
++  val positionProvider = if (props.anchorPosition == DropdownMenuAnchorPosition.ABOVE) {
++    remember(defaultProvider, density) {
++      with(density) {
++        AboveAnchorPositionProvider(defaultProvider, gap = 12.dp.roundToPx(), topMargin = 48.dp.roundToPx())
++      }
++    }
++  } else {
++    defaultProvider
++  }
+   DropdownMenuPopup(
+     expanded = props.expanded,
+     onDismissRequest = onDismissRequest,
+     modifier = ModifierRegistry.applyModifiers(props.modifiers, appContext, composableScope, globalEventDispatcher),
+-    popupPositionProvider = MenuDefaults.rememberDropdownMenuPopupPositionProvider(
+-      props.anchorPosition.toComposeAnchorPosition()
+-    ),
++    popupPositionProvider = positionProvider,
+     properties = PopupProperties(
+       focusable = props.properties.focusable,
+       dismissOnBackPress = props.properties.dismissOnBackPress,
+@@ -30,3 +53,37 @@ fun FunctionalComposableScope.DropdownMenuPopupContent(
+     Children(UIComposableScope(columnScope = this))
+   }
+ }
++
++/**
++ * Material's provider keeps a menu 48dp from the window's edges, measured
++ * against the visible display frame (which leaves out the system bars). For an
++ * anchor near the bottom (a floating bottom toolbar), opening above therefore
++ * never fits, and the menu falls back to sitting 48dp above the navigation bar,
++ * far from its anchor. Opening above an anchor can't run off the bottom, so
++ * only the top edge needs checking: place the menu `gap` above the anchor when
++ * it fits, else use Material's placement. Horizontal placement is Material's.
++ */
++private class AboveAnchorPositionProvider(
++  private val fallback: DropdownMenuPopupPositionProvider,
++  private val gap: Int,
++  private val topMargin: Int,
++) : DropdownMenuPopupPositionProvider {
++  // Where the open/close animation scales from: the bottom edge, nearest the
++  // anchor, when placed above it; otherwise whatever Material's placement uses.
++  private var placedAbove by mutableStateOf(false)
++
++  override val transformOrigin: TransformOrigin
++    get() = if (placedAbove) TransformOrigin(fallback.transformOrigin.pivotFractionX, 1f) else fallback.transformOrigin
++
++  override fun calculatePosition(
++    anchorBounds: IntRect,
++    windowSize: IntSize,
++    layoutDirection: LayoutDirection,
++    popupContentSize: IntSize,
++  ): IntOffset {
++    val default = fallback.calculatePosition(anchorBounds, windowSize, layoutDirection, popupContentSize)
++    val y = anchorBounds.top - gap - popupContentSize.height
++    placedAbove = y >= topMargin
++    return if (placedAbove) IntOffset(default.x, y) else default
++  }
++}

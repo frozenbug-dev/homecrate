@@ -81,6 +81,13 @@
         "react-native-worklets",
         "react-native-gesture-handler"
       ]
+    },
+    "autolinking": {
+      "android": {
+        "buildFromSource": [
+          "expo-ui"
+        ]
+      }
     }
   }
 }

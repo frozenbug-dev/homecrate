@@ -43,7 +43,14 @@ function MaterialToolbarMenu({ label, icon, tint, groups }: ToolbarMenuProps) {
           <Icon source={trigger} size={24} tint={tint ?? theme.colors.text} contentDescription={label} />
         ) : null}
       </IconButton>
-      <DropdownMenuPopup expanded={expanded} onDismissRequest={() => setExpanded(false)}>
+      <DropdownMenuPopup
+        expanded={expanded}
+        onDismissRequest={() => setExpanded(false)}
+        // The toolbar sits at the bottom. Asked to open below (the default),
+        // Compose finds no room and pushes the menu up by its window margin,
+        // leaving a gap above the toolbar; above puts it on the button.
+        anchorPosition="above"
+      >
         {groups.map((items, g) => (
           <Fragment key={g}>
             {g > 0 ? <Spacer modifiers={[height(GROUP_GAP)]} /> : null}

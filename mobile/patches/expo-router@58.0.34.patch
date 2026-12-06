@@ -14,3 +14,22 @@ index 65358d6b13970387c5c637d534482411b86f97a4..445876691894cbd00c72e03295a0c388
          }
          if (item.type === 'button' || item.type === 'menu') {
              if (item.type === 'menu' && item.menu == null) {
+diff --git a/build/toolbar/native.android.js b/build/toolbar/native.android.js
+index b1d6fbf0437d6dc23e32782c24069d5627a0e961..47b9b1a4fb083e4cc877f1360e235284e9c1a02d 100644
+--- a/build/toolbar/native.android.js
++++ b/build/toolbar/native.android.js
+@@ -90,7 +90,13 @@ const styles = _reactnative().StyleSheet.create({
+     },
+     host: {
+         width: '100%',
+-        paddingHorizontal: 24
++        paddingHorizontal: 24,
++        // Gesture Handler hit-tests the view tree itself and treats views
++        // without a background as see-through, so taps on the Compose toolbar
++        // also reached Gesture Handler touchables underneath. A (practically
++        // invisible) background makes the host a touch target that blocks them.
++        // Fully transparent sets no drawable, so it has to be non-zero.
++        backgroundColor: '#00000001'
+     }
+ });
+ 
