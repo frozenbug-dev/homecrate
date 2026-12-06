@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { View, useWindowDimensions } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
+import Animated from 'react-native-reanimated'
 import { StyleSheet } from 'react-native-unistyles'
 
 import type { Attachment } from '@/lib/api/api'
@@ -71,10 +72,10 @@ function PagerPhoto({
   onPress: () => void
 }) {
   // The viewer morphs out of (and back into) this slot.
-  const { ref: slotRef, hidden } = usePhotoSlot('cover', p.id!)
+  const { ref: slotRef, style: slotStyle } = usePhotoSlot('cover', p.id!)
   return (
     <PressableFeedback onPress={onPress} accessibilityRole="imagebutton" accessibilityLabel={label}>
-      <View ref={slotRef} collapsable={false} style={{ opacity: hidden ? 0 : 1 }}>
+      <Animated.View ref={slotRef} collapsable={false} style={slotStyle}>
         <Image
           source={attachmentSource(session, entityId, p.id!)}
           placeholder={p.thumbnail?.id ? attachmentSource(session, entityId, p.thumbnail.id) : undefined}
@@ -84,7 +85,7 @@ function PagerPhoto({
           transition={150}
           onLoad={(size) => rememberAspect(p.id!, size.width, size.height)}
         />
-      </View>
+      </Animated.View>
     </PressableFeedback>
   )
 }

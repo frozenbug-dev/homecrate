@@ -38,6 +38,7 @@ import {
   FocusIndicator,
   LensPicker,
   useBackCamera,
+  onCameraError,
   useCameraControls,
 } from '@/components/camera-controls'
 import { Icon, type IconName } from '@/components/icon'
@@ -217,7 +218,7 @@ export default function CaptureScreen() {
                 // frame rather than letterboxing; iOS matches the photo exactly.
                 resizeMode={Platform.OS === 'ios' ? 'contain' : 'cover'}
                 isActive
-                onError={(e) => console.warn('camera error', e)}
+                onError={onCameraError}
                 onSessionConfigSelected={(c) =>
                   __DEV__ &&
                   console.log('camera session', {
@@ -440,7 +441,7 @@ function ShotPreview({
     pagerVisible.set(0)
     reveal.set(withTiming(0, CLOSE_FADE))
     progress.set(
-      withSpring(1, CLOSE, (finished) => {
+      withTiming(1, CLOSE, (finished) => {
         if (finished) scheduleOnRN(onClose)
       }),
     )

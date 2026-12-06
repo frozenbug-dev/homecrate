@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics'
 import { type RefObject, useEffect, useMemo, useState } from 'react'
-import { type StyleProp, Text, View, type ViewStyle } from 'react-native'
+import { Platform, type StyleProp, Text, View, type ViewStyle } from 'react-native'
 import { usePinchGesture, useSimultaneousGestures, useTapGesture } from 'react-native-gesture-handler'
 import Animated, {
   cancelAnimation,
@@ -37,6 +37,17 @@ const FOCUS_SIZE = 76
 /** Camera yellow, for the active lens and the focus box. */
 export const CAMERA_ACCENT = '#ffd60a'
 
+/**
+ * `onError` for a `<Camera>`. VisionCamera applies the zoom as soon as the
+ * camera is created, before its session runs, and Android rejects that with
+ * "Camera is not active"; the next zoom change applies normally, so that one
+ * is noise. Anything else is worth a warning.
+ */
+export function onCameraError(error: Error) {
+  if (error.message.includes('Camera is not active')) return
+  console.warn('camera error', error)
+}
+
 const formatZoom = (x: number) => `${x.toFixed(1).replace(/\.0$/, '').replace(/^0/, '')}×`
 
 /**
@@ -62,11 +73,35 @@ function lensesFor(device: CameraDevice | undefined): {
   mainZoom: number
 } {
   if (!device) return { lenses: [], mainZoom: 1 }
+  if (Platform.OS === 'android' && !device.zoomLensSwitchFactors.length) return androidZoomStops(device)
   const hasUltraWide = device.physicalDevices.some((d) => d.type === 'ultra-wide-angle')
   const switches = device.zoomLensSwitchFactors
   const mainZoom = hasUltraWide && switches.length ? switches[0] : device.minZoom
   const factors = [device.minZoom, ...switches].filter((z, i, all) => all.indexOf(z) === i)
   const lenses = factors.map((zoom) => ({ zoom, label: formatZoom(zoom / mainZoom) }))
+  return { lenses: lenses.length > 1 ? lenses : [], mainZoom }
+}
+
+/**
+ * Android: VisionCamera reports no lens switch points (its CameraX version
+ * returns none), but the back camera is one logical camera whose zoom ratio
+ * runs across all lenses (ultra-wide below 1×, telephoto above), switching
+ * on its own. Offer fixed stops like the system camera: the widest zoom when
+ * there's an ultra-wide, 1× and 2×, and 5× when there's a longer lens.
+ * Focal lengths can't give the telephoto's real factor (the sensors differ
+ * in size), so the stops are zoom levels, not exact lenses.
+ */
+function androidZoomStops(device: CameraDevice): { lenses: Lens[]; mainZoom: number } {
+  const mainZoom = 1
+  const focal = device.focalLength ?? 0
+  const hasLongerLens = !!focal && device.physicalDevices.some((d) => (d.focalLength ?? 0) > focal * 1.5)
+  const stops = [
+    ...(device.minZoom < 0.95 ? [device.minZoom] : []),
+    1,
+    ...(device.maxZoom >= 2 ? [2] : []),
+    ...(hasLongerLens && device.maxZoom >= 5 ? [5] : []),
+  ]
+  const lenses = stops.map((zoom) => ({ zoom, label: formatZoom(zoom / mainZoom) }))
   return { lenses: lenses.length > 1 ? lenses : [], mainZoom }
 }
 
@@ -175,7 +210,7 @@ export function useCameraControls(device: CameraDevice | undefined, camera: RefO
 
 type CameraControls = ReturnType<typeof useCameraControls>
 
-/** The 0.5× / 1× / 3× pill. Renders nothing on single-lens cameras. */
+/** The 0.5× / 1× / 3× pill. Renders nothing when there's only one stop. */
 export function LensPicker({ controls, style }: { controls: CameraControls; style?: StyleProp<ViewStyle> }) {
   const { lenses, activeLens, zoomTarget, mainZoom, selectLens } = controls
   if (!lenses.length) return null

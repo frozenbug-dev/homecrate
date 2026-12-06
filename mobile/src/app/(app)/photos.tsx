@@ -35,6 +35,7 @@ import {
   measureSlot,
   photoAspect,
   setHiddenSlot,
+  showSlots,
   SNAP_BACK,
   type PhotoSource,
   type SlotRect,
@@ -117,10 +118,6 @@ export default function PhotosScreen() {
   }
 
   const close = () => router.back()
-  const finishClose = () => {
-    setHiddenSlot(null)
-    router.back()
-  }
   const land = () => {
     setLanded(true)
     setOpening(null)
@@ -209,8 +206,13 @@ export default function PhotosScreen() {
     flying.value = 1
     pagerVisible.value = 0
     reveal.value = withTiming(0, CLOSE_FADE)
-    progress.value = withSpring(1, CLOSE, (finished) => {
-      if (finished) scheduleOnRN(finishClose)
+    progress.value = withTiming(1, CLOSE, (finished) => {
+      if (!finished) return
+      // Swap back to the real photo in this same frame: the viewer is now fully
+      // transparent, so its removal (a few frames later) can't be seen.
+      showSlots()
+      flying.value = 0
+      scheduleOnRN(close)
     })
   }
 
