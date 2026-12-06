@@ -1,0 +1,21 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.predictiveback'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.predictiveback"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // React Native's ReactActivity and AndroidX's OnBackPressedCallback.
+  implementation 'com.facebook.react:react-native:+'
+  implementation 'androidx.appcompat:appcompat:1.7.1'
+}

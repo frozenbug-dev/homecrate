@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import * as Haptics from 'expo-haptics'
 import { useRouter } from 'expo-router'
-import { Alert, ScrollView, Text, View } from 'react-native'
+import { Alert, Text, View } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { ActionButton } from '@/components/action-button'

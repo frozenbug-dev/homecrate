@@ -1,3 +1,4 @@
+import { ScrollView } from 'react-native-gesture-handler'
 import { FlashList } from '@shopify/flash-list'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
@@ -104,6 +105,7 @@ export function EntityList({
 
   return (
     <AnimatedFlashList
+      renderScrollComponent={ScrollView}
       data={items}
       keyExtractor={(item) => item.id!}
       contentInsetAdjustmentBehavior={edgeToEdge ? 'never' : 'automatic'}
@@ -125,6 +127,7 @@ export function EntityList({
       refreshControl={<RefreshControl {...pull} progressViewOffset={edgeToEdge ? refreshOffset : undefined} />}
       renderItem={({ item }) => (
         <SwipeableRow
+          id={item.id}
           leading={{
             label: 'Move',
             icon: { ios: 'arrow.right.square', android: 'drive_file_move' },
@@ -142,8 +145,9 @@ export function EntityList({
             label: 'Delete',
             icon: { ios: 'trash', android: 'delete' },
             color: theme.colors.danger,
+            // Keeps the row swiped open until the list no longer has the item.
             onPress: async () => {
-              if (await confirmDelete(`“${item.name}”`)) remove.mutate(item.id!)
+              if (await confirmDelete(`“${item.name}”`)) await remove.mutateAsync(item.id!).catch(() => {})
             },
           }}
         >

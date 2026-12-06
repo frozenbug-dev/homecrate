@@ -1,4 +1,5 @@
-import { Platform, Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native'
+import { Platform, type StyleProp, type ViewStyle } from 'react-native'
+import { Touchable, type TouchableProps } from 'react-native-gesture-handler'
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -6,11 +7,15 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated'
-import { useUnistyles } from 'react-native-unistyles'
+import { useUnistyles, withUnistyles } from 'react-native-unistyles'
 
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
+// Gesture Handler's Touchable is recognized by the native gesture system, so a
+// scroll that starts on it cancels the press instead of flashing feedback.
+// It renders its own native button, which Unistyles doesn't swap: withUnistyles
+// re-renders it when theme-dependent styles change.
+const AnimatedTouchable = Animated.createAnimatedComponent(withUnistyles(Touchable))
 
-interface PressableFeedbackProps extends Omit<PressableProps, 'style'> {
+interface PressableFeedbackProps extends Omit<TouchableProps, 'style'> {
   style?: StyleProp<ViewStyle>
   /**
    * iOS feedback: `highlight` dims (list rows), `scale` shrinks slightly (cards, buttons).
@@ -26,6 +31,7 @@ export function PressableFeedback({
   style,
   feedback = 'highlight',
   borderless = false,
+  accessible = true,
   onPressIn,
   onPressOut,
   ...props
@@ -41,9 +47,13 @@ export function PressableFeedback({
   })
 
   return (
-    <AnimatedPressable
+    <AnimatedTouchable
       {...props}
-      android_ripple={{ color: theme.colors.ripple, borderless, foreground: true }}
+      accessible={accessible}
+      androidRipple={{ color: theme.colors.ripple, borderless, foreground: true }}
+      // A quick tap inside a scroll view is reported late; hold press-out so
+      // the press-in animation still plays.
+      immediatePressOut={false}
       onPressIn={(e) => {
         pressed.value = reducedMotion ? 1 : withTiming(1, { duration: 80 })
         onPressIn?.(e)

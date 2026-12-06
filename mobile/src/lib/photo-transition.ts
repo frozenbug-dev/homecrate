@@ -1,6 +1,6 @@
-import { useEffect, useRef, useSyncExternalStore, type ComponentRef, type RefObject } from 'react'
+import { useEffect, useRef, type ComponentRef, type RefObject } from 'react'
 import { Dimensions, type View } from 'react-native'
-import { Easing, Extrapolation, interpolate } from 'react-native-reanimated'
+import { Easing, Extrapolation, interpolate, makeMutable, useAnimatedStyle } from 'react-native-reanimated'
 
 /**
  * Shared state for the photo viewer's open/close morph: where each photo sits
@@ -23,22 +23,20 @@ type SlotRef = RefObject<ComponentRef<typeof View> | null>
 
 const slots = new Map<string, { ref: SlotRef; radius: number }>()
 const aspects = new Map<string, number>()
-const listeners = new Set<() => void>()
-let hidden: string | null = null
+/**
+ * The hidden slot's key. A shared value, not React state, so the viewer can
+ * show the real photo again on the UI thread in the same frame its flying copy
+ * lands, without waiting for a re-render or for the viewer to be removed.
+ */
+const hiddenSlot = makeMutable<string | null>(null)
 
 const slotKey = (source: PhotoSource, id: string) => `${source}:${id}`
 
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  return () => {
-    listeners.delete(listener)
-  }
-}
-
 /**
- * Registers a view as the on-screen slot of a photo. Put the returned ref on
- * a plain View around the image, and hide it (opacity 0) while `hidden`, so
- * the photo looks like it left its place rather than being copied.
+ * Registers a view as the on-screen slot of a photo. Put the returned ref and
+ * style on an `Animated.View` around the image: the style hides it while its
+ * photo is out in the viewer, so the photo looks like it left its place rather
+ * than being copied.
  */
 export function usePhotoSlot(source: PhotoSource, id: string, radius = 0) {
   const ref: SlotRef = useRef(null)
@@ -51,8 +49,8 @@ export function usePhotoSlot(source: PhotoSource, id: string, radius = 0) {
     }
   }, [key, radius])
 
-  const isHidden = useSyncExternalStore(subscribe, () => hidden === key)
-  return { ref, hidden: isHidden }
+  const style = useAnimatedStyle(() => ({ opacity: hiddenSlot.value === key ? 0 : 1 }))
+  return { ref, style }
 }
 
 /** The slot's current position in the window, or null when it isn't on screen. */
@@ -72,10 +70,13 @@ export function measureSlot(source: PhotoSource, id: string): Promise<SlotRect |
 
 /** Hides one slot (the photo currently "out" in the viewer), or none. */
 export function setHiddenSlot(source: PhotoSource | null, id?: string) {
-  const next = source && id ? slotKey(source, id) : null
-  if (next === hidden) return
-  hidden = next
-  listeners.forEach((l) => l())
+  hiddenSlot.value = source && id ? slotKey(source, id) : null
+}
+
+/** Shows every slot again, from the UI thread (in the frame the viewer's photo lands). */
+export function showSlots() {
+  'worklet'
+  hiddenSlot.value = null
 }
 
 /** Records a photo's aspect ratio from an image's onLoad (thumbnails keep it too). */
@@ -92,7 +93,13 @@ export function photoAspect(id: string) {
 /** Drag this far, or flick down this fast, to close. */
 export const DISMISS_DISTANCE = 120
 export const DISMISS_VELOCITY = 900
-export const CLOSE = { duration: 380, dampingRatio: 0.9 }
+/**
+ * The flight back into the slot. A timing (decelerating), not a spring: a
+ * duration-based spring runs ~1.5× its duration while settling invisibly, so
+ * its end callback (which removes the viewer) came long after the photo had
+ * visibly landed, leaving it drawn over the header for a moment.
+ */
+export const CLOSE = { duration: 340, easing: Easing.bezier(0.2, 0, 0, 1) }
 export const CLOSE_FADE = { duration: 260, easing: Easing.out(Easing.cubic) }
 export const SNAP_BACK = { damping: 20, stiffness: 220 }
 export const FADE = { duration: 200 }

@@ -1,14 +1,7 @@
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  BackHandler,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-  useWindowDimensions,
-  type TextInputInstance,
-} from 'react-native'
+import { Text, TextInput, View, useWindowDimensions, type TextInputInstance } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 import { KeyboardController } from 'react-native-keyboard-controller'
 import Animated, {
   Easing,
@@ -31,6 +24,7 @@ import { FilterChips } from '@/components/filter-chips'
 import { Icon, icons, type IconName } from '@/components/icon'
 import { PressableFeedback } from '@/components/pressable-feedback'
 import { SearchResults, type SearchScope } from '@/components/search-results'
+import { addBackListener } from '@/lib/predictive-back'
 import { recentSearches, useRecentSearches } from '@/lib/recent-searches'
 import { getSearchOrigin } from '@/lib/search-transition'
 import { useDebounced } from '@/lib/use-debounced'
@@ -120,7 +114,7 @@ export default function FindScreen() {
   // System back runs the closing animation too (the keyboard takes the first press).
   useFocusEffect(
     useCallback(() => {
-      const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      const sub = addBackListener(() => {
         close()
         return true
       })

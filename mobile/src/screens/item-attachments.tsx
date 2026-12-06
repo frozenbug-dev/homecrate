@@ -1,7 +1,9 @@
 import * as DocumentPicker from 'expo-document-picker'
 import { useRouter } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
-import { ActivityIndicator, Alert, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, Alert, Text, View } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
+import Animated from 'react-native-reanimated'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { Icon, icons } from '@/components/icon'
@@ -161,7 +163,7 @@ function StripThumb({
 }) {
   const { theme } = useUnistyles()
   // The viewer morphs out of (and back into) this slot.
-  const { ref: slotRef, hidden } = usePhotoSlot('strip', p.id!, theme.radius.md)
+  const { ref: slotRef, style: slotStyle } = usePhotoSlot('strip', p.id!, theme.radius.md)
   return (
     <PressableFeedback
       feedback="scale"
@@ -170,7 +172,7 @@ function StripThumb({
       accessibilityRole="button"
       accessibilityLabel={label}
     >
-      <View ref={slotRef} collapsable={false} style={{ opacity: hidden ? 0 : 1 }}>
+      <Animated.View ref={slotRef} collapsable={false} style={slotStyle}>
         <Image
           source={attachmentSource(session, entityId, p.thumbnail?.id ?? p.id!)}
           style={styles.thumbImage}
@@ -178,7 +180,7 @@ function StripThumb({
           recyclingKey={p.id}
           onLoad={(size) => rememberAspect(p.id!, size.width, size.height)}
         />
-      </View>
+      </Animated.View>
       {p.primary ? (
         <View style={styles.cover}>
           <Icon name={{ ios: 'star.fill', android: 'star' }} size={10} color="#ffffff" />

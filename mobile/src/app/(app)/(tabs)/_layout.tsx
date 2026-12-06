@@ -9,6 +9,8 @@ export default function TabsLayout() {
     <NativeTabs
       backgroundColor={theme.colors.background}
       indicatorColor={theme.colors.primarySoft}
+      // Android's default press ripple is near-white in dark mode and hides the icon.
+      rippleColor={theme.colors.ripple}
       iconColor={{ default: theme.colors.textMuted, selected: theme.colors.primary }}
       labelStyle={{ default: { color: theme.colors.textMuted }, selected: { color: theme.colors.text } }}
     >

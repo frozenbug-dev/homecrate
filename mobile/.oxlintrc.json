@@ -31,6 +31,33 @@
     "unicode-bom": "warn",
     "no-unused-expressions": ["warn", { "allowShortCircuit": true, "enforceForJSX": true }],
     "no-unused-vars": ["warn", { "vars": "all", "args": "none", "ignoreRestSiblings": true, "caughtErrors": "all" }],
+    // Presses and scrolls go through Gesture Handler, so a scroll that starts on a
+    // touchable cancels it instead of flashing its pressed state.
+    // Note: an override that sets this rule replaces it; repeat these paths there.
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react-native",
+            "importNames": [
+              "Pressable",
+              "TouchableOpacity",
+              "TouchableHighlight",
+              "TouchableWithoutFeedback",
+              "ScrollView",
+              "FlatList"
+            ],
+            "message": "Use PressableFeedback (or Touchable), ScrollView and FlatList from react-native-gesture-handler."
+          },
+          {
+            "name": "react-native",
+            "importNames": ["BackHandler"],
+            "message": "Use addBackListener from @/lib/predictive-back: a raw BackHandler listener is skipped at the root on Android, where the system takes back."
+          }
+        ]
+      }
+    ],
 
     "typescript/array-type": ["warn", { "default": "array" }],
     "typescript/no-empty-object-type": "warn",

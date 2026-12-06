@@ -1,3 +1,4 @@
+import { ScrollView } from 'react-native-gesture-handler'
 import { FlashList } from '@shopify/flash-list'
 import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
@@ -39,6 +40,7 @@ export default function TagsScreen() {
   return (
     <TabScreen>
       <FlashList
+        renderScrollComponent={ScrollView}
         data={rows}
         keyExtractor={(t) => t.id!}
         contentInsetAdjustmentBehavior="automatic"

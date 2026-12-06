@@ -1,4 +1,5 @@
 import { FlashList, type FlashListProps } from '@shopify/flash-list'
+import { ScrollView } from 'react-native-gesture-handler'
 import type { ReactNode } from 'react'
 import { ActivityIndicator, Text, View, type AccessibilityRole, type AccessibilityState } from 'react-native'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
@@ -10,7 +11,14 @@ import { PressableFeedback } from './pressable-feedback'
 export function PickerList<T>({ loading, ...props }: FlashListProps<T> & { loading: boolean }) {
   const { theme } = useUnistyles()
   if (loading) return <ActivityIndicator style={styles.loading} color={theme.colors.textMuted} />
-  return <FlashList keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" {...props} />
+  return (
+    <FlashList
+      renderScrollComponent={ScrollView}
+      keyboardDismissMode="interactive"
+      keyboardShouldPersistTaps="handled"
+      {...props}
+    />
+  )
 }
 
 interface PickerRowProps {

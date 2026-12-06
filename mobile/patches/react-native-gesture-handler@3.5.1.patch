@@ -1,0 +1,26 @@
+diff --git a/android/src/main/java/com/swmansion/gesturehandler/react/RNGestureHandlerButtonViewManager.kt b/android/src/main/java/com/swmansion/gesturehandler/react/RNGestureHandlerButtonViewManager.kt
+index a042563fdcae4214807d37d0ec6c552215c4933c..eb73759f645812536c905b2219277b4a40aa9a16 100644
+--- a/android/src/main/java/com/swmansion/gesturehandler/react/RNGestureHandlerButtonViewManager.kt
++++ b/android/src/main/java/com/swmansion/gesturehandler/react/RNGestureHandlerButtonViewManager.kt
+@@ -1411,6 +1411,21 @@ class RNGestureHandlerButtonViewManager :
+       }
+     }
+ 
++    // Patched (Homecrate): the foreground ripple (`foreground: true`) used a
++    // rectangular mask and wasn't clipped, so rounded buttons got square
++    // ripples. Clip it to the resolved border-radius shape, like the
++    // background ripple in `dispatchDraw`. Borderless ripples stay unclipped.
++    override fun onDrawForeground(canvas: Canvas) {
++      if (useBorderlessDrawable || foreground == null) {
++        super.onDrawForeground(canvas)
++        return
++      }
++      canvas.save()
++      BackgroundStyleApplicator.clipToPaddingBox(this, canvas)
++      super.onDrawForeground(canvas)
++      canvas.restore()
++    }
++
+     override fun verifyDrawable(who: Drawable): Boolean =
+       super.verifyDrawable(who) || who == underlayDrawable || who == selectableDrawable
+ 

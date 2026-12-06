@@ -1,7 +1,8 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { useState } from 'react'
-import { ActivityIndicator, RefreshControl, ScrollView, Text, View, useWindowDimensions } from 'react-native'
+import { ActivityIndicator, RefreshControl, Text, View, useWindowDimensions } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 import { StyleSheet, useUnistyles } from 'react-native-unistyles'
 
 import { ActionButton } from '@/components/action-button'
@@ -25,7 +26,7 @@ import {
   type EntityPatch,
 } from '@/lib/api/mutations'
 import { useSheets } from '@/lib/use-sheets'
-import type { Entity } from '@/lib/api/api'
+import type { Entity, EntityPath } from '@/lib/api/api'
 import { entityPathQuery, entityQuery, groupQuery, maintenanceQuery, seedEntityFromList } from '@/lib/api/queries'
 import { splitAttachments } from '@/lib/attachments'
 import { useSession } from '@/lib/auth/session'
@@ -36,6 +37,12 @@ import { usePullToRefresh } from '@/lib/use-pull-to-refresh'
 import { formatDate, formatPrice, parseDate } from '@/lib/format'
 
 import { ItemAttachments } from './item-attachments'
+
+function parentPath(entity: Entity | undefined): EntityPath[] | undefined {
+  const parent = entity?.parent
+  if (!entity || !parent?.id) return undefined
+  return [{ id: parent.id, name: parent.name, type: parent.entityType?.isLocation === false ? 'item' : 'location' }]
+}
 
 export default function ItemDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>()
@@ -48,7 +55,12 @@ export default function ItemDetailScreen() {
     ...entityQuery(api, id),
     placeholderData: () => seedEntityFromList(qc, id),
   })
-  const path = useQuery(entityPathQuery(api, id))
+  const path = useQuery({
+    ...entityPathQuery(api, id),
+    // The item (or its list row) already knows its parent: show that until the
+    // full path arrives, so the breadcrumb and place chip don't pop in.
+    placeholderData: () => parentPath(item.data),
+  })
   const currency = useQuery(groupQuery(api)).data?.currency
   const patch = usePatchEntity(id)
   const remove = useDeleteEntity()
