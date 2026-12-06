@@ -1,0 +1,64 @@
+name: Mobile
+
+# Checks for the Expo app in `mobile/`. A workflow of its own (not a job in
+# "Pull Request CI"), so mobile PRs don't run the backend and frontend suites
+# and theirs don't run these.
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'mobile/**'
+      # The API spec the app's types are generated from: a backend change
+      # that breaks the app should fail its PR.
+      - 'backend/app/api/static/docs/openapi-3.json'
+      - '.github/workflows/mobile.yaml'
+
+concurrency:
+  group: mobile-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Mobile checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Checkout
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+
+      # pnpm's version comes from `packageManager` in the root package.json.
+      - uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061
+
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f
+        with:
+          node-version: lts/*
+          cache: pnpm
+          cache-dependency-path: mobile/pnpm-lock.yaml
+
+      # Also fails if the lockfile is out of date or a patch no longer applies.
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Format
+        run: pnpm fmt:check
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: API types up to date
+        run: |
+          pnpm api:types
+          git diff --exit-code -- src/lib/api/schema.d.ts || {
+            echo "::error file=mobile/src/lib/api/schema.d.ts::Out of date with the backend's OpenAPI spec. Run 'pnpm api:types' in mobile/ and commit the result."
+            exit 1
+          }
