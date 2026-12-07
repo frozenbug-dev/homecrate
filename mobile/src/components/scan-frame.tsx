@@ -154,7 +154,7 @@ export function ScanFrame({ frame }: { frame: ScanFrameState }) {
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Mask frame={frame} breath={breath} reach={Math.max(window.width, window.height) * 2} />
+      <Mask frame={frame} breath={breath} reach={Math.max(window.width, window.height)} />
       <Highlight frame={frame} breath={breath} />
       <Corner frame={frame} breath={breath} corner="tl" />
       <Corner frame={frame} breath={breath} corner="tr" />
@@ -162,6 +162,12 @@ export function ScanFrame({ frame }: { frame: ScanFrameState }) {
       <Corner frame={frame} breath={breath} corner="br" />
     </View>
   )
+}
+
+/** An rgba() alpha: tiny values would otherwise print as `8e-7`, which isn't a valid colour. */
+function alpha(value: number) {
+  'worklet'
+  return value.toFixed(3)
 }
 
 /** The frame as drawn: the idle frame breathes in, a locked one holds still. */
@@ -183,6 +189,11 @@ function cornerShape(frame: ScanFrameState, width: number, height: number) {
   return { arm, radius }
 }
 
+/**
+ * One bracket: a fully bordered rounded square, clipped to one corner. A
+ * border on every side lets Core Animation draw it on iOS; a border on only
+ * two sides is redrawn as a bitmap on the main thread whenever it changes.
+ */
 function Corner({
   frame,
   breath,
@@ -192,9 +203,9 @@ function Corner({
   breath: SharedValue<number>
   corner: 'tl' | 'tr' | 'bl' | 'br'
 }) {
-  const style = useAnimatedStyle(() => {
+  const clip = useAnimatedStyle(() => {
     const r = drawn(frame, breath)
-    const { arm, radius } = cornerShape(frame, r.width, r.height)
+    const { arm } = cornerShape(frame, r.width, r.height)
     const right = corner === 'tr' || corner === 'br'
     const bottom = corner === 'bl' || corner === 'br'
     return {
@@ -202,16 +213,17 @@ function Corner({
       top: bottom ? r.y + r.height - arm : r.y,
       width: arm,
       height: arm,
-      [corner === 'tl'
-        ? 'borderTopLeftRadius'
-        : corner === 'tr'
-          ? 'borderTopRightRadius'
-          : corner === 'bl'
-            ? 'borderBottomLeftRadius'
-            : 'borderBottomRightRadius']: radius,
     }
   })
-  return <Animated.View style={[styles.corner, styles[corner], style]} />
+  const ring = useAnimatedStyle(() => {
+    const r = drawn(frame, breath)
+    return { borderRadius: cornerShape(frame, r.width, r.height).radius }
+  })
+  return (
+    <Animated.View style={[styles.cornerClip, clip]}>
+      <Animated.View style={[styles.ring, styles[corner], ring]} />
+    </Animated.View>
+  )
 }
 
 function Highlight({ frame, breath }: { frame: ScanFrameState; breath: SharedValue<number> }) {
@@ -225,7 +237,7 @@ function Highlight({ frame, breath }: { frame: ScanFrameState; breath: SharedVal
       borderRadius: cornerShape(frame, r.width, r.height).radius,
       // Fade by colour, not `opacity`: an animated opacity that starts at 0 never
       // showed these plain views on Android.
-      backgroundColor: `rgba(255, 255, 255, ${HIGHLIGHT_ALPHA * frame.locked.value})`,
+      backgroundColor: `rgba(255, 255, 255, ${alpha(HIGHLIGHT_ALPHA * frame.locked.value)})`,
     }
   })
   return <Animated.View style={[styles.highlight, style]} />
@@ -236,6 +248,8 @@ function Highlight({ frame, breath }: { frame: ScanFrameState; breath: SharedVal
  * rounded corners. It's a border, `reach` wide, around the frame: a border's
  * inner corners are rounded by the outer radius minus its width, so an outer
  * radius of (frame radius + reach) gives the hole exactly the frame's radius.
+ * It clips (`overflow: 'hidden'`) so iOS draws the border with Core Animation
+ * instead of redrawing a screen-sized bitmap on every frame.
  */
 function Mask({ frame, breath, reach }: { frame: ScanFrameState; breath: SharedValue<number>; reach: number }) {
   const style = useAnimatedStyle(() => {
@@ -247,25 +261,35 @@ function Mask({ frame, breath, reach }: { frame: ScanFrameState; breath: SharedV
       height: r.height + reach * 2,
       borderRadius: cornerShape(frame, r.width, r.height).radius + reach,
       borderWidth: reach,
-      borderColor: `rgba(0, 0, 0, ${DIM_ALPHA * frame.locked.value})`,
+      borderColor: `rgba(0, 0, 0, ${alpha(DIM_ALPHA * frame.locked.value)})`,
     }
   })
   return <Animated.View style={[styles.mask, style]} />
 }
 
 const styles = StyleSheet.create({
-  corner: {
+  cornerClip: {
     position: 'absolute',
-    borderColor: '#ffffff',
+    overflow: 'hidden',
   },
-  tl: { borderTopWidth: STROKE, borderLeftWidth: STROKE },
-  tr: { borderTopWidth: STROKE, borderRightWidth: STROKE },
-  bl: { borderBottomWidth: STROKE, borderLeftWidth: STROKE },
-  br: { borderBottomWidth: STROKE, borderRightWidth: STROKE },
+  /** Bigger than any arm, so only the one corner shows through the clip. */
+  ring: {
+    position: 'absolute',
+    width: IDLE_ARM * 2,
+    height: IDLE_ARM * 2,
+    borderWidth: STROKE,
+    borderColor: '#ffffff',
+    overflow: 'hidden',
+  },
+  tl: { left: 0, top: 0 },
+  tr: { right: 0, top: 0 },
+  bl: { left: 0, bottom: 0 },
+  br: { right: 0, bottom: 0 },
   highlight: {
     position: 'absolute',
   },
   mask: {
     position: 'absolute',
+    overflow: 'hidden',
   },
 })
