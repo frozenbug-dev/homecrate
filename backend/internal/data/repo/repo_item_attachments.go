@@ -572,77 +572,92 @@ func (r *AttachmentRepo) Delete(ctx context.Context, gid uuid.UUID, id uuid.UUID
 		return r.db.Attachment.DeleteOneID(id).Exec(ctx)
 	}
 
-	all, err := r.db.Attachment.Query().Where(attachment.Path(doc.Path)).All(ctx)
+	if err := r.deleteThumbnail(ctx, gid, doc); err != nil {
+		return err
+	}
+
+	// A duplicated entity's attachments share the original's files, so only
+	// delete the file once no other attachment uses it.
+	users, err := r.db.Attachment.Query().Where(attachment.Path(doc.Path)).Count(ctx)
 	if err != nil {
 		return err
 	}
-	// If this is the last attachment for this path, delete the file
-	if len(all) == 1 {
-		// Only follow the thumbnail edge to a row whose blob lives under this
-		// group's prefix. The attachment_thumbnail FK is id-only, so a row
-		// that was linked to another group's thumbnail (e.g. via a crafted
-		// import) must not be able to delete that group's blob or row.
-		thumb, err := doc.QueryThumbnail().
-			Where(attachment.PathHasPrefix(gid.String() + "/")).
-			First(ctx)
-		if err != nil && !ent.IsNotFound(err) {
-			log.Err(err).Msg("failed to query thumbnail for attachment")
-			return err
-		}
-		if thumb != nil {
-			// If any other attachment row still points at this thumbnail,
-			// just unlink ours and leave the shared row and blob alone.
-			others, err := r.db.Attachment.Query().
-				Where(
-					attachment.IDNEQ(doc.ID),
-					func(s *entsql.Selector) {
-						s.Where(entsql.EQ(s.C(attachment.ThumbnailColumn), thumb.ID))
-					},
-				).
-				Count(ctx)
-			if err != nil {
-				return err
-			}
-			if others > 0 {
-				_ = doc.Update().SetNillableThumbnailID(nil).SaveX(ctx)
-				thumb = nil
-			}
-		}
-		if thumb != nil {
-			thumbBucket, err := blob.OpenBucket(ctx, r.GetConnString())
-			if err != nil {
-				log.Err(err).Msg("failed to open bucket for thumbnail deletion")
-				return err
-			}
-			err = thumbBucket.Delete(ctx, r.fullPath(thumb.Path))
-			if err != nil {
-				return err
-			}
-			_ = doc.Update().SetNillableThumbnailID(nil).SaveX(ctx)
-			_ = thumb.Update().SetNillableThumbnailID(nil).SaveX(ctx)
-			err = r.db.Attachment.DeleteOneID(thumb.ID).Exec(ctx)
-			if err != nil {
-				return err
-			}
-		}
-		bucket, err := blob.OpenBucket(ctx, r.GetConnString())
-		if err != nil {
-			log.Err(err).Msg("failed to open bucket")
-			return err
-		}
-		defer func(bucket *blob.Bucket) {
-			err := bucket.Close()
-			if err != nil {
-				log.Err(err).Msg("failed to close bucket")
-			}
-		}(bucket)
-		err = bucket.Delete(ctx, r.fullPath(doc.Path))
-		if err != nil {
+	if users == 1 {
+		if err := r.deleteBlob(ctx, doc.Path); err != nil {
 			return err
 		}
 	}
 
 	return r.db.Attachment.DeleteOneID(id).Exec(ctx)
+}
+
+// deleteThumbnail removes the thumbnail row of an attachment that is being
+// deleted, and its file unless another thumbnail row still uses it (a
+// duplicated entity's thumbnails share the original's files).
+func (r *AttachmentRepo) deleteThumbnail(ctx context.Context, gid uuid.UUID, doc *ent.Attachment) error {
+	// Only follow the thumbnail edge to a row whose blob lives under this
+	// group's prefix. The attachment_thumbnail FK is id-only, so a row
+	// that was linked to another group's thumbnail (e.g. via a crafted
+	// import) must not be able to delete that group's blob or row.
+	thumb, err := doc.QueryThumbnail().
+		Where(attachment.PathHasPrefix(gid.String() + "/")).
+		First(ctx)
+	if ent.IsNotFound(err) {
+		return nil
+	}
+	if err != nil {
+		log.Err(err).Msg("failed to query thumbnail for attachment")
+		return err
+	}
+
+	// If any other attachment row still points at this thumbnail,
+	// just unlink ours and leave the shared row and blob alone.
+	others, err := r.db.Attachment.Query().
+		Where(
+			attachment.IDNEQ(doc.ID),
+			func(s *entsql.Selector) {
+				s.Where(entsql.EQ(s.C(attachment.ThumbnailColumn), thumb.ID))
+			},
+		).
+		Count(ctx)
+	if err != nil {
+		return err
+	}
+	if others > 0 {
+		return doc.Update().ClearThumbnail().Exec(ctx)
+	}
+
+	fileUsers, err := r.db.Attachment.Query().
+		Where(attachment.Path(thumb.Path), attachment.IDNEQ(thumb.ID)).
+		Count(ctx)
+	if err != nil {
+		return err
+	}
+	if fileUsers == 0 {
+		if err := r.deleteBlob(ctx, thumb.Path); err != nil {
+			return err
+		}
+	}
+
+	if err := doc.Update().ClearThumbnail().Exec(ctx); err != nil {
+		return err
+	}
+	return r.db.Attachment.DeleteOneID(thumb.ID).Exec(ctx)
+}
+
+// deleteBlob deletes an attachment's file from storage.
+func (r *AttachmentRepo) deleteBlob(ctx context.Context, path string) error {
+	bucket, err := blob.OpenBucket(ctx, r.GetConnString())
+	if err != nil {
+		log.Err(err).Msg("failed to open bucket")
+		return err
+	}
+	defer func() {
+		if err := bucket.Close(); err != nil {
+			log.Err(err).Msg("failed to close bucket")
+		}
+	}()
+	return bucket.Delete(ctx, r.fullPath(path))
 }
 
 func (r *AttachmentRepo) Rename(ctx context.Context, gid uuid.UUID, id uuid.UUID, title string) (*ent.Attachment, error) {

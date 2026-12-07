@@ -2855,6 +2855,7 @@ func (r *EntityRepository) Duplicate(ctx context.Context, gid, id uuid.UUID, opt
 		for _, att := range originalEntity.Attachments {
 			originalAttachment, err := tx.Attachment.Query().
 				Where(attachment.ID(att.ID)).
+				WithThumbnail().
 				Only(attCtx)
 			if err != nil {
 				recordSpanError(attSpan, err)
@@ -2862,14 +2863,34 @@ func (r *EntityRepository) Duplicate(ctx context.Context, gid, id uuid.UUID, opt
 				continue
 			}
 
-			_, err = tx.Attachment.Create().
+			create := tx.Attachment.Create().
 				SetEntityID(newEntityID).
 				SetType(originalAttachment.Type).
 				SetTitle(originalAttachment.Title).
 				SetPath(originalAttachment.Path).
 				SetMimeType(originalAttachment.MimeType).
-				SetPrimary(originalAttachment.Primary).
-				Save(attCtx)
+				SetPrimary(originalAttachment.Primary)
+
+			// The copy shares the original's files, so it shares the thumbnail
+			// file too. The thumbnail edge is one-to-one, so the copy needs its
+			// own thumbnail row; without one, photos the browser can't show
+			// directly (such as HEIC) appear broken on the copy.
+			if thumb := originalAttachment.Edges.Thumbnail; thumb != nil {
+				thumbCopy, err := tx.Attachment.Create().
+					SetType(attachment.TypeThumbnail).
+					SetTitle(thumb.Title).
+					SetPath(thumb.Path).
+					SetMimeType(thumb.MimeType).
+					Save(attCtx)
+				if err != nil {
+					recordSpanError(attSpan, err)
+					log.Warn().Err(err).Str("original_attachment_id", att.ID.String()).Msg("failed to copy thumbnail during duplication")
+					continue
+				}
+				create.SetThumbnail(thumbCopy)
+			}
+
+			_, err = create.Save(attCtx)
 			if err != nil {
 				recordSpanError(attSpan, err)
 				log.Warn().Err(err).Str("original_attachment_id", att.ID.String()).Msg("failed to copy attachment during duplication")
