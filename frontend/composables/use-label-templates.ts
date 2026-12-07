@@ -5,6 +5,19 @@ import type {
   LabelmakerSheetLayout,
 } from "~~/lib/api/types/data-contracts";
 
+/** What a label is printed for: an item or a place. */
+export type LabelTarget = "item" | "location";
+
+export interface LabelRenderOptions {
+  format?: "png" | "pdf";
+  pageSize?: string;
+  showCutGuides?: boolean;
+  /** Positions to leave empty at the start of the first sheet */
+  skipLabels?: number;
+  /** Unsaved canvas to render instead of the saved template */
+  canvasData?: string;
+}
+
 export function useLabelTemplates() {
   const api = useUserApi();
 
@@ -129,32 +142,17 @@ export function useLabelTemplateActions() {
     return data;
   }
 
-  async function render(
-    id: string,
-    itemIds: string[],
-    format: string = "png",
-    pageSize: string = "A4",
-    showCutGuides: boolean = false,
-    canvasData?: string
+  /** Renders labels for items or places as one PNG or PDF. */
+  function renderLabels(
+    templateId: string,
+    target: LabelTarget,
+    ids: string[],
+    { format = "png", pageSize = "A4", showCutGuides = false, skipLabels = 0, canvasData = "" }: LabelRenderOptions = {}
   ): Promise<Blob> {
-    return api.labelTemplates.render(id, {
-      itemIds,
-      format,
-      pageSize,
-      showCutGuides,
-      skipLabels: 0,
-      canvasData: canvasData || "",
-    });
-  }
-
-  async function renderLocations(
-    id: string,
-    locationIds: string[],
-    format: string = "png",
-    pageSize: string = "A4",
-    showCutGuides: boolean = false
-  ): Promise<Blob> {
-    return api.labelTemplates.renderLocations(id, { locationIds, format, pageSize, showCutGuides, skipLabels: 0 });
+    const body = { format, pageSize, showCutGuides, skipLabels, canvasData };
+    return target === "location"
+      ? api.labelTemplates.renderLocations(templateId, { ...body, locationIds: ids })
+      : api.labelTemplates.render(templateId, { ...body, itemIds: ids });
   }
 
   function getPreviewUrl(id: string): string {
@@ -166,8 +164,7 @@ export function useLabelTemplateActions() {
     update,
     remove,
     duplicate,
-    render,
-    renderLocations,
+    renderLabels,
     getPreviewUrl,
   };
 }

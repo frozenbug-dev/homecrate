@@ -13,6 +13,7 @@
   } from "@/components/ui/dropdown-menu";
   import { useDialog } from "@/components/ui/dialog-provider";
   import { DialogID } from "@/components/ui/dialog-provider/utils";
+  import { downloadBlob } from "~/lib/download";
 
   const props = withDefaults(
     defineProps<{
@@ -26,10 +27,9 @@
 
   const { t } = useI18n();
   const { openDialog } = useDialog();
-  const { isQuickPrintAvailable, quickPrintItems, quickPrintLocations, defaultTemplateId, labelPrinting } =
-    useQuickPrint();
+  const { isQuickPrintAvailable, quickPrint: sendQuickPrint, defaultTemplateId, labelPrinting } = useQuickPrint();
   const { templates } = useLabelTemplates();
-  const { render, renderLocations } = useLabelTemplateActions();
+  const { renderLabels } = useLabelTemplateActions();
 
   const busy = ref(false);
 
@@ -48,7 +48,7 @@
     }
     busy.value = true;
     try {
-      const ok = props.type === "item" ? await quickPrintItems([props.id]) : await quickPrintLocations([props.id]);
+      const ok = await sendQuickPrint(props.type, [props.id]);
       if (ok) {
         toast.success(t("components.label_template.print_button.sent"));
       } else {
@@ -70,18 +70,8 @@
     }
     busy.value = true;
     try {
-      const blob =
-        props.type === "item"
-          ? await render(defaultTemplateId.value, [props.id])
-          : await renderLocations(defaultTemplateId.value, [props.id]);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `label-${props.id}.png`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      const blob = await renderLabels(defaultTemplateId.value, props.type, [props.id]);
+      downloadBlob(blob, `label-${props.id}.png`);
       toast.success(t("components.label_template.toast.downloaded"));
     } catch {
       toast.error(t("components.label_template.toast.render_failed"));

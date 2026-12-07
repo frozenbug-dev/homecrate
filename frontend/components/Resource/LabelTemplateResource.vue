@@ -6,6 +6,7 @@
   import { useResourceListContext } from "./context";
   import { toast } from "@/components/ui/sonner";
   import { ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu";
+  import { downloadBlob } from "~/lib/download";
 
   /**
    * A label template as a list row: a small rendered preview, name, default
@@ -83,14 +84,7 @@
       sheetLayout: data.sheetLayout ?? null,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${data.name.replace(/[^a-z0-9-_]+/gi, "_").toLowerCase() || "label-template"}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, `${data.name.replace(/[^a-z0-9-_]+/gi, "_").toLowerCase() || "label-template"}.json`);
   }
 </script>
 

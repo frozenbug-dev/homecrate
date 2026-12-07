@@ -134,11 +134,6 @@
   // Selection (ordered: entries print in the order they were picked) and copies
   // ---------------------------------------------------------------------------
   const selectedIds = ref<string[]>([]);
-  const quantities = ref<Record<string, number>>({});
-  const getQuantity = (id: string) => quantities.value[id] ?? 1;
-  const setQuantity = (id: string, qty: number) => {
-    quantities.value[id] = Math.max(1, Math.min(100, Number.isFinite(qty) ? qty : 1));
-  };
 
   /** Everything picked so far, including entries a later search no longer shows. */
   const known = ref(new Map<string, EntitySummary>());
@@ -166,8 +161,6 @@
   const queue = computed(() =>
     selectedIds.value.map(id => ({ id, name: known.value.get(id)?.name ?? "", qty: getQuantity(id) }))
   );
-  const totalLabels = computed(() => selectedIds.value.reduce((sum, id) => sum + getQuantity(id), 0));
-  const expandedIds = computed(() => selectedIds.value.flatMap(id => Array(getQuantity(id)).fill(id) as string[]));
 
   function rowSubtitle(row: EntitySummary) {
     if (kind.value === "items") return row.parent?.name || t("pages.label_templates.batch.no_location");
@@ -261,7 +254,6 @@
   const showCutGuides = ref(false);
   const pageSize = ref<"Letter" | "A4">("A4");
 
-  const { printLabels, printLocationLabels } = useDirectPrint();
   const { labelPrinting } = useServerLabelPrinting();
 
   const DOWNLOAD = "_download";
@@ -269,8 +261,28 @@
   const SERVER = "_server";
   const destination = ref<string>(DOWNLOAD);
 
-  /** One PDF for sheets and for several labels; a single roll label downloads as an image. */
-  const asPdf = computed(() => isSheet.value || totalLabels.value > 1);
+  const {
+    quantities,
+    getQuantity,
+    setQuantity,
+    totalLabels,
+    expandedIds,
+    asPdf,
+    render,
+    download,
+    printInBrowser,
+    sendToPrinter,
+  } = useLabelPrintJob({
+    templateId: selectedTemplateId,
+    target: () => (kind.value === "locations" ? "location" : "item"),
+    ids: selectedIds,
+    isSheet,
+    page: () => ({
+      pageSize: pageSize.value,
+      showCutGuides: showCutGuides.value,
+      skipLabels: isSheet.value ? skipLabels.value : 0,
+    }),
+  });
   const sheetsLabel = computed(() => t("pages.label_templates.batch.sheets", { n: sheetCount.value }));
 
   interface Destination {
@@ -343,19 +355,6 @@
   const previewUrl = ref<string | null>(null);
   const isLoadingPreview = ref(false);
 
-  async function renderBlob(format: "png" | "pdf", ids: string[]): Promise<Blob> {
-    const body = {
-      format,
-      pageSize: pageSize.value,
-      showCutGuides: showCutGuides.value,
-      skipLabels: isSheet.value ? skipLabels.value : 0,
-      canvasData: "",
-    };
-    return kind.value === "locations"
-      ? api.labelTemplates.renderLocations(selectedTemplateId.value, { ...body, locationIds: ids })
-      : api.labelTemplates.render(selectedTemplateId.value, { ...body, itemIds: ids });
-  }
-
   async function updatePreview() {
     if (!selectedTemplateId.value || !previewId.value) {
       if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
@@ -364,7 +363,7 @@
     }
     isLoadingPreview.value = true;
     try {
-      const blob = await renderBlob("png", [previewId.value]);
+      const blob = await render("png", [previewId.value]);
       if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
       previewUrl.value = URL.createObjectURL(blob);
     } catch {
@@ -398,38 +397,18 @@
     return t("pages.label_templates.batch.action_print", { n: totalLabels.value });
   });
 
-  function triggerDownload(blob: Blob, filename: string) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }
-
   async function go() {
     if (!canGo.value) return;
     isWorking.value = true;
     try {
-      const pdf = asPdf.value;
       if (destination.value === DOWNLOAD) {
-        const blob = await renderBlob(pdf ? "pdf" : "png", pdf ? expandedIds.value : selectedIds.value);
-        triggerDownload(blob, `labels-batch-${Date.now()}.${pdf ? "pdf" : "png"}`);
+        await download("labels-batch");
         toast.success(t("components.label_template.toast.downloaded"));
       } else if (destination.value === BROWSER) {
-        const blob = await renderBlob(pdf ? "pdf" : "png", pdf ? expandedIds.value : selectedIds.value);
-        const url = URL.createObjectURL(blob);
-        const w = window.open(url, "_blank");
-        if (w) w.onload = () => w.print();
+        await printInBrowser();
         toast.success(t("components.label_template.toast.printed"));
       } else if (destination.value === SERVER) {
-        const withQty = selectedIds.value.map(id => ({ id, quantity: getQuantity(id) }));
-        const result =
-          kind.value === "locations"
-            ? await printLocationLabels(selectedTemplateId.value, withQty)
-            : await printLabels(selectedTemplateId.value, withQty);
+        const result = await sendToPrinter();
         if (!result?.success) {
           toast.error(result?.message || t("pages.label_templates.batch.direct_print_failed"));
           return;

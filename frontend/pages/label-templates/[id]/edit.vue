@@ -361,7 +361,7 @@
         const ok = await handleSave();
         if (!ok) return;
       }
-      const result = await printLabels(templateId.value, [previewItem.value.id], 1);
+      const result = await printLabels(templateId.value, "item", [previewItem.value.id], 1);
       if (result?.success) {
         toast.success(result.message || t("components.label_template.editor.toast.test_print_sent"));
       } else {

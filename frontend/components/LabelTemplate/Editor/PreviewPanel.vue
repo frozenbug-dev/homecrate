@@ -21,7 +21,7 @@
   }>();
 
   const api = useUserApi();
-  const { render } = useLabelTemplateActions();
+  const { renderLabels } = useLabelTemplateActions();
 
   const { query, results, isLoading, triggerSearch } = useItemSearch(api);
 
@@ -43,7 +43,9 @@
 
     isRenderingPreview.value = true;
     try {
-      const blob = await render(props.templateId, [selectedItem.value.id], "png", "A4", false, props.canvasDataJson);
+      const blob = await renderLabels(props.templateId, "item", [selectedItem.value.id], {
+        canvasData: props.canvasDataJson,
+      });
       previewUrl.value = URL.createObjectURL(blob);
     } catch (err) {
       previewError.value = t("components.label_template.editor.preview.render_failed");

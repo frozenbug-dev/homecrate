@@ -9,6 +9,7 @@
   import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
   import { Checkbox } from "@/components/ui/checkbox";
   import BaseContainer from "@/components/Base/Container.vue";
+  import { downloadBlob } from "~/lib/download";
 
   // Asset ID labels: print-ahead tags for a range of asset IDs, rendered from a
   // label template. Asset IDs no item has yet get a label with just the ID and
@@ -101,14 +102,7 @@
     const blob = await renderPDF();
     if (!blob) return;
 
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `asset-labels-${startAssetId.value}-${endAssetId.value}.pdf`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, `asset-labels-${startAssetId.value}-${endAssetId.value}.pdf`);
 
     toast.success(t("components.label_template.toast.downloaded"));
   }
