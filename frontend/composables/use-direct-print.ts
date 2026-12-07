@@ -1,5 +1,9 @@
 import { useI18n } from "vue-i18n";
-import type { LabelTemplatePrintResponse, LabelPrintItem, LabelPrintLocation } from "~~/lib/api/types/data-contracts";
+import type { LabelPrintItem, LabelTemplatePrintResponse } from "~~/lib/api/types/data-contracts";
+import type { LabelTarget } from "./use-label-templates";
+
+/** An entity to print with its number of copies (items and places take the same shape). */
+type LabelPrintEntry = LabelPrintItem;
 
 /**
  * Whether the server has an admin-configured label print command
@@ -24,59 +28,31 @@ export function useDirectPrint() {
   const { t } = useI18n();
 
   /**
-   * Print labels with optional per-item quantities
-   * @param templateId - Template to use
-   * @param itemsOrIds - Either array of item IDs (backward compatible) or items with quantities
-   * @param defaultCopies - Default copies per label if not specified per-item
+   * Sends labels to the server's label printer.
+   * @param entries - Entity IDs, or entities with a quantity each
+   * @param copies - Copies per label for entries without a quantity
    */
   async function printLabels(
     templateId: string,
-    itemsOrIds: string[] | LabelPrintItem[],
-    defaultCopies: number = 1
+    target: LabelTarget,
+    entries: string[] | LabelPrintEntry[],
+    copies: number = 1
   ): Promise<LabelTemplatePrintResponse | null> {
-    // Check if we have items with quantities or just IDs
-    const hasQuantities = itemsOrIds.length > 0 && typeof itemsOrIds[0] === "object";
+    const withQuantities = entries.length > 0 && typeof entries[0] === "object";
+    const ids = withQuantities ? [] : (entries as string[]);
+    const counted = withQuantities ? (entries as LabelPrintEntry[]) : [];
 
-    const { data, error } = await api.labelTemplates.print(templateId, {
-      itemIds: hasQuantities ? [] : (itemsOrIds as string[]),
-      items: hasQuantities ? (itemsOrIds as LabelPrintItem[]) : [],
-      copies: defaultCopies,
-    });
+    const { data, error } =
+      target === "location"
+        ? await api.labelTemplates.printLocations(templateId, { locationIds: ids, locations: counted, copies })
+        : await api.labelTemplates.print(templateId, { itemIds: ids, items: counted, copies });
     if (error) {
       throw new Error(t("components.label_template.toast.print_failed"));
     }
     return data;
   }
 
-  /**
-   * Print location labels with optional per-location quantities
-   * @param templateId - Template to use
-   * @param locationsOrIds - Either array of location IDs or locations with quantities
-   * @param defaultCopies - Default copies per label if not specified per-location
-   */
-  async function printLocationLabels(
-    templateId: string,
-    locationsOrIds: string[] | LabelPrintLocation[],
-    defaultCopies: number = 1
-  ): Promise<LabelTemplatePrintResponse | null> {
-    // Check if we have locations with quantities or just IDs
-    const hasQuantities = locationsOrIds.length > 0 && typeof locationsOrIds[0] === "object";
-
-    const { data, error } = await api.labelTemplates.printLocations(templateId, {
-      locationIds: hasQuantities ? [] : (locationsOrIds as string[]),
-      locations: hasQuantities ? (locationsOrIds as LabelPrintLocation[]) : [],
-      copies: defaultCopies,
-    });
-    if (error) {
-      throw new Error(t("components.label_template.toast.print_failed"));
-    }
-    return data;
-  }
-
-  return {
-    printLabels,
-    printLocationLabels,
-  };
+  return { printLabels };
 }
 
 /**
@@ -87,7 +63,7 @@ export function useDirectPrint() {
 export function useQuickPrint() {
   const preferences = useViewPreferences();
   const { t } = useI18n();
-  const { printLabels, printLocationLabels } = useDirectPrint();
+  const { printLabels } = useDirectPrint();
   const { labelPrinting } = useServerLabelPrinting();
   const { templates } = useLabelTemplates();
   const { find: findPreset } = useLabelPresetLookup();
@@ -106,31 +82,15 @@ export function useQuickPrint() {
   const isQuickPrintAvailable = computed(() => labelPrinting.value && !!defaultTemplate.value && !defaultIsSheet.value);
 
   /**
-   * Quick print items using the default template.
+   * Prints labels with the default template on the server's label printer.
    * @returns true if print was initiated, false if quick print is unavailable
    */
-  async function quickPrintItems(itemIds: string[]): Promise<boolean> {
+  async function quickPrint(target: LabelTarget, ids: string[]): Promise<boolean> {
     if (!isQuickPrintAvailable.value || !defaultTemplateId.value) {
       return false;
     }
 
-    const result = await printLabels(defaultTemplateId.value, itemIds);
-    if (!result?.success) {
-      throw new Error(result?.message || t("components.label_template.toast.print_failed"));
-    }
-    return true;
-  }
-
-  /**
-   * Quick print locations using the default template.
-   * @returns true if print was initiated, false if quick print is unavailable
-   */
-  async function quickPrintLocations(locationIds: string[]): Promise<boolean> {
-    if (!isQuickPrintAvailable.value || !defaultTemplateId.value) {
-      return false;
-    }
-
-    const result = await printLocationLabels(defaultTemplateId.value, locationIds);
+    const result = await printLabels(defaultTemplateId.value, target, ids);
     if (!result?.success) {
       throw new Error(result?.message || t("components.label_template.toast.print_failed"));
     }
@@ -141,7 +101,6 @@ export function useQuickPrint() {
     labelPrinting,
     defaultTemplateId,
     isQuickPrintAvailable,
-    quickPrintItems,
-    quickPrintLocations,
+    quickPrint,
   };
 }

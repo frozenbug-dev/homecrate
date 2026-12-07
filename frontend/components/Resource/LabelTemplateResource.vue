@@ -6,6 +6,8 @@
   import { useResourceListContext } from "./context";
   import { toast } from "@/components/ui/sonner";
   import { ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu";
+  import { downloadBlob } from "~/lib/download";
+  import { formatShortDate } from "~/lib/datelib/datelib";
 
   /**
    * A label template as a list row: a small rendered preview, name, default
@@ -23,12 +25,7 @@
   const preferences = useViewPreferences();
 
   const asTemplates = (targets: unknown[]) => targets as LabelTemplateSummary[];
-  const edited = computed(() => {
-    const d = new Date(props.template.updatedAt);
-    return Number.isNaN(d.getTime())
-      ? ""
-      : d.toLocaleDateString(locale.value, { month: "short", day: "numeric", year: "numeric" });
-  });
+  const edited = computed(() => formatShortDate(props.template.updatedAt, locale.value));
   const isDefault = computed(() => preferences.value.defaultTemplateId === props.template.id);
   const preset = computed(() => findPreset(props.template.preset));
   const previewUrl = computed(() => api.labelTemplates.getPreviewUrl(props.template.id));
@@ -83,14 +80,7 @@
       sheetLayout: data.sheetLayout ?? null,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${data.name.replace(/[^a-z0-9-_]+/gi, "_").toLowerCase() || "label-template"}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, `${data.name.replace(/[^a-z0-9-_]+/gi, "_").toLowerCase() || "label-template"}.json`);
   }
 </script>
 

@@ -119,7 +119,7 @@
           class="inline-flex h-[22px] items-center gap-1.5 rounded-full px-2 text-xs font-medium"
           :class="{
             'bg-accent text-accent-foreground': b.status === 'completed',
-            'bg-destructive/15 text-destructive-foreground': b.status === 'failed',
+            'bg-destructive/10 text-destructive': b.status === 'failed',
             'bg-muted text-muted-foreground': b.status !== 'completed' && b.status !== 'failed',
           }"
         >

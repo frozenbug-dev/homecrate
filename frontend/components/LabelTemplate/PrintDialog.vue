@@ -167,7 +167,7 @@
         <Button variant="outline" :disabled="!selectedTemplateId || isBusy" @click="handleDownload">
           <Download class="mr-2 size-4" />
           {{
-            isSheet || totalLabels > 1
+            asPdf
               ? $t("components.label_template.print_dialog.download_pdf")
               : $t("components.label_template.print_dialog.download_png")
           }}
@@ -208,7 +208,6 @@
   const { closeDialog, registerOpenDialogCallback } = useDialog();
   const { templates, pending } = useLabelTemplates();
   const { find: findPreset, title: presetTitle } = useLabelPresetLookup();
-  const { printLabels, printLocationLabels } = useDirectPrint();
   const { labelPrinting } = useServerLabelPrinting();
 
   const mode = ref<PrintMode>("item");
@@ -222,18 +221,11 @@
 
   const currentIds = computed(() => (mode.value === "item" ? itemIds.value : locationIds.value));
 
-  const quantities = ref<Record<string, number>>({});
-  const getQuantity = (id: string) => quantities.value[id] ?? 1;
-  const setQuantity = (id: string, qty: number) => {
-    quantities.value[id] = Math.max(1, Math.min(100, Number.isFinite(qty) ? qty : 1));
-  };
-  const totalLabels = computed(() => currentIds.value.reduce((sum, id) => sum + getQuantity(id), 0));
-
-  /** ids repeated per quantity, so a rendered PDF carries the right number of copies */
-  const expandedIds = computed(() => currentIds.value.flatMap(id => Array(getQuantity(id)).fill(id) as string[]));
-
   const selectedTemplate = computed(() => templates.value?.find(tpl => tpl.id === selectedTemplateId.value) ?? null);
   const isSheet = computed(() => findPreset(selectedTemplate.value?.preset)?.kind === "sheet");
+
+  const { quantities, getQuantity, setQuantity, totalLabels, asPdf, render, download, printInBrowser, sendToPrinter } =
+    useLabelPrintJob({ templateId: selectedTemplateId, target: mode, ids: currentIds, isSheet });
 
   const subtitle = computed(() => {
     const n = currentIds.value.length;
@@ -306,25 +298,6 @@
   const previewUrl = ref<string | null>(null);
   const isLoadingPreview = ref(false);
 
-  async function renderBlob(format: "png" | "pdf", ids: string[]): Promise<Blob> {
-    const body = {
-      format,
-      pageSize: "A4",
-      showCutGuides: false,
-      canvasData: "",
-      skipLabels: 0,
-    };
-    return mode.value === "location"
-      ? api.labelTemplates.renderLocations(selectedTemplateId.value, {
-          ...body,
-          locationIds: ids,
-        })
-      : api.labelTemplates.render(selectedTemplateId.value, {
-          ...body,
-          itemIds: ids,
-        });
-  }
-
   async function updatePreview() {
     if (previewUrl.value) {
       URL.revokeObjectURL(previewUrl.value);
@@ -335,7 +308,7 @@
 
     isLoadingPreview.value = true;
     try {
-      const blob = await renderBlob("png", [firstId]);
+      const blob = await render("png", [firstId]);
       previewUrl.value = URL.createObjectURL(blob);
     } catch {
       previewUrl.value = api.labelTemplates.getPreviewUrl(selectedTemplateId.value);
@@ -347,24 +320,11 @@
   watch([selectedTemplateId, currentIds], updatePreview);
 
   // --- actions ----------------------------------------------------------------
-  function triggerDownload(blob: Blob, filename: string) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }
-
   async function handleDownload() {
     if (!selectedTemplateId.value || currentIds.value.length === 0) return;
     isRendering.value = true;
     try {
-      const pdf = isSheet.value || totalLabels.value > 1;
-      const blob = await renderBlob(pdf ? "pdf" : "png", pdf ? expandedIds.value : currentIds.value);
-      triggerDownload(blob, `labels-${Date.now()}.${pdf ? "pdf" : "png"}`);
+      await download("labels");
       toast.success(t("components.label_template.toast.downloaded"));
       closeDialog(DialogID.PrintLabelTemplate);
     } catch {
@@ -383,13 +343,7 @@
   async function handleBrowserPrint() {
     isRendering.value = true;
     try {
-      const pdf = isSheet.value || totalLabels.value > 1;
-      const blob = await renderBlob(pdf ? "pdf" : "png", pdf ? expandedIds.value : currentIds.value);
-      const url = URL.createObjectURL(blob);
-      const printWindow = window.open(url, "_blank");
-      if (printWindow) {
-        printWindow.onload = () => printWindow.print();
-      }
+      await printInBrowser();
       toast.success(t("components.label_template.toast.printed"));
       closeDialog(DialogID.PrintLabelTemplate);
     } catch {
@@ -402,14 +356,7 @@
   async function handleServerPrint() {
     isRendering.value = true;
     try {
-      const withQty = currentIds.value.map(id => ({
-        id,
-        quantity: getQuantity(id),
-      }));
-      const result =
-        mode.value === "location"
-          ? await printLocationLabels(selectedTemplateId.value, withQty)
-          : await printLabels(selectedTemplateId.value, withQty);
+      const result = await sendToPrinter();
 
       if (result?.success) {
         toast.success(

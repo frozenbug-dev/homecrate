@@ -17,7 +17,8 @@
   import TagPicker from "~/components/Item/Inline/TagPicker.vue";
   import ItemPicker from "~/components/Item/Inline/ItemPicker.vue";
   import TypePicker from "~/components/Item/Inline/TypePicker.vue";
-  import FieldsEditor from "~/components/Item/FieldsEditor.vue";
+  import ItemFieldsSection from "~/components/Item/FieldsSection.vue";
+  import { PANEL_HEADING as heading, PANEL_ROW as row } from "~/components/Item/properties-panel";
 
   /**
    * The item page's properties column, grouped like the design (basics,
@@ -67,8 +68,6 @@
 
   const typeOpen = ref(false);
 
-  const fieldsEditor = useTemplateRef<InstanceType<typeof FieldsEditor>>("fieldsEditor");
-
   const itemTags = computed(() => tagStore.withAncestors(props.item.tags));
   const tagPickerOpen = ref(false);
   const tagIds = computed({
@@ -115,10 +114,6 @@
     if (!d || Number.isNaN(d.getTime()) || d.getFullYear() <= 1) return null;
     return d.getTime() < Date.now() ? "expired" : "active";
   });
-
-  const row =
-    "grid min-h-8 grid-cols-[96px_minmax(0,1fr)] items-center gap-2 [&>dt]:text-muted-foreground [&>dd]:min-w-0";
-  const heading = "mb-1 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase";
 
   function savePrice(value: string) {
     const n = Number.parseFloat(value.replace(/[^\d.,-]/g, "").replace(",", "."));
@@ -423,31 +418,7 @@
       </dl>
     </section>
 
-    <section>
-      <div class="mb-1 flex items-center justify-between">
-        <h3 :class="heading.replace('mb-1', '')">
-          {{ t("shell.item_page.fields") }}
-        </h3>
-        <button
-          type="button"
-          class="-mr-1 flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
-          :aria-label="t('shell.item_page.add_field')"
-          :title="t('shell.item_page.add_field')"
-          @click="fieldsEditor?.add()"
-        >
-          <Plus class="size-3.5" />
-        </button>
-      </div>
-      <FieldsEditor ref="fieldsEditor" compact :fields="item.fields" @save="fields => emit('update', { fields })" />
-      <button
-        v-if="item.fields.length === 0 && !fieldsEditor?.adding"
-        type="button"
-        class="-ml-1.5 rounded-md px-1.5 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-        @click="fieldsEditor?.add()"
-      >
-        {{ t("shell.item_page.add_field") }}
-      </button>
-    </section>
+    <ItemFieldsSection :fields="item.fields" @save="fields => emit('update', { fields })" />
 
     <section>
       <h3 :class="heading">{{ t("shell.item_page.group_status") }}</h3>

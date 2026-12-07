@@ -1,13 +1,5 @@
 <template>
   <Card class="relative flex flex-col overflow-hidden transition-colors hover:border-ring/50">
-    <div v-if="tableRow" class="absolute top-2 left-2 z-10">
-      <Checkbox
-        class="size-5 bg-background"
-        :model-value="tableRow.getIsSelected()"
-        :aria-label="$t('components.item.view.selectable.select_card')"
-        @update:model-value="tableRow.toggleSelected()"
-      />
-    </div>
     <NuxtLink :to="`/${item.entityType?.isLocation ? 'location' : 'item'}/${item.id}`" class="flex grow flex-col">
       <div class="relative h-40 bg-accent/60">
         <template v-if="hasImage">
@@ -89,8 +81,6 @@
   import { Archive, Box, MapPin, ShieldCheck } from "@lucide/vue";
   import Markdown from "@/components/global/Markdown.vue";
   import TagChip from "@/components/Tag/Chip.vue";
-  import type { Row } from "@tanstack/vue-table";
-  import { Checkbox } from "@/components/ui/checkbox";
 
   const api = useUserApi();
   const preferences = useViewPreferences();
@@ -119,11 +109,6 @@
       type: Array as () => FlatTreeItem[],
       required: false,
       default: () => [],
-    },
-    tableRow: {
-      type: Object as () => Row<EntitySummary>,
-      required: false,
-      default: () => null,
     },
   });
 

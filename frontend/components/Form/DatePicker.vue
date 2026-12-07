@@ -23,7 +23,6 @@
   const props = withDefaults(
     defineProps<{
       modelValue?: Date | string | null;
-      inline?: boolean;
       label?: string;
       time?: boolean;
       placeholder?: string;
@@ -32,7 +31,6 @@
     }>(),
     {
       modelValue: null,
-      inline: false,
       label: "Date",
       time: false,
       placeholder: undefined,
@@ -103,10 +101,10 @@
 </script>
 
 <template>
-  <div :class="inline ? 'sm:grid sm:grid-cols-4 sm:items-start sm:gap-4' : 'flex w-full flex-col gap-1.5'">
-    <Label :for="fieldId" :class="inline ? 'flex w-full px-1 py-2' : 'cursor-pointer px-1'">{{ label }}</Label>
+  <div class="flex w-full flex-col gap-1.5">
+    <Label :for="fieldId" class="cursor-pointer px-1">{{ label }}</Label>
     <Popover v-model:open="open">
-      <div :class="cn('group/date relative', inline && 'col-span-3 mt-2 sm:mt-0')">
+      <div class="group/date relative">
         <PopoverTrigger as-child>
           <button
             :id="fieldId"

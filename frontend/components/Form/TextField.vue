@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!inline" v-bind="wrapperAttrs()" class="flex w-full flex-col gap-1.5" :class="wrapperClass()">
+  <div v-bind="wrapperAttrs()" class="flex w-full flex-col gap-1.5" :class="wrapperClass()">
     <Label :for="fieldId" class="flex w-full px-1">
       <span> {{ label }} </span>
       <span class="grow" />
@@ -41,51 +41,6 @@
       :passwordrules="passwordrules"
       :required="required"
       class="w-full"
-      @input="markDirty"
-    />
-  </div>
-  <div v-else v-bind="wrapperAttrs()" class="sm:grid sm:grid-cols-4 sm:items-start sm:gap-4" :class="wrapperClass()">
-    <Label class="flex w-full px-1 py-2" :for="fieldId">
-      <span> {{ label }} </span>
-      <span class="grow" />
-      <span
-        :class="{
-          'text-destructive': hasLengthError,
-        }"
-      >
-        {{ characterCountText }}
-      </span>
-    </Label>
-    <NumberField
-      v-if="type === 'number'"
-      :id="fieldId"
-      :model-value="numberValue"
-      :min="toNum(min)"
-      :max="toNum(max)"
-      :step="toNum(step) ?? 1"
-      :placeholder="placeholder"
-      :aria-label="label || undefined"
-      class="col-span-3 mt-2 h-9 w-full shadow-xs"
-      @update:model-value="v => (value = v as never)"
-    />
-    <Input
-      v-else
-      v-bind="inputAttrs()"
-      :id="fieldId"
-      ref="input"
-      v-model="value"
-      :name="name"
-      :placeholder="placeholder"
-      :type="type"
-      :autocomplete="autocomplete"
-      :min="min"
-      :max="max"
-      :step="step"
-      :minlength="minLength !== -1 ? minLength : undefined"
-      :maxlength="maxLength !== -1 ? maxLength : undefined"
-      :passwordrules="passwordrules"
-      :required="required"
-      class="col-span-3 mt-2 w-full"
       @input="markDirty"
     />
   </div>
@@ -140,10 +95,6 @@
     triggerFocus: {
       type: Boolean,
       default: null,
-    },
-    inline: {
-      type: Boolean,
-      default: false,
     },
     placeholder: {
       type: String,

@@ -1,8 +1,7 @@
 <script setup lang="ts">
   import { RotateCw } from "@lucide/vue";
   import { NumberField } from "@/components/ui/number-field";
-
-  export type EditorUnit = "mm" | "in";
+  import { type EditorUnit, useEditorUnit, useLiveFabricObject } from "./inspector";
 
   const props = defineProps<{
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -12,15 +11,9 @@
     unit: EditorUnit;
   }>();
 
-  // Fabric changes objects in place, so re-read the selection whenever the parent says so.
-  const object = shallowRef(props.selectedObject);
-  watch(
-    () => [props.selectedObject, props.revision],
-    () => {
-      object.value = props.selectedObject;
-      triggerRef(object);
-    },
-    { flush: "sync" }
+  const object = useLiveFabricObject(
+    () => props.selectedObject,
+    () => props.revision
   );
 
   const emit = defineEmits<{
@@ -28,12 +21,7 @@
   }>();
 
   // The canvas works in CSS pixels at 96 dpi; the panel shows real-world units.
-  const PX_PER_MM = 96 / 25.4;
-  const PX_PER_IN = 96;
-
-  const pxPerUnit = computed(() => (props.unit === "mm" ? PX_PER_MM : PX_PER_IN));
-  const decimals = computed(() => (props.unit === "mm" ? 1 : 2));
-  const step = computed(() => (props.unit === "mm" ? 0.5 : 0.05));
+  const { pxPerUnit, decimals, step } = useEditorUnit(() => props.unit);
 
   function toUnit(px: number): string {
     return (px / pxPerUnit.value).toFixed(decimals.value);

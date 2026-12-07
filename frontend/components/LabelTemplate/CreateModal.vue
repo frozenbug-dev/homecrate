@@ -18,58 +18,7 @@
 
       <div class="space-y-2">
         <Label for="preset">{{ $t("components.label_template.form.label_preset") }}</Label>
-        <Select :model-value="form.preset || 'none'" @update:model-value="handlePresetChange">
-          <SelectTrigger>
-            <SelectValue :placeholder="$t('components.label_template.form.preset_placeholder')" />
-          </SelectTrigger>
-          <SelectContent class="max-h-80">
-            <SelectItem value="none">{{ $t("components.label_template.form.preset_custom") }}</SelectItem>
-            <template v-for="group in presetGroups" :key="`${group.brand}-${group.category}`">
-              <div class="px-2 py-1.5 text-xs font-semibold text-muted-foreground">
-                {{ group.label }}
-              </div>
-              <SelectItem v-for="preset in group.presets" :key="preset.key" :value="preset.key">
-                {{ preset.name }}
-                <span v-if="preset.twoColor" class="ml-1 font-medium text-red-600 dark:text-red-400">
-                  {{ $t("components.label_template.form.two_color") }}
-                </span>
-                <span class="text-muted-foreground">
-                  ({{
-                    preset.continuous
-                      ? $t("components.label_template.form.size_continuous", {
-                          width: measurement.format(preset.width),
-                        })
-                      : $t("components.label_template.form.size_die_cut", {
-                          size: measurement.formatSize(preset.width, preset.height),
-                        })
-                  }})
-                </span>
-              </SelectItem>
-            </template>
-          </SelectContent>
-        </Select>
-        <p class="text-xs text-muted-foreground">
-          <template v-if="selectedPreset?.sheetLayout">
-            {{
-              $t("components.label_template.form.sheet_preset_hint", {
-                cols: selectedPreset.sheetLayout.columns,
-                rows: selectedPreset.sheetLayout.rows,
-              })
-            }}
-          </template>
-          <template v-else-if="selectedPreset?.twoColor">
-            {{ $t("components.label_template.form.two_color_hint") }}
-          </template>
-          <template v-else-if="selectedPreset?.continuous">
-            {{ $t("components.label_template.form.continuous_hint") }}
-          </template>
-          <template v-else-if="selectedPreset">
-            {{ $t("components.label_template.form.die_cut_hint") }}
-          </template>
-          <template v-else>
-            {{ $t("components.label_template.form.preset_hint") }}
-          </template>
-        </p>
+        <LabelTemplatePresetSelect id="preset" v-model="form.preset" :presets="presets ?? []" @pick="applyPreset" />
       </div>
 
       <div class="grid grid-cols-2 gap-4">
@@ -135,6 +84,7 @@
   import BaseModal from "@/components/App/CreateModal.vue";
   import type { LabelTemplateCreate, LabelmakerLabelPreset } from "~/lib/api/types/data-contracts";
   import LabelTemplateMeasurementInput from "~/components/LabelTemplate/MeasurementInput.vue";
+  import LabelTemplatePresetSelect from "~/components/LabelTemplate/PresetSelect.vue";
 
   const emit = defineEmits<{
     created: [id: string];
@@ -143,8 +93,6 @@
   const { t } = useI18n();
   const { closeDialog, registerOpenDialogCallback } = useDialog();
   const { create } = useLabelTemplateActions();
-  const measurement = useMeasurement();
-  const api = useUserApi();
 
   const form = reactive<LabelTemplateCreate>({
     name: "",
@@ -161,104 +109,9 @@
   });
 
   const isSubmitting = ref(false);
-  const labelPresets = ref<LabelmakerLabelPreset[]>([]);
+  const { presets } = useLabelPresets();
 
-  // Fetch label presets on mount
-  onMounted(async () => {
-    try {
-      const { data } = await api.labelTemplates.getPresets();
-      if (data) {
-        labelPresets.value = data;
-      }
-    } catch {
-      // Silently fail - presets are optional
-    }
-  });
-
-  // Categorize a preset
-  type PresetCategory = "sheet" | "continuous" | "die-cut";
-  function getPresetCategory(preset: LabelmakerLabelPreset): PresetCategory {
-    if (preset.sheetLayout) return "sheet";
-    if (preset.continuous) return "continuous";
-    return "die-cut";
-  }
-
-  // Group presets by brand and category
-  interface PresetGroup {
-    brand: string;
-    category: PresetCategory;
-    label: string;
-    presets: LabelmakerLabelPreset[];
-  }
-
-  const presetGroups = computed(() => {
-    const groups: PresetGroup[] = [];
-    const brandMap: Record<string, Record<PresetCategory, LabelmakerLabelPreset[]>> = {};
-
-    for (const preset of labelPresets.value) {
-      const brand = preset.brand || t("components.label_template.form.brand_custom");
-      const category = getPresetCategory(preset);
-
-      if (!brandMap[brand]) {
-        brandMap[brand] = { sheet: [], continuous: [], "die-cut": [] };
-      }
-      brandMap[brand][category].push(preset);
-    }
-
-    // Sort presets within each category
-    for (const brand of Object.keys(brandMap)) {
-      const brandCategories = brandMap[brand];
-      if (!brandCategories) continue;
-      for (const category of Object.keys(brandCategories) as PresetCategory[]) {
-        const presets = brandCategories[category];
-        if (presets) {
-          presets.sort((a, b) => a.name.localeCompare(b.name));
-        }
-      }
-    }
-
-    // Define brand order
-    const brandOrder = ["Avery", "Brother", "Dymo", "Brady", "Zebra", t("components.label_template.form.brand_custom")];
-    const categoryLabels: Record<PresetCategory, string> = {
-      sheet: t("components.label_template.form.sheet_labels"),
-      continuous: t("components.label_template.form.continuous_labels"),
-      "die-cut": t("components.label_template.form.die_cut_labels"),
-    };
-    const categoryOrder: PresetCategory[] = ["sheet", "die-cut", "continuous"];
-
-    // Build ordered groups
-    const orderedBrands = [...brandOrder];
-    for (const brand of Object.keys(brandMap)) {
-      if (!orderedBrands.includes(brand)) {
-        orderedBrands.push(brand);
-      }
-    }
-
-    for (const brand of orderedBrands) {
-      const brandCategories = brandMap[brand];
-      if (!brandCategories) continue;
-
-      for (const category of categoryOrder) {
-        const presets = brandCategories[category];
-        if (presets && presets.length > 0) {
-          groups.push({
-            brand,
-            category,
-            label: `${brand} - ${categoryLabels[category]}`,
-            presets,
-          });
-        }
-      }
-    }
-
-    return groups;
-  });
-
-  // Get the currently selected preset
-  const selectedPreset = computed(() => {
-    if (!form.preset) return null;
-    return labelPresets.value.find(p => p.key === form.preset) || null;
-  });
+  const selectedPreset = computed(() => (form.preset && presets.value?.find(p => p.key === form.preset)) || null);
 
   // Determine if width should be locked (preset selected)
   const isWidthLocked = computed(() => {
@@ -270,30 +123,16 @@
     return selectedPreset.value ? !selectedPreset.value.continuous : false;
   });
 
-  function handlePresetChange(value: unknown) {
-    const v = String(value || "");
-
-    if (v === "none" || v === "custom") {
-      form.preset = "";
-      // Don't reset dimensions - let user keep custom values
-      return;
-    }
-
-    form.preset = v;
-
-    // Find the preset and update dimensions
-    const preset = labelPresets.value.find(p => p.key === v);
-    if (preset) {
-      form.width = preset.width;
-
-      if (!preset.continuous) {
-        // Die-cut/sheet labels: set fixed height
-        form.height = preset.height;
-      }
-      // For continuous, keep the current height or set a reasonable default
-      else if (form.height < 10) {
-        form.height = preset.height || 29; // Default minimum height
-      }
+  function applyPreset(preset: LabelmakerLabelPreset | null) {
+    // A custom size keeps whatever dimensions the user entered
+    if (!preset) return;
+    form.width = preset.width;
+    if (!preset.continuous) {
+      // Die-cut/sheet labels: set fixed height
+      form.height = preset.height;
+    } else if (form.height < 10) {
+      // Continuous: keep the current height unless it is unusably small
+      form.height = preset.height || 29;
     }
   }
 

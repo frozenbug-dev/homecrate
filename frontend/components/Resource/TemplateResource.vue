@@ -5,6 +5,7 @@
   import ResourceRow from "./Row.vue";
   import { useResourceListContext } from "./context";
   import { ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu";
+  import { formatShortDate } from "~/lib/datelib/datelib";
 
   /** An item template as a list row: name and description; last change on the right. */
   const props = defineProps<{ template: EntityTemplateSummary }>();
@@ -17,12 +18,7 @@
   const list = useResourceListContext();
   const asTemplates = (targets: unknown[]) => targets as EntityTemplateSummary[];
 
-  const updated = computed(() => {
-    const d = new Date(props.template.updatedAt);
-    return Number.isNaN(d.getTime())
-      ? ""
-      : d.toLocaleDateString(locale.value, { month: "short", day: "numeric", year: "numeric" });
-  });
+  const updated = computed(() => formatShortDate(props.template.updatedAt, locale.value));
 </script>
 
 <template>

@@ -24,3 +24,11 @@ export function parse(yyyyMMdd: string): Date {
   const parts = yyyyMMdd.split("-") as [string, string, string];
   return new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
 }
+
+/** "Dec 7, 2026" in the given locale, or "" for an invalid date. */
+export function formatShortDate(value: Date | string, locale: string): string {
+  const d = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(d.getTime())
+    ? ""
+    : d.toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" });
+}

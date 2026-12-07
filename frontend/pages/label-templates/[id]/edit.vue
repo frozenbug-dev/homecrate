@@ -14,10 +14,10 @@
   import LabelTemplateEditorCanvas from "~/components/LabelTemplate/Editor/Canvas.vue";
   import LabelTemplateEditorToolRail, { type AlignTarget } from "~/components/LabelTemplate/Editor/ToolRail.vue";
   import LabelTemplateEditorTextToolbar from "~/components/LabelTemplate/Editor/TextToolbar.vue";
+  import { DATA_FIELD_GROUPS } from "~/components/LabelTemplate/Editor/data-fields";
   import LabelTemplateEditorBarcodePanel from "~/components/LabelTemplate/Editor/BarcodePanel.vue";
-  import LabelTemplateEditorTransformPanel, {
-    type EditorUnit,
-  } from "~/components/LabelTemplate/Editor/TransformPanel.vue";
+  import LabelTemplateEditorTransformPanel from "~/components/LabelTemplate/Editor/TransformPanel.vue";
+  import type { EditorUnit } from "~/components/LabelTemplate/Editor/inspector";
   import LabelTemplateEditorLayerPanel from "~/components/LabelTemplate/Editor/LayerPanel.vue";
   import LabelTemplateEditorPreviewPanel from "~/components/LabelTemplate/Editor/PreviewPanel.vue";
   import LabelTemplateEditorSheetLayoutPanel from "~/components/LabelTemplate/Editor/SheetLayoutPanel.vue";
@@ -242,8 +242,6 @@
     selectionRevision.value++;
   }
 
-  const quickFields = ["name", "asset_id", "location", "location_path", "serial_number", "tags", "current_date"];
-
   function handleInsertField(fieldName: string) {
     const canvas = canvasRef.value?.getCanvas();
     if (!canvas) return;
@@ -361,7 +359,7 @@
         const ok = await handleSave();
         if (!ok) return;
       }
-      const result = await printLabels(templateId.value, [previewItem.value.id], 1);
+      const result = await printLabels(templateId.value, "item", [previewItem.value.id], 1);
       if (result?.success) {
         toast.success(result.message || t("components.label_template.editor.toast.test_print_sent"));
       } else {
@@ -414,26 +412,13 @@
           <Printer v-else />
           <span class="max-sm:hidden">{{ $t("components.label_template.editor.header.test_print") }}</span>
         </Button>
-        <div role="group" class="flex">
-          <Button
-            variant="outline"
-            size="icon"
-            class="size-[30px] rounded-r-none border-r-0"
-            :disabled="!selectedObject"
-            :aria-label="$t('components.label_template.editor.tools.delete')"
-            :title="`${$t('components.label_template.editor.tools.delete')} (⌫)`"
-            @click="handleDeleteSelected"
-          >
-            <Trash2 />
-          </Button>
-          <Button size="sm" class="h-[30px] rounded-l-none text-[13px]" :disabled="isSaving" @click="handleSave">
-            {{ $t("global.save") }}
-            <ShortcutHint
-              :hotkey="SHORTCUTS.templateSave"
-              class="hidden lg:inline-flex [&_kbd]:border-primary-foreground/20 [&_kbd]:bg-primary-foreground/15 [&_kbd]:text-primary-foreground"
-            />
-          </Button>
-        </div>
+        <Button size="sm" class="h-[30px] text-[13px]" :disabled="isSaving" @click="handleSave">
+          {{ $t("global.save") }}
+          <ShortcutHint
+            :hotkey="SHORTCUTS.templateSave"
+            class="hidden lg:inline-flex [&_kbd]:border-primary-foreground/20 [&_kbd]:bg-primary-foreground/15 [&_kbd]:text-primary-foreground"
+          />
+        </Button>
       </AppHeaderActions>
 
       <AppSubheader class="gap-2.5">
@@ -524,15 +509,33 @@
             />
           </div>
 
-          <LabelTemplateEditorTextToolbar
-            v-if="isTextSelected"
-            class="absolute top-3 left-1/2 z-10 w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2"
-            :selected-object="selectedObject"
-            :revision="selectionRevision"
-            :unit="unit"
-            @update-object="handleUpdateObject"
-            @insert-field="handleInsertField"
-          />
+          <!-- Selection toolbar: text controls for text, and delete for any selection -->
+          <div
+            v-if="selectedObject"
+            role="toolbar"
+            :aria-label="selectedTypeLabel"
+            class="absolute top-3 left-1/2 z-10 flex w-max max-w-[calc(100%-1.5rem)] -translate-x-1/2 items-center gap-1.5 rounded-xl border bg-card p-1.5 shadow-md shadow-black/5"
+          >
+            <template v-if="isTextSelected">
+              <LabelTemplateEditorTextToolbar
+                :selected-object="selectedObject"
+                :revision="selectionRevision"
+                :unit="unit"
+                @update-object="handleUpdateObject"
+              />
+              <div class="h-5 w-px shrink-0 bg-border" />
+            </template>
+            <Button
+              variant="ghost"
+              size="icon"
+              class="size-8 shrink-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+              :aria-label="$t('components.label_template.editor.tools.delete')"
+              :title="`${$t('components.label_template.editor.tools.delete')} (⌫)`"
+              @click="handleDeleteSelected"
+            >
+              <Trash2 class="size-4" />
+            </Button>
+          </div>
 
           <!-- Zoom + canvas toggles -->
           <div
@@ -614,18 +617,23 @@
                 <span class="text-xs font-medium text-muted-foreground">
                   {{ $t("components.label_template.editor.element.insert_field") }}
                 </span>
-                <div class="flex flex-wrap gap-1.5">
-                  <Button
-                    v-for="field in quickFields"
-                    :key="field"
-                    variant="secondary"
-                    size="sm"
-                    class="h-6 rounded-full px-2.5 text-xs font-normal"
-                    @click="handleInsertField(field)"
-                  >
-                    +
-                    {{ $t(`components.label_template.editor.data_fields.${field}`) }}
-                  </Button>
+                <div v-for="group in DATA_FIELD_GROUPS" :key="group.labelKey" class="space-y-1">
+                  <span class="block text-[11px] text-muted-foreground">
+                    {{ $t(`components.label_template.editor.properties.${group.labelKey}`) }}
+                  </span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <Button
+                      v-for="field in group.fields"
+                      :key="field"
+                      variant="secondary"
+                      size="sm"
+                      class="h-6 rounded-full px-2.5 text-xs font-normal"
+                      @click="handleInsertField(field)"
+                    >
+                      +
+                      {{ $t(`components.label_template.editor.data_fields.${field}`) }}
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>

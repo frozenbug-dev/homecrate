@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { useI18n } from "vue-i18n";
+  import { useLiveFabricObject } from "./inspector";
   import { Input } from "@/components/ui/input";
   import { Label } from "@/components/ui/label";
   import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -26,15 +27,9 @@
     dpi: number;
   }>();
 
-  // Fabric changes objects in place, so re-read the selection whenever the parent says so.
-  const object = shallowRef(props.selectedObject);
-  watch(
-    () => [props.selectedObject, props.revision],
-    () => {
-      object.value = props.selectedObject;
-      triggerRef(object);
-    },
-    { flush: "sync" }
+  const object = useLiveFabricObject(
+    () => props.selectedObject,
+    () => props.revision
   );
 
   const emit = defineEmits<{

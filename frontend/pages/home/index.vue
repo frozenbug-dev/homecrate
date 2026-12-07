@@ -66,14 +66,7 @@
 
   // ----- Places -----
 
-  const { data: places } = useQuery({
-    queryKey: computed(() => ["entities", "places", collection.value]),
-    queryFn: async () => {
-      const { data, error } = await api.items.getLocations({ filterChildren: false });
-      if (error) throw new Error("Failed to load places");
-      return data;
-    },
-  });
+  const { data: places } = usePlacesQuery();
 
   const childrenOf = computed(() => {
     const out = new Map<string, string[]>();

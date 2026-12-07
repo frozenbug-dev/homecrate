@@ -53,8 +53,8 @@
   const MAX_ZOOM = 4;
   const ZOOM_STEP = 0.25;
 
-  function setZoom(level: number) {
-    zoomLevel.value = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, level));
+  /** Sizes the canvas element for the label at the current zoom and redraws. */
+  function applyZoom() {
     if (fabricCanvas) {
       fabricCanvas.setZoom(zoomLevel.value);
       fabricCanvas.setDimensions({
@@ -64,6 +64,11 @@
       fabricCanvas.renderAll();
     }
     drawGrid();
+  }
+
+  function setZoom(level: number) {
+    zoomLevel.value = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, level));
+    applyZoom();
   }
 
   function zoomIn() {
@@ -723,47 +728,24 @@
     }
   }
 
-  function bringForward(index: number) {
+  type LayerMove = "bringObjectForward" | "sendObjectBackwards" | "bringObjectToFront" | "sendObjectToBack";
+
+  /** Moves the object at `index` up or down the stack; does nothing when it is already at that end. */
+  function moveLayer(index: number, move: LayerMove) {
     if (!fabricCanvas) return;
     const objects = fabricCanvas.getObjects();
     const obj = objects[index];
-    if (obj && index < objects.length - 1) {
-      fabricCanvas.bringObjectForward(obj);
-      fabricCanvas.renderAll();
-      saveCanvas();
-    }
+    const up = move === "bringObjectForward" || move === "bringObjectToFront";
+    if (!obj || (up ? index >= objects.length - 1 : index <= 0)) return;
+    fabricCanvas[move](obj);
+    fabricCanvas.renderAll();
+    saveCanvas();
   }
 
-  function sendBackward(index: number) {
-    if (!fabricCanvas) return;
-    const obj = fabricCanvas.getObjects()[index];
-    if (obj && index > 0) {
-      fabricCanvas.sendObjectBackwards(obj);
-      fabricCanvas.renderAll();
-      saveCanvas();
-    }
-  }
-
-  function bringToFront(index: number) {
-    if (!fabricCanvas) return;
-    const objects = fabricCanvas.getObjects();
-    const obj = objects[index];
-    if (obj && index < objects.length - 1) {
-      fabricCanvas.bringObjectToFront(obj);
-      fabricCanvas.renderAll();
-      saveCanvas();
-    }
-  }
-
-  function sendToBack(index: number) {
-    if (!fabricCanvas) return;
-    const obj = fabricCanvas.getObjects()[index];
-    if (obj && index > 0) {
-      fabricCanvas.sendObjectToBack(obj);
-      fabricCanvas.renderAll();
-      saveCanvas();
-    }
-  }
+  const bringForward = (index: number) => moveLayer(index, "bringObjectForward");
+  const sendBackward = (index: number) => moveLayer(index, "sendObjectBackwards");
+  const bringToFront = (index: number) => moveLayer(index, "bringObjectToFront");
+  const sendToBack = (index: number) => moveLayer(index, "sendObjectToBack");
 
   function toggleLayerVisibility(index: number) {
     if (!fabricCanvas) return;
@@ -881,17 +863,7 @@
   });
 
   // Watch for dimension changes
-  watch([displayWidth, displayHeight], () => {
-    if (fabricCanvas) {
-      fabricCanvas.setZoom(zoomLevel.value);
-      fabricCanvas.setDimensions({
-        width: displayWidth.value * zoomLevel.value,
-        height: displayHeight.value * zoomLevel.value,
-      });
-      fabricCanvas.renderAll();
-    }
-    drawGrid();
-  });
+  watch([displayWidth, displayHeight], applyZoom);
 
   // Watch for grid and border settings changes
   watch(

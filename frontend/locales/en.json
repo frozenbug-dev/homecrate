@@ -633,7 +633,6 @@
                     "max_height": "Max Height",
                     "autofit": "Auto-fit Text",
                     "autofit_hint": "Resize the frame to set the bounds. The font scales down until the text fits.",
-                    "insert_field": "Insert Data Field",
                     "select_field": "Select field...",
                     "auto": "Auto",
                     "position": "Position",
@@ -1427,15 +1426,11 @@
         "barcode_detected_message": "product barcode detected",
         "barcode_fetch_data": "Fetch product data",
         "error": "An error occurred while scanning",
-        "invalid_url": "Invalid barcode URL",
-        "no_sources": "No video sources available",
         "permission_denied": "Camera permission denied, please allow access to the camera in your browser settings",
-        "select_video_source": "Pick a video source",
         "title": "Scanner",
         "unsupported": "Media Stream API is not supported without HTTPS"
     },
     "scanner_ar": {
-        "ar_mode": "AR Mode",
         "back": "Back",
         "child_items": "{count, plural, one {child item} other {child items}}",
         "children": "{count, plural, one {sub-location} other {sub-locations}}",
