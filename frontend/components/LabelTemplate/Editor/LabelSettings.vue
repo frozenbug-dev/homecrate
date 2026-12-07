@@ -1,5 +1,4 @@
 <script setup lang="ts">
-  import { useI18n } from "vue-i18n";
   import { Input } from "@/components/ui/input";
   import { Label } from "@/components/ui/label";
   import { NumberField } from "@/components/ui/number-field";
@@ -10,6 +9,7 @@
   import type { LabelmakerLabelPreset } from "~/lib/api/types/data-contracts";
   import type { LabelBorder } from "./label-border";
   import LabelTemplateMeasurementInput from "~/components/LabelTemplate/MeasurementInput.vue";
+  import LabelTemplatePresetSelect from "~/components/LabelTemplate/PresetSelect.vue";
 
   export interface EditorSettings {
     name: string;
@@ -36,70 +36,14 @@
     presets: LabelmakerLabelPreset[];
   }>();
 
-  const { t } = useI18n();
-  const measurement = useMeasurement();
-
-  // --- presets grouped by brand and kind -------------------------------------
-  type PresetCategory = "sheet" | "continuous" | "die-cut";
-  function categoryOf(preset: LabelmakerLabelPreset): PresetCategory {
-    if (preset.sheetLayout) return "sheet";
-    if (preset.continuous) return "continuous";
-    return "die-cut";
-  }
-
-  const presetGroups = computed(() => {
-    const brandMap: Record<string, Record<PresetCategory, LabelmakerLabelPreset[]>> = {};
-    for (const preset of props.presets) {
-      const brand = preset.brand || t("components.label_template.form.brand_custom");
-      brandMap[brand] ??= { sheet: [], continuous: [], "die-cut": [] };
-      brandMap[brand][categoryOf(preset)].push(preset);
-    }
-    const brandOrder = ["Avery", "Brother", "Dymo", "Brady", "Zebra", t("components.label_template.form.brand_custom")];
-    for (const brand of Object.keys(brandMap)) if (!brandOrder.includes(brand)) brandOrder.push(brand);
-    const categoryLabels: Record<PresetCategory, string> = {
-      sheet: t("components.label_template.form.sheet_labels"),
-      continuous: t("components.label_template.form.continuous_labels"),
-      "die-cut": t("components.label_template.form.die_cut_labels"),
-    };
-    const groups: {
-      key: string;
-      label: string;
-      presets: LabelmakerLabelPreset[];
-    }[] = [];
-    for (const brand of brandOrder) {
-      const cats = brandMap[brand];
-      if (!cats) continue;
-      for (const category of ["sheet", "die-cut", "continuous"] as PresetCategory[]) {
-        const list = cats[category];
-        if (list.length === 0) continue;
-        list.sort((a, b) => a.name.localeCompare(b.name));
-        groups.push({
-          key: `${brand}-${category}`,
-          label: `${brand} · ${categoryLabels[category]}`,
-          presets: list,
-        });
-      }
-    }
-    return groups;
-  });
-
   const selectedPreset = computed(() => props.presets.find(p => p.key === settings.value.preset) ?? null);
   const isWidthLocked = computed(() => !!selectedPreset.value);
   const isHeightLocked = computed(() => (selectedPreset.value ? !selectedPreset.value.continuous : false));
 
-  function handlePresetChange(value: unknown) {
-    const v = String(value ?? "");
-    // "custom" is the backend's free-size preset (0 x 0 mm); treat it as no preset.
-    if (v === "none" || v === "" || v === "custom") {
-      settings.value.preset = "";
-      return;
-    }
-    settings.value.preset = v;
-    const preset = props.presets.find(p => p.key === v);
-    if (preset) {
-      settings.value.width = preset.width;
-      if (!preset.continuous) settings.value.height = preset.height;
-    }
+  function applyPreset(preset: LabelmakerLabelPreset | null) {
+    if (!preset) return;
+    settings.value.width = preset.width;
+    if (!preset.continuous) settings.value.height = preset.height;
   }
 
   const orientation = computed(() => (settings.value.width >= settings.value.height ? "horizontal" : "vertical"));
@@ -125,50 +69,7 @@
 
     <div class="space-y-2">
       <Label>{{ $t("components.label_template.form.label_preset") }}</Label>
-      <Select :model-value="settings.preset || 'none'" @update:model-value="handlePresetChange">
-        <SelectTrigger>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent class="max-h-80">
-          <SelectItem value="none">{{ $t("components.label_template.form.preset_custom") }}</SelectItem>
-          <template v-for="group in presetGroups" :key="group.key">
-            <div class="px-2 py-1.5 text-xs font-semibold text-muted-foreground">
-              {{ group.label }}
-            </div>
-            <SelectItem v-for="preset in group.presets" :key="preset.key" :value="preset.key">
-              {{ preset.name }}
-              <span v-if="preset.twoColor" class="ml-1 font-medium text-red-600 dark:text-red-400">
-                {{ $t("components.label_template.form.two_color") }}
-              </span>
-              <span class="ml-1 text-muted-foreground">
-                ({{
-                  preset.continuous
-                    ? measurement.format(preset.width)
-                    : measurement.formatSize(preset.width, preset.height)
-                }})
-              </span>
-            </SelectItem>
-          </template>
-        </SelectContent>
-      </Select>
-      <p class="text-xs text-muted-foreground">
-        <template v-if="selectedPreset?.sheetLayout">
-          {{
-            $t("components.label_template.form.sheet_preset_hint", {
-              cols: selectedPreset.sheetLayout.columns,
-              rows: selectedPreset.sheetLayout.rows,
-            })
-          }}
-        </template>
-        <template v-else-if="selectedPreset?.twoColor">{{
-          $t("components.label_template.form.two_color_hint")
-        }}</template>
-        <template v-else-if="selectedPreset?.continuous">{{
-          $t("components.label_template.form.continuous_hint")
-        }}</template>
-        <template v-else-if="selectedPreset">{{ $t("components.label_template.form.die_cut_hint") }}</template>
-        <template v-else>{{ $t("components.label_template.form.preset_hint") }}</template>
-      </p>
+      <LabelTemplatePresetSelect v-model="settings.preset" :presets="presets" compact-sizes @pick="applyPreset" />
     </div>
 
     <div class="grid grid-cols-2 gap-3">
