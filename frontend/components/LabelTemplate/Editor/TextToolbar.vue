@@ -9,6 +9,7 @@
     WrapText,
   } from "@lucide/vue";
   import { useI18n } from "vue-i18n";
+  import { useEditorUnit, useLiveFabricObject } from "./inspector";
   import { Button } from "@/components/ui/button";
   import { Label } from "@/components/ui/label";
   import { NumberField } from "@/components/ui/number-field";
@@ -29,21 +30,12 @@
     { unit: "mm", revision: 0 }
   );
 
-  // Fabric changes objects in place, so re-read the selection whenever the parent says so.
-  const object = shallowRef(props.selectedObject);
-  watch(
-    () => [props.selectedObject, props.revision],
-    () => {
-      object.value = props.selectedObject;
-      triggerRef(object);
-    },
-    { flush: "sync" }
+  const object = useLiveFabricObject(
+    () => props.selectedObject,
+    () => props.revision
   );
 
-  const PX_PER_MM = 96 / 25.4;
-  const PX_PER_IN = 96;
-  const widthPxPerUnit = computed(() => (props.unit === "in" ? PX_PER_IN : PX_PER_MM));
-  const widthStep = computed(() => (props.unit === "in" ? 0.05 : 0.5));
+  const { pxPerUnit: widthPxPerUnit, decimals: widthDecimals, step: widthStep } = useEditorUnit(() => props.unit);
 
   const emit = defineEmits<{
     updateObject: [updates: Record<string, unknown>];
@@ -123,9 +115,7 @@
   }
 
   const textboxWidthInUnit = computed(() =>
-    objectProps.value
-      ? (objectProps.value.textboxWidth / widthPxPerUnit.value).toFixed(props.unit === "in" ? 2 : 1)
-      : ""
+    objectProps.value ? (objectProps.value.textboxWidth / widthPxPerUnit.value).toFixed(widthDecimals.value) : ""
   );
 
   function handleTextboxWidthChange(value: string) {

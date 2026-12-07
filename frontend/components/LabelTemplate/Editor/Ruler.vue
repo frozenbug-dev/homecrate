@@ -6,6 +6,8 @@
 </script>
 
 <script setup lang="ts">
+  import { MM_PER_INCH } from "~~/composables/use-measurement";
+
   const props = withDefaults(
     defineProps<{
       width: number; // in mm
@@ -24,79 +26,45 @@
   // Collapse to zero when hidden so the slot keeps its DOM (the canvas lives in it)
   const rulerSize = computed(() => (props.visible ? RULER_SIZE : 0));
 
-  // Conversion factor: 1 inch = 25.4mm
-  const mmPerInch = 25.4;
-
   // Unit display label
   const unitLabel = computed(() => (props.unit === "imperial" ? "in" : "mm"));
 
-  // Generate tick marks for horizontal ruler
-  const horizontalTicks = computed(() => {
-    const ticks: { position: number; label: string; isMajor: boolean }[] = [];
-    const mmPerPixel = props.width / props.pixelWidth;
+  interface Tick {
+    position: number;
+    label: string;
+    isMajor: boolean;
+  }
+
+  /**
+   * Tick marks along one edge: imperial every 1/4" with longer ticks and labels
+   * on whole inches (longer ticks on halves too), metric every 5 mm with labels
+   * every 10 mm.
+   */
+  function ticksFor(lengthMm: number, lengthPx: number): Tick[] {
+    const ticks: Tick[] = [];
+    const mmPerPixel = lengthMm / lengthPx;
 
     if (props.unit === "imperial") {
-      // Imperial: major ticks every 1", minor every 0.25"
-      const widthInches = props.width / mmPerInch;
-      for (let inch = 0; inch <= widthInches; inch += 0.25) {
-        const mm = inch * mmPerInch;
-        const position = mm / mmPerPixel;
-        const isMajor = inch === Math.floor(inch); // Whole inches are major
-        const isHalf = inch % 0.5 === 0 && !isMajor;
+      for (let inch = 0; inch <= lengthMm / MM_PER_INCH; inch += 0.25) {
+        const isWhole = inch === Math.floor(inch);
+        const isHalf = inch % 0.5 === 0 && !isWhole;
         ticks.push({
-          position,
-          label: isMajor ? String(Math.round(inch)) : "",
-          isMajor: isMajor || isHalf, // Half inches also get longer ticks
+          position: (inch * MM_PER_INCH) / mmPerPixel,
+          label: isWhole ? String(Math.round(inch)) : "",
+          isMajor: isWhole || isHalf,
         });
       }
     } else {
-      // Metric: major ticks every 10mm, minor every 5mm
-      for (let mm = 0; mm <= props.width; mm += 5) {
-        const position = mm / mmPerPixel;
+      for (let mm = 0; mm <= lengthMm; mm += 5) {
         const isMajor = mm % 10 === 0;
-        ticks.push({
-          position,
-          label: isMajor ? String(mm) : "",
-          isMajor,
-        });
+        ticks.push({ position: mm / mmPerPixel, label: isMajor ? String(mm) : "", isMajor });
       }
     }
     return ticks;
-  });
+  }
 
-  // Generate tick marks for vertical ruler
-  const verticalTicks = computed(() => {
-    const ticks: { position: number; label: string; isMajor: boolean }[] = [];
-    const mmPerPixel = props.height / props.pixelHeight;
-
-    if (props.unit === "imperial") {
-      // Imperial: major ticks every 1", minor every 0.25"
-      const heightInches = props.height / mmPerInch;
-      for (let inch = 0; inch <= heightInches; inch += 0.25) {
-        const mm = inch * mmPerInch;
-        const position = mm / mmPerPixel;
-        const isMajor = inch === Math.floor(inch);
-        const isHalf = inch % 0.5 === 0 && !isMajor;
-        ticks.push({
-          position,
-          label: isMajor ? String(Math.round(inch)) : "",
-          isMajor: isMajor || isHalf,
-        });
-      }
-    } else {
-      // Metric: major ticks every 10mm, minor every 5mm
-      for (let mm = 0; mm <= props.height; mm += 5) {
-        const position = mm / mmPerPixel;
-        const isMajor = mm % 10 === 0;
-        ticks.push({
-          position,
-          label: isMajor ? String(mm) : "",
-          isMajor,
-        });
-      }
-    }
-    return ticks;
-  });
+  const horizontalTicks = computed(() => ticksFor(props.width, props.pixelWidth));
+  const verticalTicks = computed(() => ticksFor(props.height, props.pixelHeight));
 </script>
 
 <template>

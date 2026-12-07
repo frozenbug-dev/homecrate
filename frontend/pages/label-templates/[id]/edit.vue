@@ -15,9 +15,8 @@
   import LabelTemplateEditorToolRail, { type AlignTarget } from "~/components/LabelTemplate/Editor/ToolRail.vue";
   import LabelTemplateEditorTextToolbar from "~/components/LabelTemplate/Editor/TextToolbar.vue";
   import LabelTemplateEditorBarcodePanel from "~/components/LabelTemplate/Editor/BarcodePanel.vue";
-  import LabelTemplateEditorTransformPanel, {
-    type EditorUnit,
-  } from "~/components/LabelTemplate/Editor/TransformPanel.vue";
+  import LabelTemplateEditorTransformPanel from "~/components/LabelTemplate/Editor/TransformPanel.vue";
+  import type { EditorUnit } from "~/components/LabelTemplate/Editor/inspector";
   import LabelTemplateEditorLayerPanel from "~/components/LabelTemplate/Editor/LayerPanel.vue";
   import LabelTemplateEditorPreviewPanel from "~/components/LabelTemplate/Editor/PreviewPanel.vue";
   import LabelTemplateEditorSheetLayoutPanel from "~/components/LabelTemplate/Editor/SheetLayoutPanel.vue";
