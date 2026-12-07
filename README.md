@@ -8,7 +8,7 @@ I forked Homebox because I wanted a more modern UI and a better mobile experienc
 
 _Screenshots work in progress_.
 
-### Upgrading to `ghcr.io/frozenbug-dev/homebox`
+### Upgrading from `ghcr.io/sysadminsmedia/homebox` to `ghcr.io/frozenbug-dev/homecrate`
 
 This project used to be called Homebox. To upgrade, switch the image to `ghcr.io/frozenbug-dev/homecrate` and keep the same `/data` volume.
 
