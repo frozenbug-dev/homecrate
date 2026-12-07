@@ -12,7 +12,8 @@
   import InlineText from "~/components/Item/Inline/Text.vue";
   import PlacePicker from "~/components/Item/Inline/PlacePicker.vue";
   import TagPicker from "~/components/Item/Inline/TagPicker.vue";
-  import FieldsEditor from "~/components/Item/FieldsEditor.vue";
+  import ItemFieldsSection from "~/components/Item/FieldsSection.vue";
+  import { PANEL_HEADING as heading, PANEL_ROW as row } from "~/components/Item/properties-panel";
   import type { TemplateChanges } from "~/lib/template-update";
 
   /**
@@ -75,7 +76,6 @@
   }
 
   // The item fields editor works on item fields; template fields are the same plus a time value.
-  const fieldsEditor = useTemplateRef<InstanceType<typeof FieldsEditor>>("fieldsEditor");
   const fields = computed(() => props.template.fields as unknown as EntityFieldData[]);
   function saveFields(next: EntityFieldData[]) {
     const out: TemplateField[] = next.map(f => {
@@ -84,10 +84,6 @@
     });
     emit("update", { fields: out });
   }
-
-  const row =
-    "grid min-h-8 grid-cols-[96px_minmax(0,1fr)] items-center gap-2 [&>dt]:text-muted-foreground [&>dd]:min-w-0";
-  const heading = "mb-1 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase";
 </script>
 
 <template>
@@ -213,29 +209,7 @@
       </dl>
     </section>
 
-    <section>
-      <div class="mb-1 flex items-center justify-between">
-        <h3 :class="heading.replace('mb-1', '')">{{ t("shell.item_page.fields") }}</h3>
-        <button
-          type="button"
-          class="-mr-1 flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
-          :aria-label="t('shell.item_page.add_field')"
-          :title="t('shell.item_page.add_field')"
-          @click="fieldsEditor?.add()"
-        >
-          <Plus class="size-3.5" />
-        </button>
-      </div>
-      <FieldsEditor ref="fieldsEditor" compact :fields="fields" @save="saveFields" />
-      <button
-        v-if="template.fields.length === 0 && !fieldsEditor?.adding"
-        type="button"
-        class="-ml-1.5 rounded-md px-1.5 py-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-        @click="fieldsEditor?.add()"
-      >
-        {{ t("shell.item_page.add_field") }}
-      </button>
-    </section>
+    <ItemFieldsSection :fields="fields" @save="saveFields" />
 
     <section>
       <h3 :class="heading">{{ t("shell.item_page.group_status") }}</h3>

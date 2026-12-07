@@ -6,15 +6,18 @@ interface DetectRequest {
   id: number;
 }
 
+/** A barcode found in a frame, in plain values that survive postMessage. */
+export interface DetectedBarcode {
+  rawValue: string;
+  format: string;
+  boundingBox: { x: number; y: number; width: number; height: number };
+  cornerPoints: Array<{ x: number; y: number }>;
+}
+
 interface DetectResult {
   type: "result";
   id: number;
-  barcodes: Array<{
-    rawValue: string;
-    format: string;
-    boundingBox: { x: number; y: number; width: number; height: number };
-    cornerPoints: Array<{ x: number; y: number }>;
-  }>;
+  barcodes: DetectedBarcode[];
 }
 
 interface ReadyMessage {

@@ -1,6 +1,7 @@
 import { useI18n } from "vue-i18n";
 import type { EntityTemplateCreate, EntityTemplateSummary } from "~/lib/api/types/data-contracts";
 import { NIL_UUID, templateField } from "~/lib/api/template-fields";
+import { toTemplateUpdate } from "~/lib/template-update";
 import { toast } from "@/components/ui/sonner";
 
 /** Duplicate and delete item templates; `changed` runs after either. */
@@ -30,25 +31,12 @@ export function useTemplateActions(changed: () => void) {
       return;
     }
 
-    const copy: EntityTemplateCreate = {
+    // Same settings as the original; NIL ids make the server create the fields anew.
+    const { id: _id, ...settings } = toTemplateUpdate(full, {
       name: `${full.name} (Copy)`,
-      description: full.description,
-      notes: full.notes,
-      defaultName: full.defaultName,
-      defaultDescription: full.defaultDescription,
-      defaultQuantity: full.defaultQuantity,
-      defaultInsured: full.defaultInsured,
-      defaultManufacturer: full.defaultManufacturer,
-      defaultModelNumber: full.defaultModelNumber,
-      defaultLifetimeWarranty: full.defaultLifetimeWarranty,
-      defaultWarrantyDetails: full.defaultWarrantyDetails,
-      defaultLocationId: full.defaultLocation?.id ?? null,
-      defaultTagIds: full.defaultTags?.map(l => l.id) ?? [],
-      includeWarrantyFields: full.includeWarrantyFields,
-      includePurchaseFields: full.includePurchaseFields,
-      includeSoldFields: full.includeSoldFields,
       fields: full.fields.map(field => templateField({ ...field, id: NIL_UUID })),
-    };
+    });
+    const copy: EntityTemplateCreate = settings;
 
     const { error } = await api.templates.create(copy);
     if (error) {

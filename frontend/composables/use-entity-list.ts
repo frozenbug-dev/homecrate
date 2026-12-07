@@ -1,10 +1,28 @@
-import { useInfiniteQuery, useMutation, useQueryClient, type InfiniteData } from "@tanstack/vue-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type InfiniteData } from "@tanstack/vue-query";
 import { useI18n } from "vue-i18n";
 import type { ItemsQuery } from "~/lib/api/classes/items";
 import type { EntityPatch, EntitySummary, PaginationResultEntitySummary } from "~/lib/api/types/data-contracts";
 import { toast } from "@/components/ui/sonner";
 
 export const ENTITY_LIST_PAGE_SIZE = 50;
+
+/**
+ * Every place in the collection as a flat list with item counts, shared by the
+ * pages that show places. Keyed under "entities" so server events refresh it.
+ */
+export function usePlacesQuery() {
+  const api = useUserApi();
+  const preferences = useViewPreferences();
+
+  return useQuery({
+    queryKey: computed(() => ["entities", "places", preferences.value.collectionId]),
+    queryFn: async () => {
+      const { data, error } = await api.items.getLocations({ filterChildren: false });
+      if (error) throw new Error("Failed to load places");
+      return data;
+    },
+  });
+}
 
 /**
  * An infinitely scrolling entity list. Pages are fetched on demand; `total`

@@ -5,6 +5,15 @@
     :style="cardStyle"
     @click="handleClick"
   >
+    <DefineChildList v-slot="{ children }">
+      <div v-for="child in children.slice(0, 3)" :key="child.id" class="truncate text-xs text-muted-foreground">
+        &bull; {{ child.name }}
+      </div>
+      <span v-if="children.length > 3" class="text-xs text-muted-foreground">
+        +{{ children.length - 3 }} {{ t("scanner_ar.more") }}
+      </span>
+    </DefineChildList>
+
     <!-- Loading state -->
     <div v-if="loading" class="flex flex-col gap-1.5">
       <Skeleton class="h-4 w-28" />
@@ -35,16 +44,7 @@
         <span class="text-xs font-medium text-muted-foreground">
           {{ entity.childItems.length }} {{ t("scanner_ar.child_items", { count: entity.childItems.length }) }}:
         </span>
-        <div
-          v-for="child in entity.childItems.slice(0, 3)"
-          :key="child.id"
-          class="truncate text-xs text-muted-foreground"
-        >
-          &bull; {{ child.name }}
-        </div>
-        <span v-if="entity.childItems.length > 3" class="text-xs text-muted-foreground">
-          +{{ entity.childItems.length - 3 }} {{ t("scanner_ar.more") }}
-        </span>
+        <ChildList :children="entity.childItems" />
       </div>
     </div>
 
@@ -68,16 +68,7 @@
         <span class="text-xs font-medium text-muted-foreground">
           {{ entity.childItems.length }} {{ t("scanner_ar.items_in_location", { count: entity.childItems.length }) }}:
         </span>
-        <div
-          v-for="child in entity.childItems.slice(0, 3)"
-          :key="child.id"
-          class="truncate text-xs text-muted-foreground"
-        >
-          &bull; {{ child.name }}
-        </div>
-        <span v-if="entity.childItems.length > 3" class="text-xs text-muted-foreground">
-          +{{ entity.childItems.length - 3 }} {{ t("scanner_ar.more") }}
-        </span>
+        <ChildList :children="entity.childItems" />
       </div>
     </div>
 
@@ -86,23 +77,14 @@
       <span class="text-sm font-semibold text-foreground">
         {{ entity.childItems.length }} {{ t("scanner_ar.items", { count: entity.childItems.length }) }}
       </span>
-      <div
-        v-for="child in entity.childItems.slice(0, 3)"
-        :key="child.id"
-        class="truncate text-xs text-muted-foreground"
-      >
-        &bull; {{ child.name }}
-      </div>
-      <span v-if="entity.childItems.length > 3" class="text-xs text-muted-foreground">
-        +{{ entity.childItems.length - 3 }} {{ t("scanner_ar.more") }}
-      </span>
+      <ChildList :children="entity.childItems" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed, ref, watchEffect } from "vue";
-  import { useElementSize, useWindowSize } from "@vueuse/core";
+  import { createReusableTemplate, useElementSize, useWindowSize } from "@vueuse/core";
   import { useI18n } from "vue-i18n";
   import type { EntityData, Pose3D, Point2D } from "@/composables/use-barcode-detector";
   import { solveHomography, homographyToMatrix3d } from "@/composables/use-barcode-detector";
@@ -120,6 +102,11 @@
   }>();
 
   const { t } = useI18n();
+
+  /** The first few child items as a bulleted list, with "+N more" after them. */
+  const [DefineChildList, ChildList] = createReusableTemplate<{
+    children: NonNullable<EntityData["childItems"]>;
+  }>();
 
   const formattedPrice = ref("");
   const formattedTotalPrice = ref("");

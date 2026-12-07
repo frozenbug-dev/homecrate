@@ -64,14 +64,7 @@
     },
   });
 
-  const { data: placeSummaries } = useQuery({
-    queryKey: computed(() => ["entities", "places", collection.value]),
-    queryFn: async () => {
-      const { data, error } = await api.items.getLocations({ filterChildren: false });
-      if (error) throw new Error("Failed to load places");
-      return data;
-    },
-  });
+  const { data: placeSummaries } = usePlacesQuery();
 
   const { data: totals } = useQuery({
     queryKey: computed(() => ["stats", "locations", collection.value]),

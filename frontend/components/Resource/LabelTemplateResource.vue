@@ -7,6 +7,7 @@
   import { toast } from "@/components/ui/sonner";
   import { ContextMenuItem, ContextMenuSeparator } from "@/components/ui/context-menu";
   import { downloadBlob } from "~/lib/download";
+  import { formatShortDate } from "~/lib/datelib/datelib";
 
   /**
    * A label template as a list row: a small rendered preview, name, default
@@ -24,12 +25,7 @@
   const preferences = useViewPreferences();
 
   const asTemplates = (targets: unknown[]) => targets as LabelTemplateSummary[];
-  const edited = computed(() => {
-    const d = new Date(props.template.updatedAt);
-    return Number.isNaN(d.getTime())
-      ? ""
-      : d.toLocaleDateString(locale.value, { month: "short", day: "numeric", year: "numeric" });
-  });
+  const edited = computed(() => formatShortDate(props.template.updatedAt, locale.value));
   const isDefault = computed(() => preferences.value.defaultTemplateId === props.template.id);
   const preset = computed(() => findPreset(props.template.preset));
   const previewUrl = computed(() => api.labelTemplates.getPreviewUrl(props.template.id));

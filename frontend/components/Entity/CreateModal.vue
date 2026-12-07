@@ -58,6 +58,7 @@
   } from "~/components/Form/photo-uploader";
   import { useFlatLocations } from "~~/composables/use-location-helpers";
   import { useEntityTypeStore } from "~~/stores/entityTypes";
+  import { formatShortDate } from "~/lib/datelib/datelib";
 
   const { t } = useI18n();
   const locale = useFormatLocale();
@@ -228,12 +229,8 @@
   const warrantyLabel = computed(() => {
     if (form.lifetimeWarranty) return t("shell.create.warranty_lifetime");
     if (!form.warrantyExpires) return "";
-    const d = new Date(`${form.warrantyExpires}T00:00:00`);
-    return Number.isNaN(d.getTime())
-      ? ""
-      : t("shell.create.warranty_until", {
-          date: d.toLocaleDateString(locale.value, { month: "short", day: "numeric", year: "numeric" }),
-        });
+    const date = formatShortDate(`${form.warrantyExpires}T00:00:00`, locale.value);
+    return date ? t("shell.create.warranty_until", { date }) : "";
   });
 
   // ----- Templates -----

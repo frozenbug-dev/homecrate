@@ -1,7 +1,7 @@
 import { ref, type Ref, watch, onUnmounted } from "vue";
 import { useDocumentVisibility } from "@vueuse/core";
 import type { EntityOut, EntitySummary } from "~~/lib/api/types/data-contracts";
-import type { WorkerResponse } from "~~/workers/barcode-detector";
+import type { DetectedBarcode, WorkerResponse } from "~~/workers/barcode-detector";
 
 export interface EntityData {
   item?: EntityOut;
@@ -290,14 +290,7 @@ export function useBarcodeDetector(videoRef: Ref<HTMLVideoElement | undefined>) 
     });
   }
 
-  function handleDetectionResult(
-    barcodes: Array<{
-      rawValue: string;
-      format: string;
-      boundingBox: { x: number; y: number; width: number; height: number };
-      cornerPoints: Array<{ x: number; y: number }>;
-    }>
-  ) {
+  function handleDetectionResult(barcodes: DetectedBarcode[]) {
     detectInFlight = false;
 
     const video = videoRef.value;
