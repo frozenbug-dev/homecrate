@@ -163,6 +163,8 @@
    * primary; values are HSL channels.
    * Contrast (WCAG): foreground on background-accent 14.6:1, muted-foreground
    * on white 6.3:1 and on background-accent 5.8:1, white on primary 5.6:1.
+   * Destructive on white 5.4:1, on background-accent 5.0:1 and on its own
+   * 10% tint 4.6:1; white on destructive 5.4:1.
    */
   :root {
     --background: 0 0% 100%;
@@ -180,8 +182,8 @@
     --card-foreground: 140 9% 13%;
     --popover: 0 0% 100%;
     --popover-foreground: 140 9% 13%;
-    --destructive: 0 91% 71%;
-    --destructive-foreground: 0 100% 14%;
+    --destructive: 0 72% 47%;
+    --destructive-foreground: 0 0% 100%;
     --input: 103 9% 84%;
     --border: 96 9% 90%;
     --ring: 139 19% 37%;
