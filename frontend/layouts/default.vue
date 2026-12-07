@@ -23,7 +23,7 @@
     <SidebarProvider :default-open="sidebarState">
       <!-- Desktop: see-through, so the page background shows behind it. The phone drawer keeps its fill. -->
       <Sidebar collapsible="icon" class="border-r-0 *:data-[sidebar=sidebar]:bg-transparent">
-        <SidebarHeader class="gap-2 p-2.5 pb-2">
+        <SidebarHeader class="gap-2 p-2.5 pb-2 group-data-[collapsible=icon]:px-2">
           <div class="flex items-center gap-2">
             <div class="min-w-0 flex-1">
               <CollectionSelector />
@@ -107,7 +107,7 @@
           </SidebarGroup>
         </SidebarContent>
 
-        <SidebarFooter class="gap-1 p-3">
+        <SidebarFooter class="gap-1 px-2 py-3">
           <SidebarMenu class="gap-0.5">
             <SidebarMenuItem>
               <SidebarMenuLink
