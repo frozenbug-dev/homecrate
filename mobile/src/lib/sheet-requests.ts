@@ -1,5 +1,5 @@
 import type { EntitySummary } from './api/api'
-import type { ProductInfo, ScanResult } from './scan'
+import type { ScanResult } from './scan'
 
 /**
  * Hands data between a screen and the sheet route it opens. Routes can only
@@ -44,7 +44,8 @@ export interface TextEditRequest {
 export interface ScanResultRequest {
   result: ScanResult
   onOpen: (entity: EntitySummary) => void
-  onAdd: (code: string, product: ProductInfo | undefined) => void
+  /** A product was added from the sheet (it grows into the new-item form): close the scanner. */
+  onAdded: () => void
 }
 
 /** Photos taken before there's an entity to attach them to (e.g. while adding an item). */

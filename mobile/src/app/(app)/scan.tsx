@@ -43,7 +43,8 @@ import type { EntitySummary } from '@/lib/api/api'
 import { usePatchAnyEntity } from '@/lib/api/mutations'
 import { useSession } from '@/lib/auth/session'
 import { pluralize } from '@/lib/format'
-import { parseScan, resolveScan, type ProductInfo, type ScanResult } from '@/lib/scan'
+import { parseScan, resolveScan, type ScanResult } from '@/lib/scan'
+import { useCameraSnapshot } from '@/lib/use-camera-snapshot'
 import { useCodeScanner } from '@/lib/use-code-scanner'
 import type { ScannedCode } from '@/lib/use-code-scanner.types'
 import { useSheets } from '@/lib/use-sheets'
@@ -103,6 +104,7 @@ export default function ScanScreen() {
   const device = useBackCamera()
   const camera = useRef<CameraRef>(null)
   const controls = useCameraControls(device, camera)
+  const snapshot = useCameraSnapshot(camera, device)
   const window = useWindowDimensions()
   // The idle frame: a square centred in the space above the controls, with
   // room for the hint under it.
@@ -185,8 +187,8 @@ export default function ScanScreen() {
     setCapturing(true)
     setNotice(null)
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
-    const snapshot = await camera.current?.takeSnapshot().catch(() => null)
-    setFrozen(snapshot ?? null)
+    // Without a still, the scan goes on over the live picture.
+    setFrozen(await snapshot.take().catch(() => null))
     const code = await codeInView()
     setCapturing(false)
     if (!code) {
@@ -235,7 +237,7 @@ export default function ScanScreen() {
   const showResult = (result: ScanResult) => {
     sheetOpenRef.current = true
     setSheetOpen(true)
-    sheets.scanResult({ result, onOpen: openEntity, onAdd: addProduct })
+    sheets.scanResult({ result, onOpen: openEntity, onAdded: () => leaveTo() })
   }
 
   const move = async (resolved: ScanResult, target: EntitySummary | null) => {
@@ -308,10 +310,10 @@ export default function ScanScreen() {
   }
 
   // The result sheet has closed itself by now; close the scanner too.
-  const leaveTo = (navigate: () => void) => {
+  const leaveTo = (navigate?: () => void) => {
     sheetOpenRef.current = false
     router.back()
-    navigate()
+    navigate?.()
   }
 
   const openEntity = (e: EntitySummary) =>
@@ -319,21 +321,6 @@ export default function ScanScreen() {
       router.push({
         pathname: e.entityType?.isLocation ? '/place/[id]' : '/item/[id]',
         params: { id: e.id!, name: e.name },
-      }),
-    )
-
-  const addProduct = (code: string, p: ProductInfo | undefined) =>
-    leaveTo(() =>
-      router.push({
-        pathname: '/new-item',
-        params: {
-          name: p?.name ?? '',
-          description: p?.description ?? '',
-          manufacturer: p?.manufacturer ?? '',
-          modelNumber: p?.modelNumber ?? '',
-          imageUrl: p?.image ?? '',
-          barcode: code,
-        },
       }),
     )
 
@@ -378,7 +365,7 @@ export default function ScanScreen() {
                 ref={camera}
                 style={StyleSheet.absoluteFill}
                 device={device}
-                outputs={[scanner]}
+                outputs={[scanner, ...snapshot.outputs]}
                 constraints={CONSTRAINTS}
                 zoom={controls.zoom}
                 onError={onCameraError}
