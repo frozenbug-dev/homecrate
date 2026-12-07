@@ -1,58 +1,5 @@
 <template>
-  <!-- Compact mode: icon button only -->
-  <Popover v-if="compact" v-model:open="open">
-    <PopoverTrigger as-child>
-      <Button
-        :id="id"
-        variant="outline"
-        size="icon"
-        role="combobox"
-        :aria-expanded="open"
-        :class="value ? 'border-primary text-primary' : ''"
-      >
-        <FileText class="size-5" />
-      </Button>
-    </PopoverTrigger>
-    <PopoverContent class="w-72 p-0" align="end">
-      <Command :ignore-filter="true">
-        <CommandInput
-          v-model="search"
-          :placeholder="$t('components.template.selector.search')"
-          :display-value="_ => ''"
-        />
-        <CommandEmpty>{{ $t("components.template.selector.not_found") }}</CommandEmpty>
-        <CommandList>
-          <CommandGroup>
-            <CommandItem
-              v-for="template in filteredTemplates"
-              :key="template.id"
-              :value="template.id"
-              @select="selectTemplate(template)"
-            >
-              <Check :class="cn('mr-2 size-4', value?.id === template.id ? 'opacity-100' : 'opacity-0')" />
-              <div class="flex w-full flex-col">
-                <div>{{ template.name }}</div>
-                <div v-if="template.description" class="mt-1 line-clamp-1 text-xs text-muted-foreground">
-                  {{ template.description }}
-                </div>
-              </div>
-            </CommandItem>
-          </CommandGroup>
-          <CommandSeparator v-if="value" />
-          <CommandGroup v-if="value">
-            <CommandItem v-if="value" value="clear-selection" @select="clearSelection">
-              <div class="flex w-full">
-                {{ $t("components.template.selector.clear") }}
-              </div>
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>
-    </PopoverContent>
-  </Popover>
-
-  <!-- Full mode: label + full-width button -->
-  <div v-else class="flex flex-col gap-1">
+  <div class="flex flex-col gap-1">
     <Label :for="id" class="px-1">{{ $t("components.template.selector.label") }}</Label>
 
     <Popover v-model:open="open">
@@ -102,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-  import { Check, ChevronsUpDown, FileText, X } from "@lucide/vue";
+  import { Check, ChevronsUpDown, X } from "@lucide/vue";
   import fuzzysort from "fuzzysort";
   import { Button } from "~/components/ui/button";
   import {
@@ -121,13 +68,11 @@
 
   type Props = {
     modelValue?: EntityTemplateSummary | null;
-    compact?: boolean;
   };
 
   const props = defineProps<Props>();
   const emit = defineEmits(["update:modelValue", "template-selected"]);
 
-  const { compact } = toRefs(props);
   const open = ref(false);
   const search = ref("");
   const id = useId();

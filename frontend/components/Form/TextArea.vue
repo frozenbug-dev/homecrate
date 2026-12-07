@@ -1,5 +1,5 @@
 <template>
-  <div v-if="!inline" class="flex w-full flex-col gap-1.5">
+  <div class="flex w-full flex-col gap-1.5">
     <Label :for="id" class="flex w-full px-1">
       <span>{{ label }}</span>
       <span class="grow" />
@@ -12,23 +12,6 @@
       v-model="value"
       :placeholder="placeholder"
       class="min-h-28 w-full resize-none"
-      @keydown="handleKeyDown"
-    />
-  </div>
-  <div v-else class="sm:grid sm:grid-cols-4 sm:items-start sm:gap-4">
-    <Label :for="id" class="flex w-full px-1 py-2">
-      <span>{{ label }}</span>
-      <span class="grow" />
-      <span :class="{ 'text-destructive': isLengthInvalid }">
-        {{ lengthIndicator }}
-      </span>
-    </Label>
-    <Textarea
-      :id="id"
-      v-model="value"
-      autosize
-      :placeholder="placeholder"
-      class="col-span-3 mt-2 w-full resize-none"
       @keydown="handleKeyDown"
     />
   </div>
@@ -52,10 +35,6 @@
     placeholder: {
       type: String,
       default: "",
-    },
-    inline: {
-      type: Boolean,
-      default: false,
     },
     maxLength: {
       type: Number,
