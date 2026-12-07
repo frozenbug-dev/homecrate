@@ -1,22 +1,10 @@
 <script setup lang="ts">
-  import {
-    ALargeSmall,
-    BoldIcon,
-    TextAlignCenter,
-    TextAlignEnd,
-    TextAlignStart,
-    TextCursorInput,
-    WrapText,
-  } from "@lucide/vue";
-  import { useI18n } from "vue-i18n";
+  import { ALargeSmall, BoldIcon, TextAlignCenter, TextAlignEnd, TextAlignStart, WrapText } from "@lucide/vue";
   import { useEditorUnit, useLiveFabricObject } from "./inspector";
   import { Button } from "@/components/ui/button";
   import { Label } from "@/components/ui/label";
   import { NumberField } from "@/components/ui/number-field";
-  import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
   import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-
-  const { t } = useI18n();
 
   const props = withDefaults(
     defineProps<{
@@ -39,38 +27,7 @@
 
   const emit = defineEmits<{
     updateObject: [updates: Record<string, unknown>];
-    insertField: [fieldName: string];
   }>();
-
-  // Items and locations are both entities, so every field works on either.
-  // For a location, Location is the location itself.
-  const entityDataFields = [
-    { field: "name", key: "name" },
-    { field: "description", key: "description" },
-    { field: "asset_id", key: "asset_id" },
-    { field: "serial_number", key: "serial_number" },
-    { field: "model_number", key: "model_number" },
-    { field: "manufacturer", key: "manufacturer" },
-    { field: "location", key: "location" },
-    { field: "location_path", key: "location_path" },
-    { field: "tags", key: "tags" },
-    { field: "quantity", key: "quantity" },
-    { field: "item_count", key: "item_count" },
-    { field: "notes", key: "notes" },
-  ];
-
-  // Links to the entity's page; items and locations open different pages
-  const linkDataFields = [
-    { field: "item_url", key: "item_url" },
-    { field: "location_url", key: "location_url" },
-    { field: "asset_url", key: "asset_url" },
-  ];
-
-  // Fields that don't depend on the entity
-  const commonDataFields = [
-    { field: "current_date", key: "current_date" },
-    { field: "current_time", key: "current_time" },
-  ];
 
   // Reactive properties
   const objectProps = computed(() => {
@@ -180,52 +137,11 @@
       },
     });
   }
-
-  function handleInsertField(value: unknown) {
-    if (value && typeof value === "string") {
-      emit("insertField", value);
-    }
-  }
 </script>
 
 <template>
-  <div
-    v-if="objectProps"
-    class="flex flex-wrap items-center gap-1.5 rounded-xl border bg-card p-1.5 shadow-md shadow-black/5"
-  >
-    <!-- Insert Data Field - Prominently first -->
-    <div class="flex items-center gap-2">
-      <TextCursorInput class="size-4 text-muted-foreground" />
-      <Select model-value="" @update:model-value="handleInsertField">
-        <SelectTrigger class="h-8 w-40">
-          <SelectValue :placeholder="$t('components.label_template.editor.properties.insert_field')" />
-        </SelectTrigger>
-        <SelectContent class="max-h-80">
-          <div class="px-2 py-1.5 text-xs font-semibold text-muted-foreground">
-            {{ $t("components.label_template.editor.properties.entity_fields") }}
-          </div>
-          <SelectItem v-for="field in entityDataFields" :key="field.field" :value="field.field">
-            {{ t(`components.label_template.editor.data_fields.${field.key}`) }}
-          </SelectItem>
-          <div class="px-2 py-1.5 text-xs font-semibold text-muted-foreground">
-            {{ $t("components.label_template.editor.properties.link_fields") }}
-          </div>
-          <SelectItem v-for="field in linkDataFields" :key="field.field" :value="field.field">
-            {{ t(`components.label_template.editor.data_fields.${field.key}`) }}
-          </SelectItem>
-          <!-- Common Fields -->
-          <div class="px-2 py-1.5 text-xs font-semibold text-muted-foreground">
-            {{ $t("components.label_template.editor.properties.common_fields") }}
-          </div>
-          <SelectItem v-for="field in commonDataFields" :key="field.field" :value="field.field">
-            {{ t(`components.label_template.editor.data_fields.${field.key}`) }}
-          </SelectItem>
-        </SelectContent>
-      </Select>
-    </div>
-
-    <div class="h-5 w-px bg-border" />
-
+  <!-- Sits inside the editor's selection toolbar, which draws the card around it -->
+  <div v-if="objectProps" class="flex min-w-0 flex-wrap items-center gap-1.5">
     <!-- Font Size -->
     <div class="flex items-center gap-1">
       <ALargeSmall class="size-4 text-muted-foreground" />
