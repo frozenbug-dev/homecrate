@@ -311,7 +311,6 @@
   } from "@/components/ui/sidebar";
   import { useDialog } from "~/components/ui/dialog-provider";
   import { Button } from "~/components/ui/button";
-  import { toast } from "@/components/ui/sonner";
   import { DialogID } from "~/components/ui/dialog-provider/utils";
   import ModalConfirm from "~/components/ModalConfirm.vue";
   import OutdatedModal from "~/components/App/OutdatedModal.vue";
@@ -353,22 +352,8 @@
     return data;
   });
 
-  const openScanner = () => {
-    // request permission
-    if (navigator.mediaDevices) {
-      navigator.mediaDevices
-        .getUserMedia({ video: true })
-        .then(() => {
-          openDialog(DialogID.Scanner);
-        })
-        .catch(err => {
-          console.error(err);
-          toast.error(t("scanner.permission_denied"));
-        });
-    } else {
-      toast.error(t("scanner.unsupported"));
-    }
-  };
+  // The scanner asks for the camera itself and shows its own errors (denied, unsupported).
+  const openScanner = () => openDialog(DialogID.Scanner);
 
   useGlobalShortcuts({ scan: openScanner });
 

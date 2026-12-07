@@ -27,13 +27,41 @@
       :error="detection.error"
     />
 
+    <!-- Product barcode: offer to look it up, above the bottom bar -->
+    <div v-if="productBarcode" class="absolute inset-x-0 bottom-20 z-30 flex justify-center px-4">
+      <div
+        role="status"
+        class="flex max-w-full items-center gap-3 rounded-xl border bg-background/90 p-3 shadow-lg backdrop-blur-xs"
+      >
+        <BarcodeIcon class="size-5 shrink-0 text-muted-foreground" />
+        <div class="min-w-0">
+          <p class="text-xs text-muted-foreground">
+            {{ productBarcode.format }} {{ t("scanner.barcode_detected_message") }}
+          </p>
+          <p class="truncate font-mono text-sm font-semibold">{{ productBarcode.value }}</p>
+        </div>
+        <Button size="sm" class="shrink-0" @click="emit('lookupProduct', productBarcode.value)">
+          {{ t("scanner.barcode_fetch_data") }}
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          class="size-8 shrink-0 text-muted-foreground"
+          :aria-label="t('global.close')"
+          @click="productBarcode = null"
+        >
+          <X class="size-4" />
+        </Button>
+      </div>
+    </div>
+
     <!-- Controls -->
-    <ScannerARControls :is-scanning="isScanning" @back="handleBack" @switch-camera="switchCamera" />
+    <ScannerARControls :is-scanning="isScanning" @back="emit('close')" @switch-camera="switchCamera" />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { CircleAlert } from "@lucide/vue";
+  import { BarcodeIcon, CircleAlert, X } from "@lucide/vue";
   import { ref, onMounted, onBeforeUnmount, watch } from "vue";
   import { useI18n } from "vue-i18n";
   import { useBarcodeDetector } from "@/composables/use-barcode-detector";
@@ -45,7 +73,14 @@
   const videoEl = ref<HTMLVideoElement>();
   const container = ref<HTMLDivElement>();
 
-  const { isScanning, error, detections, startCamera, stopCamera, switchCamera } = useBarcodeDetector(videoEl);
+  const emit = defineEmits<{
+    close: [];
+    /** A product barcode (EAN/UPC) to look up */
+    lookupProduct: [barcode: string];
+  }>();
+
+  const { isScanning, error, detections, productBarcode, startCamera, stopCamera, switchCamera } =
+    useBarcodeDetector(videoEl);
 
   let lastDetectionCount = 0;
   watch(detections, val => {
@@ -64,11 +99,6 @@
   watch(error, val => {
     if (val) console.error("[AR:View] error state:", val);
   });
-
-  function handleBack() {
-    const router = useRouter();
-    router.back();
-  }
 
   onMounted(() => {
     console.debug("[AR:View] mounted, videoEl:", !!videoEl.value);

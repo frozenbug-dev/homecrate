@@ -37,6 +37,15 @@ export interface DetectedEntity {
   lastSeen: number;
 }
 
+/** A product barcode (EAN/UPC) the scanner can look up in the product databases. */
+export interface ProductBarcode {
+  value: string;
+  /** Display name such as "EAN-13" */
+  format: string;
+}
+
+const PRODUCT_FORMATS = new Set(["ean_13", "ean_8", "upc_a", "upc_e"]);
+
 interface CachedEntity {
   data: EntityData;
   fetchedAt: number;
@@ -228,6 +237,8 @@ export function useBarcodeDetector(videoRef: Ref<HTMLVideoElement | undefined>) 
   const isScanning = ref(false);
   const error = ref<string | null>(null);
   const detections = ref<DetectedEntity[]>([]);
+  /** The last product barcode seen; it stays until another one is seen or it is cleared. */
+  const productBarcode = ref<ProductBarcode | null>(null);
 
   let worker: Worker | null = null;
   let stream: MediaStream | null = null;
@@ -301,7 +312,15 @@ export function useBarcodeDetector(videoRef: Ref<HTMLVideoElement | undefined>) 
 
     for (const barcode of barcodes.slice(0, MAX_DETECTIONS)) {
       const parsed = parseHomecrateUrl(barcode.rawValue);
-      if (!parsed) continue;
+      if (!parsed) {
+        if (PRODUCT_FORMATS.has(barcode.format) && productBarcode.value?.value !== barcode.rawValue) {
+          productBarcode.value = {
+            value: barcode.rawValue,
+            format: barcode.format.toUpperCase().replace("_", "-"),
+          };
+        }
+        continue;
+      }
 
       const key = `${parsed.entityType}:${parsed.id}`;
       const mappedBox = mapBox(barcode.boundingBox, vt);
@@ -651,6 +670,7 @@ export function useBarcodeDetector(videoRef: Ref<HTMLVideoElement | undefined>) 
     isScanning,
     error,
     detections,
+    productBarcode,
     startCamera,
     stopCamera,
     switchCamera,

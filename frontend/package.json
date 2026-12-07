@@ -62,7 +62,6 @@
     "@vueuse/core": "^15.1.0",
     "@vueuse/nuxt": "^15.1.0",
     "@vueuse/router": "^15.1.0",
-    "@zxing/library": "^0.23.0",
     "barcode-detector": "^3.2.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

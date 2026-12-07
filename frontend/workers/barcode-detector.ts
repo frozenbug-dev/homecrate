@@ -36,7 +36,9 @@ let detector: BarcodeDetector | null = null;
 
 async function init() {
   try {
-    detector = new BarcodeDetector({ formats: ["qr_code"] });
+    // QR codes link to items, places and assets; the 1D formats are product
+    // barcodes the scanner offers to look up.
+    detector = new BarcodeDetector({ formats: ["qr_code", "ean_13", "ean_8", "upc_a", "upc_e"] });
     self.postMessage({ type: "ready" } satisfies ReadyMessage);
   } catch (e) {
     self.postMessage({ type: "error", message: `BarcodeDetector init failed: ${e}` } satisfies ErrorMessage);
