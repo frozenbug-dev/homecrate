@@ -11,9 +11,22 @@ golangci-lint = "2.15.0"
 [env]
 _.file = { path = ".env.local", redact = false }
 
-[tasks]
-up = "task services:up"
-down = "task services:down"
-api = "task go:run:postgresql"
-ui = "task ui:dev"
-mobile = "task mobile:dev"
+[tasks.up]
+description = "Start dev services in Docker: Postgres :5432, Mailpit SMTP :1025 + web UI http://localhost:8025 (all on 127.0.0.1)"
+run = "task services:up"
+
+[tasks.down]
+description = "Stop the dev services and free :5432, :1025 and :8025 (data is kept)"
+run = "task services:down"
+
+[tasks.api]
+description = "Run the API on http://localhost:7745 (Swagger at /swagger) against Postgres :5432 and Mailpit :1025; run `mise up` first"
+run = "task go:run:postgresql"
+
+[tasks.ui]
+description = "Run the web app dev server on http://localhost:3000; proxies /api to the API on :7745"
+run = "task ui:dev"
+
+[tasks.mobile]
+description = "Start the Expo dev server (Metro bundler on http://localhost:8081) for the mobile dev client"
+run = "task mobile:dev"
