@@ -1,0 +1,60 @@
+{
+  "color-space-for-untagged-svg-colors" : "display-p3",
+  "fill" : {
+    "solid" : "srgb:1.00000,1.00000,1.00000,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "homecrate-bl@3x.png",
+          "name" : "homecrate-bl@3x",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              13.25,
+              0
+            ]
+          }
+        },
+        {
+          "image-name" : "homecrate-br@3x.png",
+          "name" : "homecrate-br@3x",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              13.25,
+              0
+            ]
+          }
+        },
+        {
+          "image-name" : "homecrate-t@3x.png",
+          "name" : "homecrate-t@3x",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              13.25,
+              0
+            ]
+          }
+        }
+      ],
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.3
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}

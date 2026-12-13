@@ -2,7 +2,7 @@
   "expo": {
     "name": "Homecrate",
     "slug": "homecrate",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "homecrate",
@@ -10,7 +10,7 @@
     "ios": {
       "bundleIdentifier": "com.frozenbug.homecrate",
       "appleTeamId": "4AZ6RJF693",
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/Homecrate.icon",
       "infoPlist": {
         "NSCameraUsageDescription": "$(PRODUCT_NAME) uses the camera to photograph items and scan labels.",
         "ITSAppUsesNonExemptEncryption": false
